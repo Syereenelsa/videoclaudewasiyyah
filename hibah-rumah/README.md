@@ -19,12 +19,12 @@ No footage: every visual is HTML/SVG animated with GSAP.
 | 5b | 1:25.3 – 1:32 | Setakat ini, 100% hibah di Wasiyyah berjaya mendapat pengesahan: ring + company profile 2025 p.5 proof |
 | 6 | 1:32 – 1:48.3 | Promosi: RM2,600 struck out, RM499 slam, RM47 × 12, JIMAT RM2,101 |
 | 7 | 1:48.3 – 2:21.2 | 4 langkah (documents; draf untuk semakan; akad dipantau HQ Wasiyyah via UsraHDD) |
-| 8 | 2:21.2 – 2:41.3 | Closing line, tamat 30 November, "Reply YA" button |
+| 8 | 2:21.2 – 2:36.96 | Closing line, "Dapatkan promosi sementara masih ada!" badge, "Reply YA" button (the deadline sentence in the recording is skipped: `VO_SKIP`) |
 
 Faraid example (scene 4): husband dies, house RM1 juta, heirs wife 1/8 (RM125,000), mother 1/6 (RM166,667), father 1/6 (RM166,667), residue RM541,666 split 2:1 to son (RM361,111) and daughter (RM180,555). The voice pauses for 8 s after "...dibahagikan mengikut faraid" (`VO_CUT`/`VO_GAP` in `tools/build.py`; two `<audio>` clips of the same recording).
 
 ## Speed
-The film runs at 1.075× so it lands on 2:30 (`TARGET`, `SPEED` and `TS` in `tools/build.py`). Cue values in the build script stay in recording seconds and are scaled at build time; the voice is time-stretched with pitch kept by `tools/make_voice.sh` (`assets/voice_1x.wav` → `assets/voice.wav`). The scene table above is in recording seconds; multiply by 0.93 for film time.
+The film runs at about 1.046× so it lands on 2:30 (`TARGET`, `SPEED` and `TS` in `tools/build.py`). Cue values in the build script stay in recording seconds and are scaled at build time; the voice is time-stretched with pitch kept by `tools/make_voice.sh` (`assets/voice_1x.wav` → `assets/voice.wav`). The scene table above is in recording seconds; multiply by about 0.956 for film time.
 
 ## Sound
 - No background music (sound effects only).

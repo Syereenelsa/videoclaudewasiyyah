@@ -8,11 +8,15 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-TOTAL = 161.3      # voice-over 151.9 s + an 8 s pause for the faraid example; end card held ~1.4 s
+TOTAL = 156.96     # voice-over 151.9 s + 8 s faraid pause - 4.34 s deadline line cut; end card held ~1.4 s
 
 # The voice pauses at VO_CUT for VO_GAP seconds while the faraid example plays
 # (two <audio> clips of the same file; the recording itself is untouched).
 VO_CUT, VO_GAP = 48.53, 8.0
+# The sentence "Promosi 499 akan tamat 30 November ini." (recording 143.0-147.34 s)
+# is skipped: the deadline was dropped. Everything after it moves up by VO_DROP.
+VO_SKIP = (143.0, 147.34)
+VO_DROP = round(VO_SKIP[1] - VO_SKIP[0], 3)
 
 SCENES = {            # name: (start, end), aligned to assets/voice.wav (+ the pause)
     "hook":    (0.0, 5.85),
@@ -147,9 +151,9 @@ sfx("swish", S("cara", 20.15), .20); sfx("swish", S("cara", 26.65), .20)
 sfx("stamp", S("cara", 32.11), .45); sfx("ding", S("cara", 32.15), .30)
 # cta
 sfx("whoosh", S("cta"), .28); sfx("ding", S("cta", .9), .26)
-sfx("pop", S("cta", 6.35), .22); sfx("clock", S("cta", 7.92), .20)
-sfx("stamp", S("cta", 9.96), .40); sfx("riser", S("cta", 12.78), .24)
-sfx("impact", S("cta", 14.4), .35); sfx("pop", S("cta", 15.9), .22)
+sfx("pop", S("cta", 6.35), .22); sfx("clock", S("cta", 7.6), .18)
+sfx("stamp", S("cta", 8.16), .40); sfx("riser", S("cta", 8.44), .22)
+sfx("impact", S("cta", 10.06), .35); sfx("pop", S("cta", 11.56), .22)
 
 
 def sfx_tags():
@@ -389,7 +393,7 @@ CTA = f'''
           <span class="t-md center-t" id="ct-l2" style="font-size:42px;margin-top:6px">bukan sekadar <span class="goldt">aset</span>,</span>
           <span class="t-md center-t" id="ct-l3" style="font-size:42px;margin-top:6px">tetapi tempat berteduh untuk</span>
           <span class="gold big2" id="ct-l3b">orang yang kita sayang.</span>
-          <span class="deadline" id="ct-dead" style="margin-top:54px">@@calendar:36:#0B1F3A:2.6@@ Promosi RM499 tamat <b>30 NOVEMBER</b></span>
+          <span class="deadline" id="ct-dead" style="margin-top:54px">@@gift:36:#0B1F3A:2.6@@ Dapatkan promosi <b>sementara masih ada!</b></span>
           <span class="btn" id="ct-btn" style="margin-top:44px">@@chat:44:#0B1F3A:2.6@@ Reply <b>&ldquo;YA&rdquo;</b> sekarang</span>
           <span class="t-xs" id="ct-sub" style="margin-top:26px">Saya akan kongsikan pautan pendaftaran</span>
         </div>
@@ -817,10 +821,10 @@ IN('#ct-l1',A+0.25); IN('#ct-l2',A+3.4); IN('#ct-l3',A+4.6); IN('#ct-l3b',A+6.3)
 tl.fromTo('#ct-house .hheart',{opacity:0,scale:0.3,transformOrigin:'250px 250px'},{opacity:1,scale:1,duration:0.6,ease:'back.out(2.5)'},A+6.35);
 tl.to('#ct-hwrap',{y:-14,duration:1.6,yoyo:true,repeat:7,ease:'sine.inOut'},A+6.8);
 tl.to('#ct-glow',{opacity:.6,duration:1.6,yoyo:true,repeat:7,ease:'sine.inOut'},A+6.8);
-SLAM('#ct-dead',A+9.7,{s:1.8});
-POP('#ct-btn',A+14.38,{s:0.4});
-tl.to('#ct-btn',{scale:1.06,duration:0.45,yoyo:true,repeat:7,ease:'sine.inOut'},A+15.0);
-IN('#ct-sub',A+15.9,{y:10});
+SLAM('#ct-dead',A+7.9,{s:1.8});
+POP('#ct-btn',A+10.04,{s:0.4});
+tl.to('#ct-btn',{scale:1.06,duration:0.45,yoyo:true,repeat:9,ease:'sine.inOut'},A+10.66);
+IN('#ct-sub',A+11.56,{y:10});
 
 window.__timelines["main"] = tl;
 '''
@@ -855,7 +859,8 @@ def build():
 
       <!-- Voice-over (cleaned: highpass, denoise, compression, -16 LUFS) -->
       <audio id="voice" class="clip" src="assets/voice.wav" data-start="0" data-duration="{round(VO_CUT * TS, 3)}" data-volume="1" data-track-index="0"></audio>
-      <audio id="voice2" class="clip" src="assets/voice.wav" data-start="{round((VO_CUT + VO_GAP) * TS, 3)}" data-media-start="{round(VO_CUT * TS, 3)}" data-duration="{round((151.88 - VO_CUT) * TS, 3)}" data-volume="1" data-track-index="0"></audio>
+      <audio id="voice2" class="clip" src="assets/voice.wav" data-start="{round((VO_CUT + VO_GAP) * TS, 3)}" data-media-start="{round(VO_CUT * TS, 3)}" data-duration="{round((VO_SKIP[0] - VO_CUT) * TS, 3)}" data-fade-out="0.03" data-volume="1" data-track-index="0"></audio>
+      <audio id="voice3" class="clip" src="assets/voice.wav" data-start="{round((VO_SKIP[0] + VO_GAP) * TS, 3)}" data-media-start="{round(VO_SKIP[1] * TS, 3)}" data-duration="{round((151.88 - VO_SKIP[1]) * TS, 3)}" data-fade-in="0.03" data-volume="1" data-track-index="0"></audio>
 
       <hf-audio-group id="sfx"></hf-audio-group>
 {sfx_tags()}

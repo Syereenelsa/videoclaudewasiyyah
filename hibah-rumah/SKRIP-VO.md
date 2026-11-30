@@ -1,6 +1,6 @@
 # Skrip Voice Over: Promosi Hibah Rumah RM499
 
-> **Rakaman versi 2 sudah dimasukkan** (`assets/voice.wav`, 2:32, dengan ayat 100%). Video kini 2:30 (suara dipercepat 1.075×, nada kekal) dan setiap babak diselaraskan dengan rakaman, jadi masa dalam jadual di bawah ialah masa asal sebelum rakaman.
+> **Rakaman versi 2 sudah dimasukkan** (`assets/voice.wav`, 2:32, dengan ayat 100%). Video kini 2:30 (suara dipercepat ~1.046×, nada kekal; ayat tarikh akhir dibuang) dan setiap babak diselaraskan dengan rakaman, jadi masa dalam jadual di bawah ialah masa asal sebelum rakaman.
 
 **Durasi video:** 1:46.5 (106.5 saat) · **Format:** 1080×1920 (Reels / TikTok / Shorts)
 **Nada:** mesra, tenang, macam bercakap dengan kawan. Perlahan sedikit pada babak 1 dan 8 (emosi), lebih bertenaga pada babak 6 (promosi).
@@ -85,7 +85,7 @@ Masa di kiri ialah bila teks itu **muncul di skrin**. Mula sebut baris itu pada 
 | 1:34.7 | bukan sekadar aset, / | |
 | 1:35.7 | tetapi tempat berteduh untuk orang yang kita sayang. // | Hati muncul di bumbung |
 | 1:38.5 | Jangan tunggu sehingga terlambat. / | |
-| 1:39.5 | Promosi RM499 akan tamat tiga puluh November ini. // | Lencana tarikh tamat |
+| 1:39.5 | ~~Promosi RM499 akan tamat tiga puluh November ini.~~ *(dibuang: tiada tarikh akhir)* | Lencana "Dapatkan promosi sementara masih ada!" muncul pada "Jangan tunggu" |
 | 1:42.2 | Reply "YA" sekarang, / saya akan kongsikan pautan pendaftaran untuk anda. | Butang "Reply YA" |
 
 ---
@@ -106,7 +106,7 @@ Masa di kiri ialah bila teks itu **muncul di skrin**. Mula sebut baris itu pada 
 >
 > Caranya mudah, empat langkah sahaja. Satu, daftar dan buat bayaran melalui pautan yang diberikan. Dua, muat naik dokumen: salinan S&P, surat tawaran pinjaman bank, dokumen MRTA atau MRTT, dan salinan IC penerima hibah. Tiga, skrip akad hibah akan disediakan dan draf akan dikeluarkan untuk semakan. Empat, laksanakan akad ijab dan qabul secara online di bawah pemantauan pihak HQ Wasiyyah melalui aplikasi UsraHDD. Siap!
 >
-> Rumah yang kita beli dengan penuh usaha bukan sekadar aset, tetapi tempat berteduh untuk orang yang kita sayang. Jangan tunggu sehingga terlambat. Promosi RM499 akan tamat tiga puluh November ini. Reply "YA" sekarang, saya akan kongsikan pautan pendaftaran untuk anda.
+> Rumah yang kita beli dengan penuh usaha bukan sekadar aset, tetapi tempat berteduh untuk orang yang kita sayang. Jangan tunggu sehingga terlambat. Reply "YA" sekarang, saya akan kongsikan pautan pendaftaran untuk anda.
 
 ---
 
