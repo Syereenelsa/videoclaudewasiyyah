@@ -1,0 +1,6 @@
+node_modules/
+renders/
+.hyperframes/
+*.mp4
+assets/music.wav
+tools/__pycache__/

@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: 'Montserrat'; src: url('assets/fonts/Montserrat.ttf') format('truetype'); font-weight: 100 900; font-style: normal; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0A1A33; }
+      #root { width: 100%; height: 100%; position: relative; overflow: hidden; font-family: 'Montserrat', sans-serif; color: #FFF8E7; }
+
+      /* Layout: everything is left-aligned at x=120 inside the shared social safe area:
+         y 288-840 -> x 120-888 (768 wide); y 840-1248 -> x 120-780 (660 wide, clears the like/share rail). */
+
+      /* background */
+      #bg { position: absolute; inset: 0; overflow: hidden;
+        background: radial-gradient(ellipse 120% 80% at 50% 30%, #1E4673 0%, #12305A 45%, #081830 100%); }
+      #bg-pattern { position: absolute; left: -240px; top: -240px; width: 1560px; height: 2400px; opacity: .06;
+        background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'><g fill='none' stroke='%23E9C46A' stroke-width='1.2'><path d='M60 14 L73 47 L106 60 L73 73 L60 106 L47 73 L14 60 L47 47 Z'/><rect x='35' y='35' width='50' height='50' transform='rotate(45 60 60)'/><circle cx='60' cy='60' r='9'/></g></svg>");
+        background-size: 120px 120px; }
+      .orb { position: absolute; border-radius: 50%; }
+      #orb1 { left: -260px; top: 80px; width: 820px; height: 820px; background: radial-gradient(circle, rgba(233,196,106,.20) 0%, rgba(233,196,106,0) 65%); }
+      #orb2 { left: 520px; top: 980px; width: 860px; height: 860px; background: radial-gradient(circle, rgba(110,170,235,.20) 0%, rgba(110,170,235,0) 65%); }
+      #orb3 { left: 300px; top: -320px; width: 620px; height: 620px; background: radial-gradient(circle, rgba(255,240,200,.12) 0%, rgba(255,240,200,0) 65%); }
+      #shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4,10,22,0) 60%, rgba(4,10,22,.55) 100%); }
+      #rail { position: absolute; left: 84px; top: 300px; width: 6px; height: 560px; border-radius: 3px; transform-origin: 50% 0%;
+        background: linear-gradient(180deg, #F2CF76, rgba(242,207,118,0)); }
+      #motif { position: absolute; left: 190px; top: 1240px; width: 700px; height: 700px; opacity: .14; }
+      #flash { position: absolute; inset: 0; background: #FFF6DE; opacity: 0; z-index: 20; }
+
+      /* shared */
+      .scene { position: absolute; inset: 0; z-index: 5; }
+      .box { position: absolute; left: 120px; width: 768px; text-align: left; }
+      .boxl { position: absolute; left: 120px; width: 660px; text-align: left; }
+      .kick { display: inline-flex; align-items: center; gap: 12px; padding: 12px 26px; border-radius: 999px;
+        background: linear-gradient(180deg, #F6D98B, #E2B65A); color: #0B1F3A; font-weight: 800; font-size: 30px;
+        letter-spacing: .12em; text-transform: uppercase; box-shadow: 0 10px 26px rgba(0,0,0,.35); }
+      .h1 { font-weight: 900; font-size: 72px; line-height: 1.08; letter-spacing: -.02em; }
+      .h2 { font-weight: 800; font-size: 50px; line-height: 1.15; letter-spacing: -.01em; }
+      .body { font-weight: 600; font-size: 38px; line-height: 1.32; color: rgba(255,248,231,.88); }
+      .small { font-weight: 600; font-size: 30px; color: rgba(255,248,231,.72); }
+      .gold { background: linear-gradient(180deg, #FFF0C2 0%, #F2CF76 45%, #C9962E 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .line { display: block; }
+      .card { position: absolute; border-radius: 30px;
+        background: linear-gradient(165deg, rgba(22,48,88,.92), rgba(8,20,42,.90));
+        border: 1.5px solid rgba(233,196,106,.38);
+        box-shadow: 0 28px 64px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.10); }
+      .icobox { display: flex; align-items: center; justify-content: center; border-radius: 24px; flex: none;
+        background: linear-gradient(160deg, rgba(242,207,118,.22), rgba(242,207,118,.06)); border: 1.5px solid rgba(242,207,118,.45); }
+      .ring { display: flex; align-items: center; justify-content: center; border-radius: 50%; flex: none;
+        background: radial-gradient(circle at 50% 35%, rgba(242,207,118,.30), rgba(242,207,118,.06) 70%); border: 2px solid rgba(242,207,118,.55);
+        box-shadow: 0 0 60px rgba(242,207,118,.22); }
+      .pill { display: inline-flex; align-items: center; gap: 12px; padding: 14px 26px; border-radius: 999px;
+        background: rgba(233,196,106,.14); border: 1.5px solid rgba(233,196,106,.55); font-weight: 800; font-size: 32px; color: #FFE9AE; }
+      .chk { display: flex; align-items: center; gap: 20px; font-weight: 700; font-size: 36px; line-height: 1.2; }
+      .chk .dot { width: 60px; height: 60px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center;
+        background: rgba(108,240,180,.16); border: 2px solid rgba(108,240,180,.7); }
+      .wm { font-weight: 900; font-size: 116px; letter-spacing: .02em; line-height: 1.1; padding-bottom: 6px; }
+      .wm-sub { font-weight: 800; font-size: 38px; letter-spacing: .3em; }
+
+      /* S1 hook */
+      .asset { display: inline-flex; flex-direction: column; align-items: center; gap: 10px; width: 150px; font-weight: 700; font-size: 28px; color: rgba(255,248,231,.85); }
+      .asset .icobox { width: 100px; height: 100px; }
+
+      /* S2 realiti */
+      .rcard { left: 120px; width: 660px; height: 120px; display: flex; align-items: center; gap: 22px; padding: 0 28px; }
+      .rcard .icobox { width: 76px; height: 76px; border-radius: 20px; }
+      .rcard .num { font-weight: 900; font-size: 28px; color: #F2CF76; width: 40px; flex: none; }
+      .rcard .txt { font-weight: 700; font-size: 34px; line-height: 1.18; }
+
+      /* S3 brand */
+      .track { position: relative; height: 14px; border-radius: 999px; background: rgba(255,255,255,.12); }
+      .track i { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; border-radius: 999px; transform-origin: 0 50%;
+        background: linear-gradient(90deg, #C9962E, #F2CF76); }
+      .node { position: absolute; top: -13px; width: 40px; height: 40px; border-radius: 50%; background: #0B1F3A; border: 5px solid #F2CF76; }
+
+      /* S4 rancang */
+      .tcard { left: 120px; width: 660px; height: 150px; display: flex; align-items: center; gap: 26px; padding: 0 30px; }
+      .tcard .icobox { width: 92px; height: 92px; }
+      .tlabel { font-weight: 900; font-size: 28px; letter-spacing: .16em; color: #F2CF76; }
+      .tdesc { font-weight: 700; font-size: 36px; line-height: 1.2; margin-top: 4px; }
+
+      /* S6 benefits */
+      #segs { position: absolute; left: 120px; width: 660px; top: 300px; display: flex; gap: 10px; }
+      #segs .track { flex: 1; height: 10px; }
+      #b-card { left: 120px; width: 660px; top: 340px; height: 740px; }
+      .ben { position: absolute; left: 0; top: 0; width: 660px; height: 740px; padding: 50px 50px 0; }
+      .ben .ring { width: 170px; height: 170px; margin-bottom: 30px; }
+      .ben .no { font-weight: 900; font-size: 28px; letter-spacing: .2em; color: #F2CF76; margin-bottom: 10px; }
+      .ben .tt { font-weight: 900; font-size: 58px; line-height: 1.08; letter-spacing: -.015em; margin-bottom: 20px; }
+      .ben .dd { font-weight: 600; font-size: 36px; line-height: 1.32; color: rgba(255,248,231,.88); }
+      .badge { display: inline-flex; align-items: center; margin-top: 30px; padding: 10px 26px; border-radius: 14px;
+        border: 5px solid #6CF0B4; color: #6CF0B4; font-weight: 900; font-size: 46px; letter-spacing: .08em; }
+
+      /* S7 recap */
+      .tile { width: 320px; height: 170px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 12px;
+        padding: 0 24px; font-weight: 800; font-size: 28px; line-height: 1.15; }
+      .tile .tick { position: absolute; right: 14px; top: 14px; width: 40px; height: 40px; border-radius: 50%; background: #6CF0B4;
+        display: flex; align-items: center; justify-content: center; }
+
+      /* S8 dua sisi */
+      .scard { top: 570px; width: 320px; height: 330px; padding: 34px 26px; }
+      .scard .ring { width: 120px; height: 120px; margin-bottom: 22px; }
+      .stitle { font-weight: 900; font-size: 36px; letter-spacing: .06em; }
+      .sdesc { font-weight: 600; font-size: 28px; line-height: 1.25; color: rgba(255,248,231,.85); margin-top: 8px; }
+      #s-plus { position: absolute; left: 420px; top: 705px; width: 60px; height: 60px; border-radius: 50%; background: #F2CF76; color: #0B1F3A;
+        display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 46px; line-height: 1; z-index: 2; }
+      #s-risk { left: 120px; width: 660px; top: 950px; height: 150px; display: flex; align-items: center; gap: 24px; padding: 0 30px; }
+      #s-risk .t1 { font-weight: 800; font-size: 36px; }
+      #s-risk .t2 { display: inline-flex; align-items: center; gap: 6px; font-weight: 900; font-size: 40px; color: #6CF0B4; }
+
+      /* S9 harga */
+      #p-price { font-weight: 900; font-size: 150px; letter-spacing: -.03em; line-height: 1; }
+      .divider { position: absolute; left: 120px; width: 560px; height: 2px; transform-origin: 0 50%; background: linear-gradient(90deg, #F2CF76, rgba(242,207,118,0)); }
+
+      /* S10 penutup */
+      .cta { display: inline-flex; align-items: center; gap: 14px; padding: 16px 32px; border-radius: 999px; font-weight: 900; font-size: 38px; }
+      .cta.a { background: linear-gradient(180deg, #F6D98B, #E2B65A); color: #0B1F3A; }
+      .cta.b { background: rgba(255,248,231,.10); border: 2px solid rgba(255,248,231,.55); color: #FFF8E7; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="[[DUR]]" data-width="1080" data-height="1920">
+      <div id="bg" data-layout-ignore><div id="bg-pattern"></div><div class="orb" id="orb1"></div><div class="orb" id="orb2"></div><div class="orb" id="orb3"></div><div id="shade"></div></div>
+      <div id="rail" data-layout-ignore></div>
+      <svg id="motif" data-layout-ignore viewBox="0 0 200 200" fill="none" stroke="#F2CF76" stroke-width="1.1"><rect x="40" y="40" width="120" height="120"/><rect x="40" y="40" width="120" height="120" transform="rotate(45 100 100)"/><circle cx="100" cy="100" r="60"/><circle cx="100" cy="100" r="84"/><circle cx="100" cy="100" r="30"/><rect x="65" y="65" width="70" height="70" transform="rotate(22.5 100 100)"/><rect x="65" y="65" width="70" height="70" transform="rotate(67.5 100 100)"/></svg>
+
+      <!-- S1 HOOK -->
+      <div id="s1" class="clip scene" [[CLIP s1]] data-track-index="1">
+        <div id="h-a">
+          <div class="box" style="top:430px"><span class="h1 line" id="h-a1" style="font-size:100px">Kalau esok</span></div>
+          <div class="box" style="top:550px"><span class="h1 line gold" id="h-a2" style="font-size:108px">awak tiada…</span></div>
+        </div>
+        <div id="h-b">
+          <div class="ring" id="h-ring" style="position:absolute;left:120px;top:300px;width:140px;height:140px">[[ico help 82 #F2CF76 2]]</div>
+          <div class="box" style="top:470px"><span class="h2 line" id="h-b1" style="font-size:52px">Siapa yang akan uruskan</span></div>
+          <div class="box" style="top:535px"><span class="h1 line gold" id="h-b2" style="font-size:108px">harta awak?</span></div>
+          <div class="box" style="top:690px;display:flex;gap:14px" id="h-assets">
+            <span class="asset"><span class="icobox">[[ico home 54 #F2CF76 2]]</span>Rumah</span>
+            <span class="asset"><span class="icobox">[[ico car 54 #F2CF76 2]]</span>Kereta</span>
+            <span class="asset"><span class="icobox">[[ico bank 54 #F2CF76 2]]</span>Simpanan</span>
+            <span class="asset"><span class="icobox">[[ico file 54 #F2CF76 2]]</span>Dokumen</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- S2 REALITI -->
+      <div id="s2" class="clip scene" [[CLIP s2]] data-track-index="1">
+        <div class="box" style="top:300px"><span class="kick" id="r-kick">Realitinya</span></div>
+        <div class="box" style="top:385px" id="r-head"><span class="h1 line" style="font-size:64px">Urus pusaka</span><span class="h1 line gold" style="font-size:64px">bukan kerja mudah.</span></div>
+        <div class="card rcard" id="r-c1" style="top:560px"><span class="num">01</span><span class="icobox">[[ico file 44 #F2CF76 2]]</span><span class="txt">Dokumen perlu dikumpul &amp; disusun</span></div>
+        <div class="card rcard" id="r-c2" style="top:696px"><span class="num">02</span><span class="icobox">[[ico users 44 #F2CF76 2]]</span><span class="txt">Pelbagai pihak perlu dihubungi</span></div>
+        <div class="card rcard" id="r-c3" style="top:832px"><span class="num">03</span><span class="icobox">[[ico scale 44 #F2CF76 2]]</span><span class="txt">Proses mahkamah perlu dilalui</span></div>
+        <div class="boxl" style="top:1000px" id="r-foot"><span class="body line">…semuanya ketika keluarga</span><span class="h2 line gold" style="font-size:50px">masih berduka.</span></div>
+      </div>
+
+      <!-- S3 BRAND -->
+      <div id="s3" class="clip scene" [[CLIP s3]] data-track-index="1">
+        <div class="box" style="top:320px"><span class="h2 line" id="b-pre" style="font-size:46px">Sebab itu ada</span></div>
+        <div class="box" style="top:400px" id="b-lock">
+          <div class="ring" style="width:150px;height:150px;margin-bottom:20px" id="b-ring">[[ico shield 84 #F2CF76 2]]</div>
+          <span class="wm line gold" id="b-wm">WASITAH</span>
+          <span class="wm-sub line" id="b-sub">KHAIRIAT PUSAKA</span>
+        </div>
+        <div class="boxl" style="top:860px" id="b-desc"><span class="body line" style="font-size:40px;font-weight:700">Bantu keluarga urus pusaka,</span><span class="body line" style="font-size:40px;font-weight:700">dari mula hingga selesai.</span></div>
+        <div class="boxl" style="top:1020px;width:600px" id="b-trackwrap">
+          <div style="display:flex;justify-content:space-between;margin-bottom:24px" class="small"><span>MULA</span><span>SELESAI</span></div>
+          <div class="track" style="margin:0 20px"><i id="b-fill"></i><span class="node" style="left:-20px"></span><span class="node" id="b-node2" style="right:-20px"></span></div>
+        </div>
+      </div>
+
+      <!-- S4 RANCANG -->
+      <div id="s4" class="clip scene" [[CLIP s4]] data-track-index="1">
+        <div class="box" style="top:300px"><span class="kick" id="t-kick">Bezanya</span></div>
+        <div class="box" style="top:385px" id="t-head"><span class="h2 line" style="font-size:52px">Ia bermula semasa</span><span class="h1 line gold" style="font-size:68px">awak masih hidup.</span></div>
+        <div class="card tcard" id="t-c1" style="top:570px"><div class="icobox">[[ico calendar 50 #F2CF76 2]]</div><div><div class="tlabel">SEKARANG</div><div class="tdesc">Awak buat keputusan awal</div></div></div>
+        <svg id="t-arrow" style="position:absolute;left:146px;top:728px" width="40" height="56" viewBox="0 0 40 56" fill="none" stroke="#F2CF76" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4v44M6 34l14 14 14-14"/></svg>
+        <div class="card tcard" id="t-c2" style="top:790px"><div class="icobox">[[ico users 50 #F2CF76 2]]</div><div><div class="tlabel">NANTI</div><div class="tdesc">Keluarga tahu apa nak buat</div></div></div>
+        <div class="boxl" style="top:990px" id="t-foot"><span class="pill" style="font-size:36px">[[ico check 36 #6CF0B4 3]] Tak perlu meraba-raba</span></div>
+      </div>
+
+      <!-- S5 6 MANFAAT -->
+      <div id="s5" class="clip scene" [[CLIP s5]] data-track-index="1">
+        <div class="box" style="top:330px;width:300px"><span class="gold line" id="m-num" style="font-weight:900;font-size:380px;line-height:1">6</span></div>
+        <div class="box" style="top:440px;left:420px;width:460px"><span class="h1 line" id="m-lbl" style="font-size:76px">MANFAAT</span><span class="h2 line" id="m-lbl2" style="font-size:44px;color:#F2CF76">dalam satu pelan</span></div>
+        <div class="box" style="top:760px"><span class="small line" id="m-note">*bergantung pada pakej yang diambil</span></div>
+      </div>
+
+      <!-- S6 BENEFITS -->
+      <div id="s6" class="clip scene" [[CLIP s6]] data-track-index="1">
+        <div id="segs"><span class="track"><i id="sg1"></i></span><span class="track"><i id="sg2"></i></span><span class="track"><i id="sg3"></i></span><span class="track"><i id="sg4"></i></span><span class="track"><i id="sg5"></i></span><span class="track"><i id="sg6"></i></span></div>
+        <div class="card" id="b-card">
+          <div class="ben" id="bn1"><div class="ring">[[ico board 92 #F2CF76 1.8]]</div><div class="no">MANFAAT 01</div><div class="tt">Sesi Penerangan Pusaka</div><div class="dd">Keluarga diberi penerangan supaya faham apa yang perlu dibuat.</div></div>
+          <div class="ben" id="bn2"><div class="ring">[[ico heart 92 #F2CF76 1.8]]</div><div class="no">MANFAAT 02</div><div class="tt">Khairiat Kematian</div><div class="dd">Bantuan untuk keluarga selepas kematian, meringankan kos awal.</div></div>
+          <div class="ben" id="bn3"><div class="ring">[[ico coins 92 #F2CF76 1.8]]</div><div class="no">MANFAAT 03</div><div class="tt">Peruntukan Pusaka</div><div class="dd">Dana khas tampung kos urus pusaka. Tak perlu keluar beribu ringgit dari poket sendiri.</div></div>
+          <div class="ben" id="bn4"><div class="ring">[[ico vault 92 #F2CF76 1.8]]</div><div class="no">MANFAAT 04</div><div class="tt">Simpanan di Bilik Kebal</div><div class="dd">Dokumen penting disimpan selamat. Awak juga terima satu salinan.</div></div>
+          <div class="ben" id="bn5"><div class="ring">[[ico usercheck 92 #F2CF76 1.8]]</div><div class="no">MANFAAT 05</div><div class="tt">Dokumen Pelantikan Wasi</div><div class="dd">Tentukan siapa yang uruskan pusaka awak.</div><span class="badge" id="bd5">PERCUMA*</span></div>
+          <div class="ben" id="bn6"><div class="ring">[[ico scroll 92 #F2CF76 1.8]]</div><div class="no">MANFAAT 06</div><div class="tt">Dokumen Wasiat</div><div class="dd">Wasiat awak disediakan dengan teratur.</div><span class="badge" id="bd6">PERCUMA*</span></div>
+        </div>
+        <div class="boxl" style="top:1110px"><span class="small line" id="b-note">*Bergantung pada pakej yang diambil</span></div>
+      </div>
+
+      <!-- S7 RECAP -->
+      <div id="s7" class="clip scene" [[CLIP s7]] data-track-index="1">
+        <div class="box" style="top:300px" id="c-head"><span class="h2 line" style="font-size:52px">Semuanya dalam</span><span class="h1 line gold" style="font-size:76px">satu pelan</span></div>
+        <div class="card tile" id="c1" style="left:120px;top:480px">[[ico board 54 #F2CF76 1.8]]<span>Penerangan Pusaka</span><span class="tick">[[ico check 24 #0B1F3A 3.4]]</span></div>
+        <div class="card tile" id="c2" style="left:460px;top:480px">[[ico heart 54 #F2CF76 1.8]]<span>Khairiat Kematian</span><span class="tick">[[ico check 24 #0B1F3A 3.4]]</span></div>
+        <div class="card tile" id="c3" style="left:120px;top:668px">[[ico coins 54 #F2CF76 1.8]]<span>Peruntukan Pusaka</span><span class="tick">[[ico check 24 #0B1F3A 3.4]]</span></div>
+        <div class="card tile" id="c4" style="left:460px;top:668px">[[ico vault 54 #F2CF76 1.8]]<span>Bilik Kebal</span><span class="tick">[[ico check 24 #0B1F3A 3.4]]</span></div>
+        <div class="card tile" id="c5" style="left:120px;top:856px">[[ico usercheck 54 #F2CF76 1.8]]<span>Pelantikan Wasi</span><span class="tick">[[ico check 24 #0B1F3A 3.4]]</span></div>
+        <div class="card tile" id="c6" style="left:460px;top:856px">[[ico scroll 54 #F2CF76 1.8]]<span>Dokumen Wasiat</span><span class="tick">[[ico check 24 #0B1F3A 3.4]]</span></div>
+      </div>
+
+      <!-- S8 DUA SISI -->
+      <div id="s8" class="clip scene" [[CLIP s8]] data-track-index="1">
+        <div class="box" style="top:300px"><span class="kick" id="d-kick">Perlindungan</span></div>
+        <div class="box" style="top:385px" id="d-head"><span class="h2 line" style="font-size:52px">Lindungi keluarga</span><span class="h1 line gold" style="font-size:76px">dari dua sisi</span></div>
+        <div class="card scard" id="d-c1" style="left:120px"><div class="ring">[[ico file 62 #F2CF76 1.9]]</div><div class="stitle">DOKUMEN</div><div class="sdesc">Tersusun &amp; disimpan selamat</div></div>
+        <div id="s-plus">+</div>
+        <div class="card scard" id="d-c2" style="left:460px"><div class="ring">[[ico cash 62 #F2CF76 1.9]]</div><div class="stitle">KEWANGAN</div><div class="sdesc">Kos urus pusaka ditampung</div></div>
+        <div class="card" id="s-risk"><span class="icobox" style="width:88px;height:88px">[[ico snow 50 #9FD8FF 2.2]]</span><div><span class="t1 line">Risiko harta terbeku</span><span class="t2">[[ico down 40 #6CF0B4 3]]berkurang</span></div></div>
+      </div>
+
+      <!-- S9 HARGA -->
+      <div id="s9" class="clip scene" [[CLIP s9]] data-track-index="1">
+        <div class="box" style="top:300px"><span class="kick" id="p-kick">Harga</span></div>
+        <div class="box" style="top:385px"><span class="h2 line" id="p-from" style="font-size:44px">Bermula dari</span></div>
+        <div class="box" style="top:440px" id="p-row"><span class="gold line" id="p-price">RM32.40</span><span class="h2 line" id="p-unit" style="font-size:46px;margin-top:6px">sebulan</span></div>
+        <div class="box" style="top:670px"><span class="pill" id="p-pill">[[ico calendar 32 #F2CF76 2.4]] Tempoh 180 bulan (15 tahun)</span></div>
+        <div class="divider" id="p-div" style="top:782px"></div>
+        <div class="boxl" style="top:812px"><span class="h2 line" id="p-q" style="font-size:44px">Kalau awak meninggal lebih awal?</span></div>
+        <div class="boxl" style="top:950px;display:flex;flex-direction:column;gap:24px">
+          <div class="chk" id="p-k1"><span class="dot">[[ico check 34 #6CF0B4 3.2]]</span><span>Baki bayaran <span style="color:#6CF0B4">tak perlu</span> dihabiskan</span></div>
+          <div class="chk" id="p-k2"><span class="dot">[[ico shield 32 #6CF0B4 2.6]]</span><span>Perlindungan tetap berjalan untuk keluarga</span></div>
+        </div>
+      </div>
+
+      <!-- S10 PENUTUP -->
+      <div id="s10" class="clip scene" [[CLIP s10]] data-track-index="1">
+        <div class="box" style="top:360px" id="e-a"><span class="h2 line" style="font-size:52px">Lebih baik</span><span class="h1 line gold" style="font-size:84px">rancang awal</span><span class="h2 line" style="font-size:44px;margin-top:10px">daripada menyesal kemudian.</span></div>
+        <div class="box" style="top:320px" id="e-b"><span class="h2 line" style="font-size:44px">Kalau jawapannya belum ada,</span><span class="h1 line gold" style="font-size:68px">mulakan hari ini.</span></div>
+        <div class="box" style="top:500px" id="e-lock">
+          <div class="ring" style="width:120px;height:120px;margin-bottom:18px">[[ico shield 68 #F2CF76 2]]</div>
+          <span class="wm line gold" style="font-size:100px">WASITAH</span>
+          <span class="wm-sub line" style="font-size:34px">KHAIRIAT PUSAKA</span>
+          <span class="small line" style="margin-top:20px">oleh Syarikat Wasiyyah Berhad</span>
+        </div>
+        <div class="boxl" style="top:920px;display:flex;gap:20px" id="e-cta">
+          <span class="cta a" id="e-save">[[ico bookmark 36 #0B1F3A 2.6]] Save</span>
+          <span class="cta b" id="e-follow">[[ico plus 36 #FFF8E7 2.8]] Follow</span>
+        </div>
+        <div class="boxl" style="top:1030px"><span class="small line" id="e-note">untuk lebih banyak info pusaka</span></div>
+      </div>
+
+      <div id="flash" data-layout-ignore></div>
+
+      <audio id="music" class="clip" src="assets/music.wav" data-start="0" data-duration="[[DUR]]" data-volume="0.45" data-track-index="2"></audio>
+      <hf-audio-group id="sfx"></hf-audio-group>
+[[SFX]]
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const DUR = [[DUR]];
+      const T = [[SCENES]];   // scene start times (seconds)
+      const BEN = [[BEN]];    // benefit start times, relative to s6
+      const IN = (s, t, o = {}) => tl.fromTo(s, { opacity: 0, y: o.y ?? 30, x: o.x ?? 0, scale: o.s ?? 0.96, filter: 'blur(8px)' },
+        { opacity: 1, y: 0, x: 0, scale: 1, filter: 'blur(0px)', duration: o.d ?? 0.5, ease: o.e ?? 'power3.out', stagger: o.st ?? 0 }, t);
+      const POP = (s, t, o = {}) => tl.fromTo(s, { opacity: 0, scale: o.s ?? 0.4 },
+        { opacity: 1, scale: 1, duration: o.d ?? 0.5, ease: 'back.out(2.2)', stagger: o.st ?? 0 }, t);
+      const SLAM = (s, t, o = {}) => tl.fromTo(s, { opacity: 0, scale: o.s ?? 1.8, filter: 'blur(10px)' },
+        { opacity: 1, scale: 1, filter: 'blur(0px)', duration: o.d ?? 0.28, ease: 'power4.in' }, t);
+      const OUT = (s, t, d = 0.32) => tl.to(s, { opacity: 0, y: -24, filter: 'blur(8px)', duration: d, ease: 'power2.in' }, t);
+      const FILL = (s, t, d) => tl.fromTo(s, { scaleX: 0 }, { scaleX: 1, duration: d, ease: 'none' }, t);
+      const COUNT = (s, a, b, t, d, f) => { const el = document.querySelector(s); const o = { v: a };
+        tl.to(o, { v: b, duration: d, ease: 'power2.out', onUpdate: () => { el.textContent = f(o.v); } }, t); };
+      const FLASH = (t) => tl.fromTo('#flash', { opacity: 0.32 }, { opacity: 0, duration: 0.42, ease: 'power2.out', immediateRender: false }, t);
+
+      /* background drift (whole video) */
+      tl.fromTo('#bg-pattern', { x: 0, y: 0 }, { x: -120, y: -240, duration: DUR, ease: 'none' }, 0);
+      tl.fromTo('#orb1', { x: 0, y: 0 }, { x: 180, y: 260, duration: DUR, ease: 'sine.inOut' }, 0);
+      tl.fromTo('#orb2', { x: 0, y: 0 }, { x: -260, y: -220, duration: DUR, ease: 'sine.inOut' }, 0);
+      tl.fromTo('#orb3', { x: 0, y: 0, scale: 1 }, { x: -140, y: 120, scale: 1.25, duration: DUR, ease: 'sine.inOut' }, 0);
+      tl.fromTo('#motif', { rotation: 0, scale: 0.9 }, { rotation: 45, scale: 1.05, duration: DUR, ease: 'none' }, 0);
+      tl.fromTo('#rail', { scaleY: 0 }, { scaleY: 1, duration: 1.2, ease: 'power3.out' }, 0.2);
+
+      /* S1 hook: the title is already on screen at frame 0 (thumbnail) */
+      let b = T.s1;
+      tl.fromTo('#h-a', { scale: 1.06, transformOrigin: '0% 50%' }, { scale: 1, duration: 2.0, ease: 'power2.out' }, b);
+      tl.fromTo('#h-a2', { x: -12 }, { x: 0, duration: 0.5, ease: 'power3.out' }, b + 0.5);
+      FLASH(b + 0.55);
+      OUT('#h-a', b + 2.15, 0.28);
+      POP('#h-ring', b + 2.4);
+      IN('#h-b1', b + 2.55, { y: 20 });
+      SLAM('#h-b2', b + 2.95, { s: 1.5 });
+      IN('#h-assets .asset', b + 3.8, { y: 40, st: 0.18 });
+      OUT('#h-b', b + 5.85);
+
+      /* S2 realiti */
+      b = T.s2;
+      POP('#r-kick', b + 0.1);
+      IN('#r-head .line', b + 0.25, { st: 0.25 });
+      IN('#r-c1', b + 1.4, { x: -80, y: 0 });
+      IN('#r-c2', b + 2.8, { x: -80, y: 0 });
+      IN('#r-c3', b + 4.2, { x: -80, y: 0 });
+      IN('#r-foot .line', b + 6.0, { st: 0.35, d: 0.7 });
+      tl.to(['#r-c1', '#r-c2', '#r-c3'], { opacity: 0.55, duration: 0.6 }, b + 6.0);
+      OUT(['#r-kick', '#r-head', '#r-c1', '#r-c2', '#r-c3', '#r-foot'], T.s3 - 0.45);
+
+      /* S3 brand */
+      b = T.s3;
+      IN('#b-pre', b + 0.1, { y: 16 });
+      POP('#b-ring', b + 0.75, { s: 0.2, d: 0.6 });
+      SLAM('#b-wm', b + 0.85, { s: 1.4, d: 0.3 });
+      FLASH(b + 1.12);
+      tl.fromTo('#b-sub', { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.7, ease: 'power3.out' }, b + 1.25);
+      IN('#b-desc .line', b + 2.7, { st: 0.3 });
+      IN('#b-trackwrap', b + 3.5, { y: 16 });
+      FILL('#b-fill', b + 3.8, 1.6);
+      POP('#b-node2', b + 5.4, { s: 0.3 });
+      OUT(['#b-pre', '#b-lock', '#b-desc', '#b-trackwrap'], T.s4 - 0.45);
+
+      /* S4 rancang */
+      b = T.s4;
+      POP('#t-kick', b + 0.1);
+      IN('#t-head .line', b + 0.25, { st: 0.3 });
+      IN('#t-c1', b + 2.1, { x: -70, y: 0 });
+      tl.fromTo('#t-arrow', { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out' }, b + 3.1);
+      IN('#t-c2', b + 3.6, { x: -70, y: 0 });
+      POP('#t-foot', b + 5.1);
+      OUT(['#t-kick', '#t-head', '#t-c1', '#t-arrow', '#t-c2', '#t-foot'], T.s5 - 0.45);
+
+      /* S5 6 manfaat */
+      b = T.s5;
+      POP('#m-num', b + 0.05, { s: 0.3, d: 0.6 });
+      COUNT('#m-num', 1, 6, b + 0.1, 0.9, v => String(Math.round(v)));
+      IN('#m-lbl', b + 0.7, { x: 40, y: 0 });
+      IN('#m-lbl2', b + 0.95, { x: 40, y: 0 });
+      IN('#m-note', b + 1.3, { y: 10 });
+      OUT(['#m-num', '#m-lbl', '#m-lbl2', '#m-note'], T.s6 - 0.38);
+
+      /* S6 benefits */
+      b = T.s6;
+      const BEND = T.s7 - 0.4;
+      IN('#segs', b, { y: -10, d: 0.4 });
+      IN('#b-card', b + 0.05, { y: 40, d: 0.55 });
+      BEN.forEach((r, i) => {
+        const id = '#bn' + (i + 1);
+        const t0 = b + r;
+        const t1 = i < 5 ? b + BEN[i + 1] : BEND;
+        FILL('#sg' + (i + 1), t0, t1 - t0);
+        tl.fromTo(id, { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.45, ease: 'power3.out' }, t0 + 0.1);
+        POP(id + ' .ring', t0 + 0.15, { s: 0.5 });
+        if (i < 5) tl.to(id, { opacity: 0, x: -60, duration: 0.3, ease: 'power2.in' }, t1 - 0.25);
+      });
+      tl.fromTo('#bd5', { opacity: 0, scale: 2.2 }, { opacity: 1, scale: 1, duration: 0.24, ease: 'power4.in' }, b + BEN[4] + 0.55);
+      tl.fromTo('#bd6', { opacity: 0, scale: 2.2 }, { opacity: 1, scale: 1, duration: 0.24, ease: 'power4.in' }, b + BEN[5] + 0.55);
+      IN('#b-note', b + BEN[4] + 0.6, { y: 10 });
+      OUT(['#segs', '#b-card', '#b-note'], BEND);
+
+      /* S7 recap */
+      b = T.s7;
+      IN('#c-head .line', b + 0.1, { st: 0.25 });
+      POP(['#c1', '#c2', '#c3', '#c4', '#c5', '#c6'], b + 0.7, { s: 0.6, st: 0.22 });
+      POP('#s7 .tick', b + 1.0, { s: 0.2, st: 0.22 });
+      OUT(['#c-head', '#c1', '#c2', '#c3', '#c4', '#c5', '#c6'], T.s8 - 0.45);
+
+      /* S8 dua sisi */
+      b = T.s8;
+      POP('#d-kick', b + 0.1);
+      IN('#d-head .line', b + 0.25, { st: 0.3 });
+      IN('#d-c1', b + 1.5, { x: -70, y: 0 });
+      POP('#s-plus', b + 2.05, { s: 0.2 });
+      IN('#d-c2', b + 2.25, { x: 70, y: 0 });
+      IN('#s-risk', b + 3.9, { y: 40 });
+      OUT(['#d-kick', '#d-head', '#d-c1', '#s-plus', '#d-c2', '#s-risk'], T.s9 - 0.45);
+
+      /* S9 harga */
+      b = T.s9;
+      POP('#p-kick', b + 0.1);
+      IN('#p-from', b + 0.25, { y: 14 });
+      tl.fromTo('#p-row', { opacity: 0, scale: 0.7, transformOrigin: '0% 50%' }, { opacity: 1, scale: 1, duration: 0.45, ease: 'back.out(2)' }, b + 0.6);
+      COUNT('#p-price', 0, 32.40, b + 0.65, 1.0, v => 'RM' + v.toFixed(2));
+      POP('#p-pill', b + 2.1);
+      tl.fromTo('#p-div', { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.5, ease: 'power2.out' }, b + 3.9);
+      IN('#p-q', b + 4.1, { y: 18 });
+      IN('#p-k1', b + 5.4, { x: -60, y: 0 });
+      IN('#p-k2', b + 6.7, { x: -60, y: 0 });
+      OUT(['#p-kick', '#p-from', '#p-row', '#p-pill', '#p-div', '#p-q', '#p-k1', '#p-k2'], T.s10 - 0.45);
+
+      /* S10 penutup */
+      b = T.s10;
+      IN('#e-a .line', b + 0.1, { st: 0.35 });
+      OUT('#e-a', b + 2.55, 0.28);
+      IN('#e-b .line', b + 2.85, { st: 0.3 });
+      POP('#e-lock .ring', b + 3.8, { s: 0.2, d: 0.6 });
+      IN('#e-lock .wm', b + 3.9, { y: 20, s: 1.15 });
+      IN('#e-lock .wm-sub', b + 4.15, { x: 30, y: 0 });
+      IN('#e-lock .small', b + 4.4, { y: 10 });
+      POP('#e-save', b + 5.0);
+      POP('#e-follow', b + 5.25);
+      IN('#e-note', b + 5.5, { y: 10 });
+      tl.to('#e-save', { scale: 1.08, duration: 0.3, yoyo: true, repeat: 1, ease: 'power1.inOut' }, b + 6.2);
+      tl.to('#s10', { opacity: 0, duration: 0.6, ease: 'power1.in' }, DUR - 0.6);
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
