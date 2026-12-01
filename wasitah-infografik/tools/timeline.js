@@ -185,12 +185,11 @@
       tl.fromTo(['#ticket', '#tk-from', '#tk-price'], { opacity: 0, y: 50, rotation: -3 }, { opacity: 1, y: 0, rotation: 0, duration: 0.5, ease: 'back.out(1.6)' }, B.price1 + 0.1);
       COUNT('#tk-price', 0, 32.40, B.price1 + 0.5, 1.1, (v) => 'RM' + v.toFixed(2));
       IN('#tk-unit', B.price1 + 1.2, { y: 10 });
-      IN('#perday', B.price1 + 1.7, { y: 10 });
       POP(['#donut', '#dn-t'], B.price2 + 0.1, { s: 0.4 });
       DRAW('#donutc', 604, B.price2 + 0.4, 1.2);
       COUNT('#dn-t b', 0, 180, B.price2 + 0.4, 1.2, (v) => String(Math.round(v)));
       POP('#dn-tag', B.price2 + 1.6, { s: 0.4 });
-      OUT(['#ticket', '#tk-from', '#tk-price', '#tk-unit', '#perday', '#donut', '#dn-t', '#dn-tag'], B.price3 - 0.05, { y: -40 });
+      OUT(['#ticket', '#tk-from', '#tk-price', '#tk-unit', '#donut', '#dn-t', '#dn-tag'], B.price3 - 0.05, { y: -40 });
       IN('#dgrid', B.price3 + 0.1, { y: 30 });
       const dots = $$('#dgrid i');
       tl.to(dots.slice(0, 54), { backgroundColor: GOLD, duration: 0.12, stagger: 0.018 }, B.price3 + 0.4);

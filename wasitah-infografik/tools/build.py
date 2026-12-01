@@ -32,7 +32,7 @@ BEATS = [
     ("beza2", None, "Keputusan, dokumen dan dana +siap awal+.", 1.4),
     ("beza3", None, "Keluarga tak perlu !meraba-raba! nanti.", 1.6),
     ("m0", 4, "Ada *6 manfaat* utama, ikut pakej awak:", 1.0),
-    ("m1", None, "1. *Sesi penerangan pusaka*, supaya keluarga tahu apa perlu dibuat.", 0.9),
+    ("m1", None, "1. *Khutbah pusaka*: sesi penerangan supaya keluarga tahu apa perlu dibuat.", 0.9),
     ("m2", None, "2. *Khairiat kematian*, bantu ringankan kos awal keluarga.", 1.1),
     ("m3", None, "3. *Peruntukan pusaka*: dana khas tampung kos urus pusaka.", 1.1),
     ("m4", None, "4. *Bilik kebal*: dokumen disimpan selamat, awak dapat +salinan+.", 1.1),
@@ -308,7 +308,7 @@ def scenes_html():
     # ---- S7 ring of badges
     cx, cy, R = 480, 900, 236
     import math
-    labels = [("board", "Penerangan"), ("heart", "Khairiat"), ("battery", "Dana pusaka"), ("lock", "Bilik kebal"), ("usercheck", "Wasi"), ("scroll", "Wasiat")]
+    labels = [("board", "Khutbah"), ("heart", "Khairiat"), ("battery", "Dana pusaka"), ("lock", "Bilik kebal"), ("usercheck", "Wasi"), ("scroll", "Wasiat")]
     ring = [f'<svg class="abs" data-layout-ignore style="left:0;top:0" width="1080" height="1920" viewBox="0 0 1080 1920">']
     pts = []
     for i in range(6):
@@ -364,7 +364,6 @@ def scenes_html():
         box("ticket", 180, 650, 600, 260, ticket)
         + box("tk-from", 180, 676, 600, 40, "bermula dari", "tkfrom")
         + box("tk-price", 180, 714, 600, 126, "RM32.40", "tkprice") + box("tk-unit", 180, 842, 600, 46, "sebulan", "tkunit")
-        + box("perday", 180, 932, 600, 50, '<span class="ital">≈ RM1.08 sehari</span>', "center")
         + box("donut", 360, 990, 240, 240, donut) + box("dn-t", 360, 1060, 240, 110, '<b>180</b><small>bulan</small>', "dnt")
         + box("dn-tag", 150, 1080, 190, 60, tag("15 tahun", NAVY2), "center")
         + box("dgrid", 222, 650, 536, 430, dots, "dotgrid")

@@ -20,7 +20,7 @@ bar kemajuan 9 bahagian di atas. Setiap ayat ada ilustrasi metafora yang bergera
 | 12 | | Keputusan, dokumen dan dana **siap awal**. | Dokumen, fail dan syiling masuk kotak PELAN, kotak ditutup ✓ |
 | 13 | | Keluarga tak perlu **meraba-raba** nanti. | Maze: tanda soal hilang, laluan hijau terus ke penghujung ✓ |
 | 14 | 05 6 MANFAAT | Ada **6 manfaat** utama, ikut pakej awak: | 6 heksagon bernombor, "ikut pakej" |
-| 15 | | 1. **Sesi penerangan pusaka**, supaya keluarga tahu apa perlu dibuat. | Laptop dengan panggilan video (pembentang + keluarga) |
+| 15 | | 1. **Khutbah pusaka**: sesi penerangan supaya keluarga tahu apa perlu dibuat. | Laptop dengan panggilan video (pembentang + keluarga) |
 | 16 | | 2. **Khairiat kematian**, bantu ringankan kos awal keluarga. | Resit KOS AWAL dicetak, lencana hijau "DIBANTU", "beban lebih ringan" |
 | 17 | | 3. **Peruntukan pusaka**: dana khas tampung kos urus pusaka. | Bateri DANA PUSAKA dicas 0 → 100% |
 | 18 | | 4. **Bilik kebal**: dokumen disimpan selamat, awak dapat **salinan**. | Fail berkunci, salinan terbang ke telefon: "Salinan untuk awak" |
@@ -29,7 +29,7 @@ bar kemajuan 9 bahagian di atas. Setiap ayat ada ilustrasi metafora yang bergera
 | 21 | 07 KENAPA | Ia lindungi keluarga dari **dua sisi**: | Neraca senget |
 | 22 | | **dokumen** dan **kewangan**. | Dokumen dan syiling masuk, neraca jadi seimbang ✓ |
 | 23 | | Risiko harta **terbeku** pun **berkurang**. | Rumah dalam kiub ais, ais retak dan pecah, "risiko berkurang" |
-| 24 | 08 HARGA | Harga bermula **RM32.40** sebulan, | Tiket emas, harga dikira naik; "≈ RM1.08 sehari" |
+| 24 | 08 HARGA | Harga bermula **RM32.40** sebulan, | Tiket emas, harga dikira naik |
 | 25 | | untuk tempoh **180 bulan**. | Cincin 180 bulan terisi, "15 tahun" |
 | 26 | | Meninggal awal? **Baki bayaran** tak perlu dihabiskan, | Grid 180 titik (1 titik = 1 bulan): yang dibayar emas, baki bertukar hijau |
 | 27 | | dan perlindungan **tetap berjalan**. | Payung WASITAH atas bingkai keluarga |
@@ -38,6 +38,5 @@ bar kemajuan 9 bahagian di atas. Setiap ayat ada ilustrasi metafora yang bergera
 
 ## Nota
 
-- "≈ RM1.08 sehari" dikira daripada RM32.40 ÷ 30 hari. Buang kalau tak mahu.
-- **"Khutbah pusaka"** ditulis sebagai **Sesi penerangan pusaka** kerana nama asalnya tidak pasti.
+- Manfaat 1 kekal dengan nama asal: **Khutbah pusaka**.
 - Babak Save & Follow dibuang.
