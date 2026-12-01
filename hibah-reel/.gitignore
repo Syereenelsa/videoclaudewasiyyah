@@ -1,0 +1,7 @@
+# Large media kept out of git; regenerate with tools/cut.py
+assets/aroll.mp4
+assets/voice.wav
+assets/source.mp4
+renders/
+.hyperframes/
+node_modules/

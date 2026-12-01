@@ -1,0 +1,61 @@
+<template>
+  <style>
+#cta{position:absolute;inset:0;overflow:visible;pointer-events:none;color:#111;font-family:'Plus Jakarta Sans',sans-serif}
+#cta .sc{position:absolute;left:0;top:0;width:1080px;height:960px;transform:translate(72px,168px) scale(0.8);transform-origin:0 0}
+#cta .bar{position:absolute;left:60px;right:60px;top:150px;height:58px;display:flex;justify-content:space-between;align-items:center;
+  border:3px solid #111;background:#FBFAF6;padding:0 22px;transform-origin:0 50%}
+#cta .bar .t{font-family:'Space Mono',monospace;font-weight:700;font-size:35px;letter-spacing:.14em}
+#cta .dots{display:flex;gap:9px;align-items:center}
+#cta .dots i{width:13px;height:13px;border-radius:50%;background:#111}
+#cta .dots i.on{background:#F7D728;border-radius:2px;outline:2.5px solid #111;width:15px;height:15px}
+#cta .dots i.off{background:#cfcfcf}
+#cta .ttl{position:absolute;left:60px;top:236px;font-family:'Anton',sans-serif;font-size:100px;line-height:1.06;text-transform:uppercase;white-space:nowrap}
+#cta .hl{display:inline-block;background:#F7D728;padding:6px 14px 0;line-height:1.12}
+#cta .ab{position:absolute}
+#cta .box{position:absolute;border:4px solid #111;background:#FBFAF6;box-shadow:8px 8px 0 #111;display:flex;align-items:center;justify-content:center;gap:16px}
+#cta .box.y{background:#F7D728}
+#cta .box.k{background:#111;color:#F7D728}
+#cta .box.d{border-style:dashed;box-shadow:none}
+#cta .anton{font-family:'Anton',sans-serif;text-transform:uppercase;line-height:1}
+#cta .mono{font-family:'Space Mono',monospace;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+#cta .lab{position:absolute;font-family:'Space Mono',monospace;font-weight:700;font-size:35px;letter-spacing:.12em;text-transform:uppercase;background:#FBFAF6;padding:2px 8px;white-space:nowrap}
+#cta .chip{position:absolute;display:flex;align-items:center;gap:12px;border:3.5px solid #111;background:#FBFAF6;padding:10px 20px;font-weight:800;font-size:35px;box-shadow:6px 6px 0 #111}
+#cta .chip.y{background:#F7D728}
+#cta .stamp{position:absolute;font-family:'Anton',sans-serif;text-transform:uppercase;border:7px solid #111;padding:8px 26px 4px;line-height:1.05;background:#FBFAF6}
+#cta .stamp.r{color:#D93A3F;border-color:#D93A3F}
+#cta .stamp.y{background:#F7D728}
+#cta .tag{position:absolute;font-family:'Space Mono',monospace;font-weight:700;font-size:35px;letter-spacing:.1em;background:#F7D728;border:3px solid #111;padding:5px 14px;white-space:nowrap}
+#cta .ic{flex:none}
+#cta .ln{position:absolute;background:#111;transform-origin:0 50%}
+</style>
+  <div id="cta" data-composition-id="cta" data-width="1080" data-height="1920">
+  <div class="sc">
+  <div class="bar"><span class="t">CHECKLIST PERANCANGAN · PART 2</span></div>
+  <div class="ttl" id="k-t">Nak <span class="hl">checklist?</span></div>
+  <div class="box" id="k-b" style="left:60px;top:400px;width:960px;height:190px;gap:30px"><svg class="ic" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"/></svg><span class="anton" style="font-size:96px">Komen</span>
+    <span class="anton" id="k-kw" style="font-size:110px;background:#111;color:#F7D728;padding:10px 26px 2px">Hibah</span></div>
+  <div class="box y" id="k-f" style="left:60px;top:640px;width:600px;height:110px;gap:16px"><span class="anton" style="font-size:60px">Follow untuk part 2</span><svg class="ic" width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M14 5l7 7-7 7"/></svg></div>
+  <div class="lab" id="k-l" style="left:60px;top:785px;font-size:35px">→ jenis-jenis hibah &amp; mana sesuai</div>
+</div>
+  </div>
+  <script>
+
+const tl = gsap.timeline({ paused: true });
+const IN=(s,t,o={})=>tl.fromTo(s,{opacity:0,y:o.y??30,x:o.x??0,scale:o.s??1},{opacity:1,y:0,x:0,scale:1,duration:o.d??0.38,ease:o.e??'power3.out',stagger:o.st??0,immediateRender:true},t);
+const POP=(s,t,o={})=>tl.fromTo(s,{opacity:0,scale:o.s??0.4,rotation:o.r0??0},{opacity:1,scale:1,rotation:o.r??0,duration:o.d??0.45,ease:'back.out(2.4)',stagger:o.st??0},t);
+const SLAM=(s,t,o={})=>tl.fromTo(s,{opacity:0,scale:o.s??2.2,rotation:o.r??0},{opacity:1,scale:1,rotation:o.r??0,duration:o.d??0.22,ease:'power4.in'},t);
+const WIPE=(s,t,o={})=>tl.fromTo(s,{scaleX:0},{scaleX:1,duration:o.d??0.45,ease:o.e??'power3.inOut'},t);
+const DROP=(s,t,o={})=>tl.fromTo(s,{scaleY:0,transformOrigin:'50% 0%'},{scaleY:1,duration:o.d??0.35,ease:'power3.out'},t);
+const HL=(s,t,o={})=>tl.fromTo(s,{backgroundSize:'0% 100%'},{backgroundSize:'100% 100%',duration:o.d??0.35,ease:'power2.out'},t);
+const OUT=(s,t,d=0.22)=>tl.to(s,{opacity:0,y:-14,duration:d,ease:'power2.in'},t);
+
+
+  WIPE('#cta .bar',0.0); IN('#k-t',0.1);
+  POP('#k-b',2.547); SLAM('#k-kw',2.780,{s:1.8});
+  IN('#k-f',3.800,{x:-50,y:0}); IN('#k-l',6.740,{y:10});
+
+  OUT('#cta .sc',9.260);
+
+    window.__timelines["cta"] = tl;
+  </script>
+</template>

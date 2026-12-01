@@ -1,0 +1,57 @@
+<template>
+  <style>
+#belum{position:absolute;inset:0;overflow:visible;pointer-events:none;color:#111;font-family:'Plus Jakarta Sans',sans-serif}
+#belum .sc{position:absolute;left:0;top:0;width:1080px;height:960px;transform:translate(72px,168px) scale(0.8);transform-origin:0 0}
+#belum .bar{position:absolute;left:60px;right:60px;top:150px;height:58px;display:flex;justify-content:space-between;align-items:center;
+  border:3px solid #111;background:#FBFAF6;padding:0 22px;transform-origin:0 50%}
+#belum .bar .t{font-family:'Space Mono',monospace;font-weight:700;font-size:35px;letter-spacing:.14em}
+#belum .dots{display:flex;gap:9px;align-items:center}
+#belum .dots i{width:13px;height:13px;border-radius:50%;background:#111}
+#belum .dots i.on{background:#F7D728;border-radius:2px;outline:2.5px solid #111;width:15px;height:15px}
+#belum .dots i.off{background:#cfcfcf}
+#belum .ttl{position:absolute;left:60px;top:236px;font-family:'Anton',sans-serif;font-size:100px;line-height:1.06;text-transform:uppercase;white-space:nowrap}
+#belum .hl{display:inline-block;background:#F7D728;padding:6px 14px 0;line-height:1.12}
+#belum .ab{position:absolute}
+#belum .box{position:absolute;border:4px solid #111;background:#FBFAF6;box-shadow:8px 8px 0 #111;display:flex;align-items:center;justify-content:center;gap:16px}
+#belum .box.y{background:#F7D728}
+#belum .box.k{background:#111;color:#F7D728}
+#belum .box.d{border-style:dashed;box-shadow:none}
+#belum .anton{font-family:'Anton',sans-serif;text-transform:uppercase;line-height:1}
+#belum .mono{font-family:'Space Mono',monospace;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+#belum .lab{position:absolute;font-family:'Space Mono',monospace;font-weight:700;font-size:35px;letter-spacing:.12em;text-transform:uppercase;background:#FBFAF6;padding:2px 8px;white-space:nowrap}
+#belum .chip{position:absolute;display:flex;align-items:center;gap:12px;border:3.5px solid #111;background:#FBFAF6;padding:10px 20px;font-weight:800;font-size:35px;box-shadow:6px 6px 0 #111}
+#belum .chip.y{background:#F7D728}
+#belum .stamp{position:absolute;font-family:'Anton',sans-serif;text-transform:uppercase;border:7px solid #111;padding:8px 26px 4px;line-height:1.05;background:#FBFAF6}
+#belum .stamp.r{color:#D93A3F;border-color:#D93A3F}
+#belum .stamp.y{background:#F7D728}
+#belum .tag{position:absolute;font-family:'Space Mono',monospace;font-weight:700;font-size:35px;letter-spacing:.1em;background:#F7D728;border:3px solid #111;padding:5px 14px;white-space:nowrap}
+#belum .ic{flex:none}
+#belum .ln{position:absolute;background:#111;transform-origin:0 50%}
+</style>
+  <div id="belum" data-composition-id="belum" data-width="1080" data-height="1920">
+  <div class="sc">
+  <div class="bar"><span class="t">WASIAT VS HIBAH · PENGENALAN</span></div>
+  <div class="ttl" id="b-t" style="font-size:88px">Tapi sebenarnya…</div>
+  <div class="stamp r" id="b-s" style="left:130px;top:430px;font-size:132px;transform:rotate(-5deg)">Tidak<br>semestinya.</div>
+</div>
+  </div>
+  <script>
+
+const tl = gsap.timeline({ paused: true });
+const IN=(s,t,o={})=>tl.fromTo(s,{opacity:0,y:o.y??30,x:o.x??0,scale:o.s??1},{opacity:1,y:0,x:0,scale:1,duration:o.d??0.38,ease:o.e??'power3.out',stagger:o.st??0,immediateRender:true},t);
+const POP=(s,t,o={})=>tl.fromTo(s,{opacity:0,scale:o.s??0.4,rotation:o.r0??0},{opacity:1,scale:1,rotation:o.r??0,duration:o.d??0.45,ease:'back.out(2.4)',stagger:o.st??0},t);
+const SLAM=(s,t,o={})=>tl.fromTo(s,{opacity:0,scale:o.s??2.2,rotation:o.r??0},{opacity:1,scale:1,rotation:o.r??0,duration:o.d??0.22,ease:'power4.in'},t);
+const WIPE=(s,t,o={})=>tl.fromTo(s,{scaleX:0},{scaleX:1,duration:o.d??0.45,ease:o.e??'power3.inOut'},t);
+const DROP=(s,t,o={})=>tl.fromTo(s,{scaleY:0,transformOrigin:'50% 0%'},{scaleY:1,duration:o.d??0.35,ease:'power3.out'},t);
+const HL=(s,t,o={})=>tl.fromTo(s,{backgroundSize:'0% 100%'},{backgroundSize:'100% 100%',duration:o.d??0.35,ease:'power2.out'},t);
+const OUT=(s,t,d=0.22)=>tl.to(s,{opacity:0,y:-14,duration:d,ease:'power2.in'},t);
+
+
+  WIPE('#belum .bar',0.0,{d:0.3}); IN('#b-t',0.05,{y:30});
+  SLAM('#b-s',1.180,{r:-5});
+
+  OUT('#belum .sc',2.667);
+
+    window.__timelines["belum"] = tl;
+  </script>
+</template>

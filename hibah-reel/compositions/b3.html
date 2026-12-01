@@ -1,0 +1,70 @@
+<template>
+  <style>
+#b3{position:absolute;inset:0;overflow:visible;pointer-events:none;color:#111;font-family:'Plus Jakarta Sans',sans-serif}
+#b3 .sc{position:absolute;left:0;top:0;width:1080px;height:960px;transform:translate(72px,168px) scale(0.8);transform-origin:0 0}
+#b3 .bar{position:absolute;left:60px;right:60px;top:150px;height:58px;display:flex;justify-content:space-between;align-items:center;
+  border:3px solid #111;background:#FBFAF6;padding:0 22px;transform-origin:0 50%}
+#b3 .bar .t{font-family:'Space Mono',monospace;font-weight:700;font-size:35px;letter-spacing:.14em}
+#b3 .dots{display:flex;gap:9px;align-items:center}
+#b3 .dots i{width:13px;height:13px;border-radius:50%;background:#111}
+#b3 .dots i.on{background:#F7D728;border-radius:2px;outline:2.5px solid #111;width:15px;height:15px}
+#b3 .dots i.off{background:#cfcfcf}
+#b3 .ttl{position:absolute;left:60px;top:236px;font-family:'Anton',sans-serif;font-size:100px;line-height:1.06;text-transform:uppercase;white-space:nowrap}
+#b3 .hl{display:inline-block;background:#F7D728;padding:6px 14px 0;line-height:1.12}
+#b3 .ab{position:absolute}
+#b3 .box{position:absolute;border:4px solid #111;background:#FBFAF6;box-shadow:8px 8px 0 #111;display:flex;align-items:center;justify-content:center;gap:16px}
+#b3 .box.y{background:#F7D728}
+#b3 .box.k{background:#111;color:#F7D728}
+#b3 .box.d{border-style:dashed;box-shadow:none}
+#b3 .anton{font-family:'Anton',sans-serif;text-transform:uppercase;line-height:1}
+#b3 .mono{font-family:'Space Mono',monospace;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+#b3 .lab{position:absolute;font-family:'Space Mono',monospace;font-weight:700;font-size:35px;letter-spacing:.12em;text-transform:uppercase;background:#FBFAF6;padding:2px 8px;white-space:nowrap}
+#b3 .chip{position:absolute;display:flex;align-items:center;gap:12px;border:3.5px solid #111;background:#FBFAF6;padding:10px 20px;font-weight:800;font-size:35px;box-shadow:6px 6px 0 #111}
+#b3 .chip.y{background:#F7D728}
+#b3 .stamp{position:absolute;font-family:'Anton',sans-serif;text-transform:uppercase;border:7px solid #111;padding:8px 26px 4px;line-height:1.05;background:#FBFAF6}
+#b3 .stamp.r{color:#D93A3F;border-color:#D93A3F}
+#b3 .stamp.y{background:#F7D728}
+#b3 .tag{position:absolute;font-family:'Space Mono',monospace;font-weight:700;font-size:35px;letter-spacing:.1em;background:#F7D728;border:3px solid #111;padding:5px 14px;white-space:nowrap}
+#b3 .ic{flex:none}
+#b3 .ln{position:absolute;background:#111;transform-origin:0 50%}
+</style>
+  <div id="b3" data-composition-id="b3" data-width="1080" data-height="1920">
+  <div class="sc">
+  <div class="bar"><span class="t">BAB 03 · BERAPA BANYAK</span><span class="dots"><i></i><i></i><i class="on"></i><i class="off"></i></span></div>
+  <div class="ttl" id="s3-t">Berapa <span class="hl">banyak?</span></div>
+  <div class="box" id="s3-wl" style="left:60px;top:410px;width:230px;height:96px"><span class="anton" style="font-size:52px">Wasiat</span></div>
+  <div class="ab" id="s3-wb" style="left:320px;top:416px;width:400px;height:84px;border:4px solid #111;display:flex;background:#FBFAF6">
+    <i id="s3-f1" style="flex:1;background:#111;transform-origin:0 50%"></i><i style="flex:1;border-left:4px solid #111"></i><i style="flex:1;border-left:4px solid #111"></i></div>
+  <div class="ab anton" id="s3-wn" style="left:748px;top:416px;font-size:80px;white-space:nowrap">Max 1/3</div>
+  <div class="lab" id="s3-wd" style="left:320px;top:520px;font-size:35px">harta pusaka bersih</div>
+  <div class="chip" id="s3-hu" style="left:320px;top:568px;font-size:35px;padding:6px 14px;box-shadow:4px 4px 0 #111"><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.4 0-2.5.8-2.5 2s1.1 1.6 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1 0-2-.5-2.5-1.5M12 6.5v1.5M12 16v1.5"/></svg>selepas tolak hutang &amp; tanggungan</div>
+  <div class="box y" id="s3-hl" style="left:60px;top:670px;width:230px;height:96px"><span class="anton" style="font-size:52px">Hibah</span></div>
+  <div class="ab" id="s3-hb" style="left:320px;top:676px;width:400px;height:84px;border:4px solid #111;background:#FBFAF6;overflow:hidden">
+    <i id="s3-hf" style="position:absolute;inset:0;background:#F7D728;transform-origin:0 50%"></i></div>
+  <div class="ab anton" id="s3-hn" style="left:748px;top:680px;font-size:72px;white-space:nowrap">Tiada had</div>
+</div>
+  </div>
+  <script>
+
+const tl = gsap.timeline({ paused: true });
+const IN=(s,t,o={})=>tl.fromTo(s,{opacity:0,y:o.y??30,x:o.x??0,scale:o.s??1},{opacity:1,y:0,x:0,scale:1,duration:o.d??0.38,ease:o.e??'power3.out',stagger:o.st??0,immediateRender:true},t);
+const POP=(s,t,o={})=>tl.fromTo(s,{opacity:0,scale:o.s??0.4,rotation:o.r0??0},{opacity:1,scale:1,rotation:o.r??0,duration:o.d??0.45,ease:'back.out(2.4)',stagger:o.st??0},t);
+const SLAM=(s,t,o={})=>tl.fromTo(s,{opacity:0,scale:o.s??2.2,rotation:o.r??0},{opacity:1,scale:1,rotation:o.r??0,duration:o.d??0.22,ease:'power4.in'},t);
+const WIPE=(s,t,o={})=>tl.fromTo(s,{scaleX:0},{scaleX:1,duration:o.d??0.45,ease:o.e??'power3.inOut'},t);
+const DROP=(s,t,o={})=>tl.fromTo(s,{scaleY:0,transformOrigin:'50% 0%'},{scaleY:1,duration:o.d??0.35,ease:'power3.out'},t);
+const HL=(s,t,o={})=>tl.fromTo(s,{backgroundSize:'0% 100%'},{backgroundSize:'100% 100%',duration:o.d??0.35,ease:'power2.out'},t);
+const OUT=(s,t,d=0.22)=>tl.to(s,{opacity:0,y:-14,duration:d,ease:'power2.in'},t);
+
+
+  WIPE('#b3 .bar',0.0); IN('#s3-t',0.1);
+  IN('#s3-wl',3.320,{x:-30,y:0}); IN('#s3-wb',3.320+0.1,{x:-30,y:0});
+  WIPE('#s3-f1',5.840,{d:0.5}); POP('#s3-wn',6.500); IN('#s3-wd',7.700,{y:10});
+  POP('#s3-hu',11.680);
+  IN('#s3-hl',13.560,{x:-30,y:0}); IN('#s3-hb',13.560+0.1,{x:-30,y:0});
+  WIPE('#s3-hf',14.960,{d:0.8,e:'power2.out'}); POP('#s3-hn',15.380);
+
+  OUT('#b3 .sc',17.020);
+
+    window.__timelines["b3"] = tl;
+  </script>
+</template>

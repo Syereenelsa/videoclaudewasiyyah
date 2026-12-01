@@ -1,0 +1,189 @@
+<template>
+  <style>
+    #captions{position:absolute;inset:0;pointer-events:none}
+    #captions .grp{position:absolute;left:120px;width:660px;top:846px;text-align:center;opacity:0;visibility:hidden;white-space:nowrap}
+    #captions .pb{display:inline-block;background:#F7D728;border:4px solid #111;box-shadow:7px 7px 0 #111;padding:6px 22px 10px;
+      font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:44px;line-height:1.15;color:#111}
+    #captions .w{display:inline-block}
+    #captions .w.k{background:#111;color:#F7D728;padding:0 10px;margin:0 2px}
+  </style>
+  <div id="captions" data-composition-id="captions" data-width="1080" data-height="1920">
+      <div class="grp" data-a="0.017" data-b="1.237"><span class="pb"><span class="w k" data-t="0.067">Ramai</span> <span class="w" data-t="0.807">orang</span> <span class="w" data-t="0.947">ingat</span></span></div>
+      <div class="grp" data-a="1.237" data-b="2.017"><span class="pb"><span class="w" data-t="1.287">bila</span> <span class="w" data-t="1.587">kita</span> <span class="w" data-t="1.867">dah</span></span></div>
+      <div class="grp" data-a="2.017" data-b="2.877"><span class="pb"><span class="w" data-t="2.067">tulis</span> <span class="w k" data-t="2.267">wasiat</span></span></div>
+      <div class="grp" data-a="2.877" data-b="3.777"><span class="pb"><span class="w k" data-t="2.927">rumah</span> <span class="w" data-t="3.127">automatik</span></span></div>
+      <div class="grp" data-a="3.777" data-b="5.023"><span class="pb"><span class="w" data-t="3.827">jadi</span> <span class="w" data-t="4.227">hak</span> <span class="w k" data-t="4.467">anak</span></span></div>
+      <div class="grp" data-a="5.023" data-b="6.083"><span class="pb"><span class="w" data-t="5.073">Tapi</span> <span class="w" data-t="5.453">sebenarnya</span></span></div>
+      <div class="grp" data-a="6.083" data-b="7.910"><span class="pb"><span class="w" data-t="6.133">tidak</span> <span class="w k" data-t="6.793">semestinya</span></span></div>
+      <div class="grp" data-a="7.910" data-b="9.410"><span class="pb"><span class="w" data-t="7.960">Sebab</span> <span class="w k" data-t="8.700">wasiat</span></span></div>
+      <div class="grp" data-a="9.410" data-b="10.170"><span class="pb"><span class="w" data-t="9.460">dengan</span> <span class="w k" data-t="9.740">hibah</span> <span class="w" data-t="10.020">ni</span></span></div>
+      <div class="grp" data-a="10.170" data-b="10.790"><span class="pb"><span class="w" data-t="10.220">dua</span> <span class="w" data-t="10.440">perkara</span> <span class="w" data-t="10.700">yang</span></span></div>
+      <div class="grp" data-a="10.790" data-b="11.430"><span class="pb"><span class="w k" data-t="10.840">berbeza</span></span></div>
+      <div class="grp" data-a="11.430" data-b="11.830"><span class="pb"><span class="w" data-t="11.480">Hari</span> <span class="w" data-t="11.560">ini</span> <span class="w" data-t="11.720">saya</span></span></div>
+      <div class="grp" data-a="11.830" data-b="12.470"><span class="pb"><span class="w" data-t="11.880">nak</span> <span class="w" data-t="12.040">kongsikan</span></span></div>
+      <div class="grp" data-a="12.470" data-b="13.530"><span class="pb"><span class="w k" data-t="12.520">empat</span> <span class="w" data-t="13.020">perbezaan</span></span></div>
+      <div class="grp" data-a="13.530" data-b="14.210"><span class="pb"><span class="w k" data-t="13.580">penting</span> <span class="w" data-t="13.960">yang</span></span></div>
+      <div class="grp" data-a="14.210" data-b="14.990"><span class="pb"><span class="w" data-t="14.260">setiap</span> <span class="w" data-t="14.600">pemilik</span></span></div>
+      <div class="grp" data-a="14.990" data-b="16.043"><span class="pb"><span class="w k" data-t="15.040">aset</span> <span class="w" data-t="15.360">kena</span> <span class="w" data-t="15.640">tahu</span></span></div>
+      <div class="grp" data-a="16.043" data-b="16.957"><span class="pb"><span class="w" data-t="16.093">Yang</span> <span class="w" data-t="16.293">pertama</span></span></div>
+      <div class="grp" data-a="16.957" data-b="17.957"><span class="pb"><span class="w" data-t="17.007">bila</span> <span class="w" data-t="17.387">ia</span> <span class="w k" data-t="17.627">berkuat</span></span></div>
+      <div class="grp" data-a="17.957" data-b="18.590"><span class="pb"><span class="w k" data-t="18.007">kuasa?</span></span></div>
+      <div class="grp" data-a="18.590" data-b="19.310"><span class="pb"><span class="w k" data-t="18.640">Wasiat</span> <span class="w k" data-t="19.040">berkuat</span></span></div>
+      <div class="grp" data-a="19.310" data-b="20.650"><span class="pb"><span class="w k" data-t="19.360">kuasa</span> <span class="w" data-t="19.720">selepas</span> <span class="w" data-t="20.200">kita</span></span></div>
+      <div class="grp" data-a="20.650" data-b="21.570"><span class="pb"><span class="w k" data-t="20.700">meninggal</span> <span class="w" data-t="21.140">dunia</span></span></div>
+      <div class="grp" data-a="21.570" data-b="23.010"><span class="pb"><span class="w k" data-t="21.620">Hibah</span> <span class="w" data-t="22.520">pula</span> <span class="w" data-t="22.780">ialah</span></span></div>
+      <div class="grp" data-a="23.010" data-b="23.990"><span class="pb"><span class="w" data-t="23.060">pemberian</span> <span class="w" data-t="23.620">harta</span></span></div>
+      <div class="grp" data-a="23.990" data-b="24.830"><span class="pb"><span class="w" data-t="24.040">semasa</span> <span class="w" data-t="24.540">kita</span> <span class="w" data-t="24.720">masih</span></span></div>
+      <div class="grp" data-a="24.830" data-b="25.883"><span class="pb"><span class="w k" data-t="24.880">hidup</span></span></div>
+      <div class="grp" data-a="25.883" data-b="26.770"><span class="pb"><span class="w" data-t="25.933">Ada</span> <span class="w" data-t="26.160">juga</span> <span class="w" data-t="26.460">struktur</span></span></div>
+      <div class="grp" data-a="26.770" data-b="27.690"><span class="pb"><span class="w k" data-t="26.820">hibah</span> <span class="w k" data-t="27.240">bersyarat</span></span></div>
+      <div class="grp" data-a="27.690" data-b="28.490"><span class="pb"><span class="w" data-t="27.740">yang</span> <span class="w" data-t="28.120">disusun</span></span></div>
+      <div class="grp" data-a="28.490" data-b="29.330"><span class="pb"><span class="w" data-t="28.540">semasa</span> <span class="w k" data-t="28.980">hidup</span></span></div>
+      <div class="grp" data-a="29.330" data-b="30.510"><span class="pb"><span class="w" data-t="29.380">dengan</span> <span class="w" data-t="29.780">pelaksanaan</span></span></div>
+      <div class="grp" data-a="30.510" data-b="31.590"><span class="pb"><span class="w" data-t="30.560">mengikut</span> <span class="w k" data-t="31.160">syarat</span></span></div>
+      <div class="grp" data-a="31.590" data-b="32.890"><span class="pb"><span class="w" data-t="31.640">yang</span> <span class="w" data-t="31.880">dipersetujui</span></span></div>
+      <div class="grp" data-a="32.890" data-b="33.417"><span class="pb"><span class="w" data-t="32.940">Kedua</span></span></div>
+      <div class="grp" data-a="33.417" data-b="34.757"><span class="pb"><span class="w" data-t="33.467">kepada</span> <span class="w k" data-t="33.847">siapa</span> <span class="w" data-t="34.467">harta</span></span></div>
+      <div class="grp" data-a="34.757" data-b="35.683"><span class="pb"><span class="w" data-t="34.807">boleh</span> <span class="w" data-t="35.027">diberikan?</span></span></div>
+      <div class="grp" data-a="35.683" data-b="36.303"><span class="pb"><span class="w k" data-t="35.733">Wasiat</span> <span class="w" data-t="36.093">pada</span></span></div>
+      <div class="grp" data-a="36.303" data-b="37.363"><span class="pb"><span class="w" data-t="36.353">asasnya</span> <span class="w" data-t="37.133">boleh</span></span></div>
+      <div class="grp" data-a="37.363" data-b="38.303"><span class="pb"><span class="w" data-t="37.413">diberikan</span> <span class="w" data-t="37.953">kepada</span></span></div>
+      <div class="grp" data-a="38.303" data-b="38.983"><span class="pb"><span class="w k" data-t="38.353">bukan</span> <span class="w k" data-t="38.753">waris</span></span></div>
+      <div class="grp" data-a="38.983" data-b="39.550"><span class="pb"><span class="w k" data-t="39.033">faraid</span></span></div>
+      <div class="grp" data-a="39.550" data-b="40.010"><span class="pb"><span class="w" data-t="39.600">Kalau</span> <span class="w" data-t="39.860">nak</span></span></div>
+      <div class="grp" data-a="40.010" data-b="40.970"><span class="pb"><span class="w" data-t="40.060">berwasiat</span> <span class="w" data-t="40.660">kepada</span></span></div>
+      <div class="grp" data-a="40.970" data-b="41.730"><span class="pb"><span class="w k" data-t="41.020">waris</span> <span class="w" data-t="41.400">seperti</span></span></div>
+      <div class="grp" data-a="41.730" data-b="42.323"><span class="pb"><span class="w k" data-t="41.780">anak</span></span></div>
+      <div class="grp" data-a="42.323" data-b="43.963"><span class="pb"><span class="w k" data-t="42.373">isteri</span> <span class="w" data-t="42.813">atau</span> <span class="w" data-t="43.133">suami</span></span></div>
+      <div class="grp" data-a="43.963" data-b="44.923"><span class="pb"><span class="w" data-t="44.013">ia</span> <span class="w" data-t="44.293">memerlukan</span></span></div>
+      <div class="grp" data-a="44.923" data-b="45.843"><span class="pb"><span class="w k" data-t="44.973">persetujuan</span></span></div>
+      <div class="grp" data-a="45.843" data-b="47.003"><span class="pb"><span class="w k" data-t="45.893">waris-waris</span> <span class="w" data-t="46.693">lain</span></span></div>
+      <div class="grp" data-a="47.003" data-b="48.483"><span class="pb"><span class="w" data-t="47.053">selepas</span> <span class="w" data-t="48.033">kematian</span></span></div>
+      <div class="grp" data-a="48.483" data-b="48.983"><span class="pb"><span class="w" data-t="48.533">pewasiat</span></span></div>
+      <div class="grp" data-a="48.983" data-b="51.203"><span class="pb"><span class="w k" data-t="49.033">Hibah</span> <span class="w" data-t="50.293">pula</span> <span class="w" data-t="50.913">boleh</span></span></div>
+      <div class="grp" data-a="51.203" data-b="52.203"><span class="pb"><span class="w" data-t="51.253">diberikan</span> <span class="w" data-t="51.773">kepada</span></span></div>
+      <div class="grp" data-a="52.203" data-b="53.603"><span class="pb"><span class="w k" data-t="52.253">sesiapa</span> <span class="w" data-t="53.033">sahaja</span></span></div>
+      <div class="grp" data-a="53.603" data-b="54.750"><span class="pb"><span class="w" data-t="53.653">termasuk</span> <span class="w k" data-t="54.213">anak</span></span></div>
+      <div class="grp" data-a="54.750" data-b="55.790"><span class="pb"><span class="w k" data-t="54.800">isteri</span> <span class="w" data-t="55.320">dan</span> <span class="w" data-t="55.620">ibu</span></span></div>
+      <div class="grp" data-a="55.790" data-b="56.443"><span class="pb"><span class="w" data-t="55.840">bapa</span></span></div>
+      <div class="grp" data-a="56.443" data-b="57.603"><span class="pb"><span class="w" data-t="56.493">Yang</span> <span class="w" data-t="56.593">ketiga</span></span></div>
+      <div class="grp" data-a="57.603" data-b="58.243"><span class="pb"><span class="w" data-t="57.653">berapa</span> <span class="w k" data-t="57.973">banyak</span></span></div>
+      <div class="grp" data-a="58.243" data-b="58.783"><span class="pb"><span class="w" data-t="58.293">harta</span> <span class="w" data-t="58.613">boleh</span></span></div>
+      <div class="grp" data-a="58.783" data-b="59.643"><span class="pb"><span class="w" data-t="58.833">diberikan?</span></span></div>
+      <div class="grp" data-a="59.643" data-b="60.723"><span class="pb"><span class="w k" data-t="59.693">Wasiat</span> <span class="w" data-t="60.273">secara</span></span></div>
+      <div class="grp" data-a="60.723" data-b="61.583"><span class="pb"><span class="w" data-t="60.773">umumnya</span> <span class="w" data-t="61.273">terhad</span></span></div>
+      <div class="grp" data-a="61.583" data-b="62.823"><span class="pb"><span class="w" data-t="61.633">kepada</span> <span class="w k" data-t="62.213">maksimum</span></span></div>
+      <div class="grp" data-a="62.823" data-b="64.023"><span class="pb"><span class="w k" data-t="62.873">satu</span> <span class="w k" data-t="63.393">per</span> <span class="w k" data-t="63.713">tiga</span></span></div>
+      <div class="grp" data-a="64.023" data-b="65.383"><span class="pb"><span class="w" data-t="64.073">daripada</span> <span class="w" data-t="65.013">harta</span></span></div>
+      <div class="grp" data-a="65.383" data-b="66.283"><span class="pb"><span class="w k" data-t="65.433">pusaka</span> <span class="w" data-t="65.753">bersih</span></span></div>
+      <div class="grp" data-a="66.283" data-b="67.383"><span class="pb"><span class="w" data-t="66.333">selepas</span> <span class="w" data-t="66.933">mengambil</span></span></div>
+      <div class="grp" data-a="67.383" data-b="68.803"><span class="pb"><span class="w" data-t="67.433">kira</span> <span class="w k" data-t="68.053">hutang</span> <span class="w" data-t="68.613">dan</span></span></div>
+      <div class="grp" data-a="68.803" data-b="69.243"><span class="pb"><span class="w k" data-t="68.853">tanggungan</span></span></div>
+      <div class="grp" data-a="69.243" data-b="69.883"><span class="pb"><span class="w" data-t="69.293">berkaitan</span></span></div>
+      <div class="grp" data-a="69.883" data-b="71.283"><span class="pb"><span class="w" data-t="69.933">Kalau</span> <span class="w k" data-t="70.253">hibah</span> <span class="w" data-t="70.613">pula</span></span></div>
+      <div class="grp" data-a="71.283" data-b="72.483"><span class="pb"><span class="w k" data-t="71.333">tiada</span> <span class="w k" data-t="71.753">had</span> <span class="w k" data-t="72.073">satu</span></span></div>
+      <div class="grp" data-a="72.483" data-b="73.203"><span class="pb"><span class="w k" data-t="72.533">per</span> <span class="w k" data-t="72.713">tiga</span> <span class="w" data-t="72.933">seperti</span></span></div>
+      <div class="grp" data-a="73.203" data-b="73.683"><span class="pb"><span class="w k" data-t="73.253">wasiat</span></span></div>
+      <div class="grp" data-a="73.683" data-b="75.550"><span class="pb"><span class="w" data-t="73.733">Yang</span> <span class="w" data-t="74.873">keempat</span></span></div>
+      <div class="grp" data-a="75.550" data-b="76.250"><span class="pb"><span class="w" data-t="75.600">ini</span> <span class="w" data-t="75.600">yang</span> <span class="w" data-t="76.040">paling</span></span></div>
+      <div class="grp" data-a="76.250" data-b="77.937"><span class="pb"><span class="w k" data-t="76.300">ramai</span> <span class="w" data-t="76.580">tak</span> <span class="w" data-t="76.800">tahu</span></span></div>
+      <div class="grp" data-a="77.937" data-b="78.617"><span class="pb"><span class="w" data-t="77.987">Harta</span> <span class="w" data-t="78.307">yang</span></span></div>
+      <div class="grp" data-a="78.617" data-b="79.637"><span class="pb"><span class="w" data-t="78.667">diwasiatkan</span> <span class="w" data-t="79.387">masih</span></span></div>
+      <div class="grp" data-a="79.637" data-b="80.677"><span class="pb"><span class="w k" data-t="79.687">tertakluk</span> <span class="w" data-t="80.227">kepada</span></span></div>
+      <div class="grp" data-a="80.677" data-b="81.737"><span class="pb"><span class="w" data-t="80.727">proses</span> <span class="w" data-t="81.147">pentadbiran</span></span></div>
+      <div class="grp" data-a="81.737" data-b="82.490"><span class="pb"><span class="w k" data-t="81.787">pusaka</span></span></div>
+      <div class="grp" data-a="82.490" data-b="83.390"><span class="pb"><span class="w" data-t="82.540">Tetapi</span></span></div>
+      <div class="grp" data-a="83.390" data-b="84.070"><span class="pb"><span class="w k" data-t="83.440">hibah</span> <span class="w" data-t="83.580">yang</span> <span class="w k" data-t="83.840">sah</span></span></div>
+      <div class="grp" data-a="84.070" data-b="84.830"><span class="pb"><span class="w" data-t="84.120">dan</span> <span class="w k" data-t="84.380">sempurna</span></span></div>
+      <div class="grp" data-a="84.830" data-b="85.290"><span class="pb"><span class="w" data-t="84.880">apabila</span></span></div>
+      <div class="grp" data-a="85.290" data-b="86.330"><span class="pb"><span class="w" data-t="85.340">menggunakan</span></span></div>
+      <div class="grp" data-a="86.330" data-b="87.337"><span class="pb"><span class="w" data-t="86.380">syaratnya</span> <span class="w" data-t="86.986">boleh</span></span></div>
+      <div class="grp" data-a="87.337" data-b="88.236"><span class="pb"><span class="w k" data-t="87.387">dikeluarkan</span></span></div>
+      <div class="grp" data-a="88.236" data-b="89.236"><span class="pb"><span class="w" data-t="88.286">daripada</span> <span class="w" data-t="88.926">harta</span></span></div>
+      <div class="grp" data-a="89.236" data-b="90.756"><span class="pb"><span class="w k" data-t="89.286">pusaka</span> <span class="w" data-t="89.986">dan</span> <span class="w" data-t="90.526">tidak</span></span></div>
+      <div class="grp" data-a="90.756" data-b="91.756"><span class="pb"><span class="w k" data-t="90.806">tertakluk</span> <span class="w" data-t="91.367">kepada</span></span></div>
+      <div class="grp" data-a="91.756" data-b="92.296"><span class="pb"><span class="w" data-t="91.806">pembahagian</span></span></div>
+      <div class="grp" data-a="92.296" data-b="92.837"><span class="pb"><span class="w k" data-t="92.346">faraid</span></span></div>
+      <div class="grp" data-a="92.837" data-b="93.897"><span class="pb"><span class="w" data-t="92.887">Contoh</span></span></div>
+      <div class="grp" data-a="93.897" data-b="94.476"><span class="pb"><span class="w" data-t="93.947">Encik</span> <span class="w" data-t="94.087">Ali</span> <span class="w" data-t="94.327">nak</span></span></div>
+      <div class="grp" data-a="94.476" data-b="95.397"><span class="pb"><span class="w" data-t="94.526">pastikan</span> <span class="w" data-t="94.927">rumahnya</span></span></div>
+      <div class="grp" data-a="95.397" data-b="96.116"><span class="pb"><span class="w" data-t="95.447">diberi</span> <span class="w" data-t="95.867">kepada</span></span></div>
+      <div class="grp" data-a="96.116" data-b="96.537"><span class="pb"><span class="w k" data-t="96.166">isteri</span></span></div>
+      <div class="grp" data-a="96.537" data-b="98.196"><span class="pb"><span class="w" data-t="96.587">Kalau</span> <span class="w" data-t="97.267">hanya</span> <span class="w" data-t="97.666">tulis</span></span></div>
+      <div class="grp" data-a="98.196" data-b="99.256"><span class="pb"><span class="w" data-t="98.246">dalam</span> <span class="w k" data-t="98.567">wasiat</span></span></div>
+      <div class="grp" data-a="99.256" data-b="100.136"><span class="pb"><span class="w k" data-t="99.306">isteri</span> <span class="w" data-t="99.647">merupakan</span></span></div>
+      <div class="grp" data-a="100.136" data-b="101.103"><span class="pb"><span class="w k" data-t="100.186">waris</span> <span class="w k" data-t="100.526">faraid</span></span></div>
+      <div class="grp" data-a="101.103" data-b="102.123"><span class="pb"><span class="w" data-t="101.153">Jadi</span></span></div>
+      <div class="grp" data-a="102.123" data-b="104.003"><span class="pb"><span class="w" data-t="102.173">pemberian</span> <span class="w" data-t="103.453">melalui</span></span></div>
+      <div class="grp" data-a="104.003" data-b="105.303"><span class="pb"><span class="w k" data-t="104.053">wasiat</span> <span class="w" data-t="105.033">itu</span></span></div>
+      <div class="grp" data-a="105.303" data-b="105.763"><span class="pb"><span class="w" data-t="105.353">memerlukan</span></span></div>
+      <div class="grp" data-a="105.763" data-b="106.783"><span class="pb"><span class="w k" data-t="105.813">persetujuan</span> <span class="w k" data-t="106.473">waris</span></span></div>
+      <div class="grp" data-a="106.783" data-b="107.556"><span class="pb"><span class="w k" data-t="106.833">faraid</span> <span class="w" data-t="107.073">lain</span></span></div>
+      <div class="grp" data-a="107.556" data-b="108.276"><span class="pb"><span class="w" data-t="107.606">Tapi</span></span></div>
+      <div class="grp" data-a="108.276" data-b="109.336"><span class="pb"><span class="w" data-t="108.326">kalau</span> <span class="w k" data-t="108.706">hibah</span> <span class="w" data-t="109.026">dibuat</span></span></div>
+      <div class="grp" data-a="109.336" data-b="110.356"><span class="pb"><span class="w" data-t="109.386">dengan</span> <span class="w" data-t="109.687">betul</span> <span class="w" data-t="110.086">dan</span></span></div>
+      <div class="grp" data-a="110.356" data-b="110.823"><span class="pb"><span class="w k" data-t="110.406">sah</span></span></div>
+      <div class="grp" data-a="110.823" data-b="111.603"><span class="pb"><span class="w k" data-t="110.873">rumah</span> <span class="w" data-t="111.133">itu</span> <span class="w" data-t="111.433">boleh</span></span></div>
+      <div class="grp" data-a="111.603" data-b="112.283"><span class="pb"><span class="w" data-t="111.653">menjadi</span> <span class="w" data-t="112.053">milik</span></span></div>
+      <div class="grp" data-a="112.283" data-b="113.403"><span class="pb"><span class="w k" data-t="112.333">isteri</span> <span class="w" data-t="112.853">mengikut</span></span></div>
+      <div class="grp" data-a="113.403" data-b="114.323"><span class="pb"><span class="w" data-t="113.453">struktur</span> <span class="w k" data-t="113.913">hibah</span></span></div>
+      <div class="grp" data-a="114.323" data-b="115.270"><span class="pb"><span class="w" data-t="114.373">tersebut</span></span></div>
+      <div class="grp" data-a="115.270" data-b="116.010"><span class="pb"><span class="w" data-t="115.320">Tapi</span> <span class="w" data-t="115.580">ingat</span></span></div>
+      <div class="grp" data-a="116.010" data-b="117.390"><span class="pb"><span class="w k" data-t="116.060">hibah</span> <span class="w k" data-t="116.400">bukan</span> <span class="w k" data-t="116.660">magik</span></span></div>
+      <div class="grp" data-a="117.390" data-b="118.370"><span class="pb"><span class="w" data-t="117.440">Kalau</span> <span class="w k" data-t="117.760">rukun</span> <span class="w" data-t="118.220">dan</span></span></div>
+      <div class="grp" data-a="118.370" data-b="119.030"><span class="pb"><span class="w k" data-t="118.420">syarat</span> <span class="w" data-t="118.800">tak</span></span></div>
+      <div class="grp" data-a="119.030" data-b="119.850"><span class="pb"><span class="w" data-t="119.080">dipenuhi</span></span></div>
+      <div class="grp" data-a="119.850" data-b="121.070"><span class="pb"><span class="w" data-t="119.900">contohnya</span> <span class="w" data-t="120.740">isu</span></span></div>
+      <div class="grp" data-a="121.070" data-b="121.990"><span class="pb"><span class="w k" data-t="121.120">pemilikan</span> <span class="w" data-t="121.760">atau</span></span></div>
+      <div class="grp" data-a="121.990" data-b="122.810"><span class="pb"><span class="w k" data-t="122.040">penyerahan</span> <span class="w" data-t="122.420">harta</span></span></div>
+      <div class="grp" data-a="122.810" data-b="123.430"><span class="pb"><span class="w k" data-t="122.860">hibah</span> <span class="w" data-t="123.220">boleh</span></span></div>
+      <div class="grp" data-a="123.430" data-b="123.950"><span class="pb"><span class="w k" data-t="123.480">dipertikaikan</span></span></div>
+      <div class="grp" data-a="123.950" data-b="126.077"><span class="pb"><span class="w" data-t="124.000">Dan</span> <span class="w" data-t="124.840">jangan</span> <span class="w" data-t="125.120">lupa</span></span></div>
+      <div class="grp" data-a="126.077" data-b="126.556"><span class="pb"><span class="w k" data-t="126.127">wasiat</span> <span class="w" data-t="126.307">tetap</span></span></div>
+      <div class="grp" data-a="126.556" data-b="127.277"><span class="pb"><span class="w k" data-t="126.606">penting</span> <span class="w" data-t="127.026">untuk</span></span></div>
+      <div class="grp" data-a="127.277" data-b="128.657"><span class="pb"><span class="w" data-t="127.327">melantik</span> <span class="w k" data-t="127.986">wasi</span></span></div>
+      <div class="grp" data-a="128.657" data-b="129.697"><span class="pb"><span class="w k" data-t="128.707">pentadbir</span> <span class="w" data-t="129.346">dan</span></span></div>
+      <div class="grp" data-a="129.697" data-b="130.217"><span class="pb"><span class="w" data-t="129.747">merancang</span></span></div>
+      <div class="grp" data-a="130.217" data-b="131.296"><span class="pb"><span class="w" data-t="130.267">pemberian</span> <span class="w" data-t="130.906">kepada</span></span></div>
+      <div class="grp" data-a="131.296" data-b="132.217"><span class="pb"><span class="w k" data-t="131.346">bukan</span> <span class="w k" data-t="131.726">waris</span></span></div>
+      <div class="grp" data-a="132.217" data-b="133.250"><span class="pb"><span class="w" data-t="132.267">Jadi</span> <span class="w" data-t="132.606">sebenarnya</span></span></div>
+      <div class="grp" data-a="133.250" data-b="133.703"><span class="pb"><span class="w" data-t="133.300">kita</span> <span class="w" data-t="133.300">tak</span> <span class="w" data-t="133.573">perlu</span></span></div>
+      <div class="grp" data-a="133.703" data-b="134.543"><span class="pb"><span class="w k" data-t="133.753">pilih</span> <span class="w" data-t="134.233">antara</span></span></div>
+      <div class="grp" data-a="134.543" data-b="136.023"><span class="pb"><span class="w k" data-t="134.593">wasiat</span> <span class="w" data-t="135.073">atau</span> <span class="w k" data-t="135.293">hibah</span></span></div>
+      <div class="grp" data-a="136.023" data-b="136.703"><span class="pb"><span class="w" data-t="136.073">Keduanya</span> <span class="w" data-t="136.433">saling</span></span></div>
+      <div class="grp" data-a="136.703" data-b="137.403"><span class="pb"><span class="w k" data-t="136.753">melengkapi</span></span></div>
+      <div class="grp" data-a="137.403" data-b="138.563"><span class="pb"><span class="w" data-t="137.453">Yang</span> <span class="w k" data-t="137.593">penting</span></span></div>
+      <div class="grp" data-a="138.563" data-b="139.223"><span class="pb"><span class="w" data-t="138.613">kita</span> <span class="w" data-t="138.713">kena</span> <span class="w" data-t="138.893">tahu</span></span></div>
+      <div class="grp" data-a="139.223" data-b="140.143"><span class="pb"><span class="w k" data-t="139.273">aset</span> <span class="w" data-t="139.673">apa</span> <span class="w" data-t="139.993">yang</span></span></div>
+      <div class="grp" data-a="140.143" data-b="140.950"><span class="pb"><span class="w" data-t="140.193">kita</span> <span class="w" data-t="140.393">ada</span></span></div>
+      <div class="grp" data-a="140.950" data-b="141.810"><span class="pb"><span class="w k" data-t="141.000">siapa</span> <span class="w" data-t="141.380">yang</span> <span class="w" data-t="141.580">kita</span></span></div>
+      <div class="grp" data-a="141.810" data-b="142.930"><span class="pb"><span class="w" data-t="141.860">nak</span> <span class="w k" data-t="141.960">lindungi</span></span></div>
+      <div class="grp" data-a="142.930" data-b="143.830"><span class="pb"><span class="w" data-t="142.980">bagaimana</span> <span class="w" data-t="143.540">harta</span></span></div>
+      <div class="grp" data-a="143.830" data-b="144.270"><span class="pb"><span class="w" data-t="143.880">itu</span> <span class="w" data-t="144.120">akan</span></span></div>
+      <div class="grp" data-a="144.270" data-b="144.923"><span class="pb"><span class="w" data-t="144.320">diberikan</span></span></div>
+      <div class="grp" data-a="144.923" data-b="145.563"><span class="pb"><span class="w" data-t="144.973">Nak</span> <span class="w k" data-t="145.193">checklist</span></span></div>
+      <div class="grp" data-a="145.563" data-b="146.623"><span class="pb"><span class="w" data-t="145.613">perancangan</span> <span class="w k" data-t="146.173">wasiat</span></span></div>
+      <div class="grp" data-a="146.623" data-b="147.350"><span class="pb"><span class="w" data-t="146.673">dan</span> <span class="w k" data-t="146.853">hibah</span></span></div>
+      <div class="grp" data-a="147.350" data-b="148.103"><span class="pb"><span class="w k" data-t="147.400">komen</span> <span class="w k" data-t="147.633">hibah</span> <span class="w" data-t="147.993">di</span></span></div>
+      <div class="grp" data-a="148.103" data-b="148.843"><span class="pb"><span class="w" data-t="148.153">bawah</span> <span class="w" data-t="148.453">dan</span> <span class="w k" data-t="148.653">follow</span></span></div>
+      <div class="grp" data-a="148.843" data-b="149.783"><span class="pb"><span class="w" data-t="148.893">saya</span> <span class="w" data-t="149.233">untuk</span> <span class="w k" data-t="149.553">part</span></span></div>
+      <div class="grp" data-a="149.783" data-b="150.223"><span class="pb"><span class="w k" data-t="149.833">2</span></span></div>
+      <div class="grp" data-a="150.223" data-b="151.023"><span class="pb"><span class="w" data-t="150.273">Kita</span> <span class="w" data-t="150.773">akan</span></span></div>
+      <div class="grp" data-a="151.023" data-b="151.543"><span class="pb"><span class="w" data-t="151.073">bincangkan</span></span></div>
+      <div class="grp" data-a="151.543" data-b="152.623"><span class="pb"><span class="w" data-t="151.593">jenis-jenis</span> <span class="w k" data-t="152.113">hibah</span></span></div>
+      <div class="grp" data-a="152.623" data-b="153.343"><span class="pb"><span class="w" data-t="152.673">dan</span> <span class="w" data-t="152.953">mana</span> <span class="w" data-t="153.233">yang</span></span></div>
+      <div class="grp" data-a="153.343" data-b="154.333"><span class="pb"><span class="w" data-t="153.393">sesuai</span> <span class="w" data-t="153.733">untuk</span> <span class="w" data-t="153.893">anda</span></span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    document.querySelectorAll('#captions .grp').forEach((g) => {
+      const a = +g.dataset.a, b = +g.dataset.b;
+      tl.set(g, { visibility: 'visible' }, a);
+      tl.fromTo(g, { opacity: 0 }, { opacity: 1, duration: 0.06, immediateRender: false }, a);
+      tl.fromTo(g.querySelector('.pb'), { y: 14, scale: 0.92 }, { y: 0, scale: 1, duration: 0.18, ease: 'back.out(2.2)', immediateRender: false }, a);
+      tl.to(g, { opacity: 0, duration: 0.06 }, b - 0.06);
+      tl.set(g, { opacity: 0, visibility: 'hidden' }, b);
+    });
+    window.__timelines["captions"] = tl;
+  </script>
+</template>

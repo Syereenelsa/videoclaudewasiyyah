@@ -1,0 +1,69 @@
+<template>
+  <style>
+#contoh{position:absolute;inset:0;overflow:visible;pointer-events:none;color:#111;font-family:'Plus Jakarta Sans',sans-serif}
+#contoh .sc{position:absolute;left:0;top:0;width:1080px;height:960px;transform:translate(72px,168px) scale(0.8);transform-origin:0 0}
+#contoh .bar{position:absolute;left:60px;right:60px;top:150px;height:58px;display:flex;justify-content:space-between;align-items:center;
+  border:3px solid #111;background:#FBFAF6;padding:0 22px;transform-origin:0 50%}
+#contoh .bar .t{font-family:'Space Mono',monospace;font-weight:700;font-size:35px;letter-spacing:.14em}
+#contoh .dots{display:flex;gap:9px;align-items:center}
+#contoh .dots i{width:13px;height:13px;border-radius:50%;background:#111}
+#contoh .dots i.on{background:#F7D728;border-radius:2px;outline:2.5px solid #111;width:15px;height:15px}
+#contoh .dots i.off{background:#cfcfcf}
+#contoh .ttl{position:absolute;left:60px;top:236px;font-family:'Anton',sans-serif;font-size:100px;line-height:1.06;text-transform:uppercase;white-space:nowrap}
+#contoh .hl{display:inline-block;background:#F7D728;padding:6px 14px 0;line-height:1.12}
+#contoh .ab{position:absolute}
+#contoh .box{position:absolute;border:4px solid #111;background:#FBFAF6;box-shadow:8px 8px 0 #111;display:flex;align-items:center;justify-content:center;gap:16px}
+#contoh .box.y{background:#F7D728}
+#contoh .box.k{background:#111;color:#F7D728}
+#contoh .box.d{border-style:dashed;box-shadow:none}
+#contoh .anton{font-family:'Anton',sans-serif;text-transform:uppercase;line-height:1}
+#contoh .mono{font-family:'Space Mono',monospace;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+#contoh .lab{position:absolute;font-family:'Space Mono',monospace;font-weight:700;font-size:35px;letter-spacing:.12em;text-transform:uppercase;background:#FBFAF6;padding:2px 8px;white-space:nowrap}
+#contoh .chip{position:absolute;display:flex;align-items:center;gap:12px;border:3.5px solid #111;background:#FBFAF6;padding:10px 20px;font-weight:800;font-size:35px;box-shadow:6px 6px 0 #111}
+#contoh .chip.y{background:#F7D728}
+#contoh .stamp{position:absolute;font-family:'Anton',sans-serif;text-transform:uppercase;border:7px solid #111;padding:8px 26px 4px;line-height:1.05;background:#FBFAF6}
+#contoh .stamp.r{color:#D93A3F;border-color:#D93A3F}
+#contoh .stamp.y{background:#F7D728}
+#contoh .tag{position:absolute;font-family:'Space Mono',monospace;font-weight:700;font-size:35px;letter-spacing:.1em;background:#F7D728;border:3px solid #111;padding:5px 14px;white-space:nowrap}
+#contoh .ic{flex:none}
+#contoh .ln{position:absolute;background:#111;transform-origin:0 50%}
+</style>
+  <div id="contoh" data-composition-id="contoh" data-width="1080" data-height="1920">
+  <div class="sc">
+  <div class="bar"><span class="t">CONTOH · RUMAH UNTUK ISTERI</span></div>
+  <div class="ttl" id="c-t">Contoh: <span class="hl">Encik Ali</span></div>
+  <div class="ab" id="c-row" style="left:60px;top:378px;display:flex;align-items:center;gap:14px;font-weight:800;font-size:35px;background:#FBFAF6;padding:4px 8px"><svg class="ic" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v12h14V9"/><path d="M10 21v-6h4v6"/></svg>Rumah<svg class="ic" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M14 5l7 7-7 7"/></svg><svg class="ic" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>Isteri</div>
+  <div class="box" id="c-a" style="left:60px;top:460px;width:450px;height:340px;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:18px 20px;gap:12px">
+    <span class="mono" style="font-size:35px">Wasiat sahaja</span>
+    <span id="c-a1" style="border:3px solid #111;padding:8px 12px;font-weight:700;font-size:35px">Isteri = waris faraid</span>
+    <span id="c-a2" style="display:flex;justify-content:center"><svg class="ic" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17M5 14l7 7 7-7"/></svg></span>
+    <span id="c-a3" style="display:flex;align-items:center;gap:10px;border:3px dashed #D93A3F;color:#D93A3F;padding:8px 12px;font-weight:800;font-size:35px;line-height:1.2"><svg class="ic" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#D93A3F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"/></svg>Perlu persetujuan waris lain</span></div>
+  <div class="box y" id="c-b" style="left:570px;top:460px;width:450px;height:340px;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:18px 20px;gap:12px">
+    <span class="mono" style="font-size:35px">Hibah betul &amp; sah</span>
+    <span id="c-b1" style="border:3px solid #111;background:#FBFAF6;padding:8px 12px;font-weight:700;font-size:35px">Ikut struktur hibah</span>
+    <span id="c-b2" style="display:flex;justify-content:center"><svg class="ic" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17M5 14l7 7 7-7"/></svg></span>
+    <span id="c-b3" style="display:flex;align-items:center;gap:10px;border:3px solid #111;background:#111;color:#F7D728;padding:8px 12px;font-weight:800;font-size:35px;line-height:1.2"><svg class="ic" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#F7D728" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6"/></svg>Rumah boleh jadi milik isteri</span></div>
+</div>
+  </div>
+  <script>
+
+const tl = gsap.timeline({ paused: true });
+const IN=(s,t,o={})=>tl.fromTo(s,{opacity:0,y:o.y??30,x:o.x??0,scale:o.s??1},{opacity:1,y:0,x:0,scale:1,duration:o.d??0.38,ease:o.e??'power3.out',stagger:o.st??0,immediateRender:true},t);
+const POP=(s,t,o={})=>tl.fromTo(s,{opacity:0,scale:o.s??0.4,rotation:o.r0??0},{opacity:1,scale:1,rotation:o.r??0,duration:o.d??0.45,ease:'back.out(2.4)',stagger:o.st??0},t);
+const SLAM=(s,t,o={})=>tl.fromTo(s,{opacity:0,scale:o.s??2.2,rotation:o.r??0},{opacity:1,scale:1,rotation:o.r??0,duration:o.d??0.22,ease:'power4.in'},t);
+const WIPE=(s,t,o={})=>tl.fromTo(s,{scaleX:0},{scaleX:1,duration:o.d??0.45,ease:o.e??'power3.inOut'},t);
+const DROP=(s,t,o={})=>tl.fromTo(s,{scaleY:0,transformOrigin:'50% 0%'},{scaleY:1,duration:o.d??0.35,ease:'power3.out'},t);
+const HL=(s,t,o={})=>tl.fromTo(s,{backgroundSize:'0% 100%'},{backgroundSize:'100% 100%',duration:o.d??0.35,ease:'power2.out'},t);
+const OUT=(s,t,d=0.22)=>tl.to(s,{opacity:0,y:-14,duration:d,ease:'power2.in'},t);
+
+
+  WIPE('#contoh .bar',0.0); IN('#c-t',0.1);
+  IN('#c-row',2.160,{x:-30,y:0});
+  IN('#c-a',4.500,{y:24}); IN('#c-a1',6.539,{y:10}); IN('#c-a2',8.386,{y:-10}); SLAM('#c-a3',12.586,{s:1.5});
+  IN('#c-b',15.559,{y:24}); IN('#c-b1',16.259,{y:10}); IN('#c-b2',18.106,{y:-10}); SLAM('#c-b3',18.666,{s:1.5});
+
+  OUT('#contoh .sc',22.213);
+
+    window.__timelines["contoh"] = tl;
+  </script>
+</template>
