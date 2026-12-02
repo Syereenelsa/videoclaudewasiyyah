@@ -158,6 +158,15 @@
   .pbar .paid{position:absolute;left:0;top:0;bottom:0;width:36%;border-radius:42px;background:var(--green);transform-origin:0 50%}
   .pbar .rest{position:absolute;left:38%;right:2%;top:14px;bottom:14px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.35) 0 34px,transparent 34px 46px);border-radius:10px}
   .pbar .x{position:absolute;left:62%;top:50%;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center}
+  .opt{width:100%;border-radius:32px;padding:40px 40px;text-align:left;position:relative;display:flex;flex-direction:column;gap:12px}
+  .opt.a{background:rgba(107,240,176,.14);border:3px solid var(--green);box-shadow:0 0 50px rgba(107,240,176,.25)}
+  .opt.b{background:rgba(255,107,87,.12);border:3px solid rgba(255,107,87,.8)}
+  .opt .ol{position:absolute;left:-22px;top:-22px;width:64px;height:64px;border-radius:50%;font-size:34px;font-weight:900;display:flex;align-items:center;justify-content:center}
+  .opt.a .ol{background:var(--green);color:#0d3b2a} .opt.b .ol{background:var(--red);color:#fff}
+  .opt .ot{font-size:48px;font-weight:800;line-height:1.15}
+  .opt .ob{font-size:37px;font-weight:600;line-height:1.3;color:var(--muted)}
+  .opt .ob b{color:var(--cream)}
+  .or{font-size:42px;font-weight:900;letter-spacing:.3em;color:var(--gold2)}
 </style>
 </head>
 <body>
@@ -340,7 +349,7 @@
         <div class="lst no"><span><i>?</i>Siapa urus?</span><span><i>?</i>Dokumen?</span><span><i>?</i>Kos?</span></div>
         <div class="badge" id="sBx" style="position:absolute;right:18px;bottom:18px;width:64px;height:64px;background:var(--red)"><div class="icon" style="width:36px;height:36px;color:#fff"><svg class="ic" viewBox="0 0 24 24" style="stroke-width:3"><path d="M6 6l12 12M18 6L6 18"/></svg></div></div></div>
     </div>
-    <div class="h3" id="sBf">Keluarga tak perlu <span class="red">meraba-raba</span> nanti.</div>
+    <div class="h3" id="sBf" style="font-size:50px">Keluarga <span class="gold">tak buntu</span> —<br>call kami, kami bantu cairkan<br>aset terbeku anda.</div>
   </section>
 
   <!-- SM 5 MANFAAT (from the infographic; khairiat kematian left out on request) -->
@@ -384,6 +393,20 @@
     <div class="hdoc" id="hdoc" style="left:740px;top:430px"><div class="t">HIBAH</div><div class="ln"></div><div class="ln" style="width:70%"></div><div class="ln" style="width:85%"></div><div class="ln" style="width:50%"></div></div>
     <div class="stamp" id="stamp" style="left:430px;top:778px">HIBAH ✓</div>
     <div class="p abs a" style="left:90px;right:90px;top:1590px">Dokumen dibentangkan semasa bicara kuasa — aset itu <b style="color:var(--cream)">terkeluar dari bahagian faraid</b>.</div>
+  </section>
+
+  <!-- SP PILIHAN ANDA -->
+  <section class="scene" id="sP" style="gap:30px">
+    <div class="pill" id="sPpill">PILIHAN DI TANGAN ANDA</div>
+    <div class="opt a" id="sPa"><div class="ol">A</div>
+      <div class="ot">Rancang sekarang — <span class="gold">RM32.40</span> sebulan</div>
+      <div class="ob">Jumlah bayaran <b>RM5,832 sahaja</b> (180 bulan)</div>
+      <div class="ob">✓ <b>Kami bantu waris</b> sehingga aset dicairkan</div></div>
+    <div class="or" id="sPor">ATAU</div>
+    <div class="opt b" id="sPb"><div class="ol">B</div>
+      <div class="ot">Biarkan waris urus sendiri</div>
+      <div class="ob">⏳ Boleh <b>makan bertahun-tahun</b></div>
+      <div class="ob">💸 Tak mampu urus? Kena bayar <b>2%++ dari nilai aset</b> (RM1 juta = RM20,000)</div></div>
   </section>
 
   <!-- S12 CTA -->
@@ -437,8 +460,9 @@ const CLIPS = [            // [start, end, pause, file?] — times in that file;
   [0.00, 16.70, 1.2, 'vo/new_3.wav'],  // 13 harga: tiga pelan (same scene as 12)
   [0.00, 5.10, 0.5, 'vo/new_4.wav'],   // 14 meninggal awal
   [91.07, 103.71, 0.4],   // 15 banding
-  [129.66, 140.90, 0.2],  // 16 penutup: lindungi aset… terbesar di Malaysia
-  [140.90, 142.92, 3.4],  // 17 CTA: hubungi kami hari ini
+  [null, 9.0, 0.3],       // 16 pilihan anda: A vs B (no narration yet)
+  [129.66, 140.90, 0.2],  // 17 penutup: lindungi aset… terbesar di Malaysia
+  [140.90, 142.92, 3.4],  // 18 CTA: hubungi kami hari ini
 ];
 // Animation cues below were written against the first voiceover take (info_wasitah_1).
 // REMAP pairs [time in take 1, time in current take] for every word both takes share, found by
@@ -646,18 +670,29 @@ scene('s11', 5, (w,t0)=>{
   fx('success', w(115.0));
   up('#s11 .p', w(115.4));
 });
+// 16 — pilihan anda (no narration yet)
+scene('sP', 16, (w,t0)=>{
+  pop('#sPpill', t0+.15);                           fx('pop', t0+.15);
+  up('#sPa', t0+.6, {y:60});                        fx('success', t0+.8, {g:.8});
+  pop('#sPa .ol', t0+.8, {s:0});
+  pop('#sPor', t0+2.6, {s:.4});                     fx('rise', t0+2.6);
+  up('#sPb', t0+3.1, {y:60});                       fx('buzz', t0+3.4, {g:.5});
+  pop('#sPb .ol', t0+3.3, {s:0});
+  tl.to('#sPb',{opacity:.55,duration:.5},t0+6.4);
+  tl.to('#sPa',{scale:1.04,duration:.35,repeat:3,yoyo:true,ease:'sine.inOut'},t0+6.4); fx('check', t0+6.5, {p:1.26});
+});
 // 14 — "Lindungi aset anda. Mudahkan urusan keluarga. Wasitah Intan, oleh Wasiyyah Berhad. Hubungi kami hari ini."
-scene('s12', 16, (w,t0)=>{
+scene('s12', 17, (w,t0)=>{
   tl.fromTo('#glow',{autoAlpha:0},{autoAlpha:1,duration:1},t0);
   up(q('#s12 .a',0), w(116.2));                    fx('rise', w(116.2));
   tl.fromTo(q('#s12 .a',1),{autoAlpha:0,scale:.6},{autoAlpha:1,scale:1,duration:.9,ease:'back.out(1.6)'},w(119.9));
   fx('riser', w(119.9)-1.1, {g:.7}); fx('reveal', w(119.9));
   pop(q('#s12 .a',2), w(120.8));                   fx('cash', w(120.8), {g:.6});
-  up('#claim', WN(16)(137.3));                     fx('rise', WN(16)(137.3));
+  up('#claim', WN(17)(137.3));                     fx('rise', WN(17)(137.3));
 });
 // 15 — "Hubungi kami hari ini." → ending hook card (BALAS YA)
-scene('s13', 17, (w,t0)=>{
-  const n = WN(17);
+scene('s13', 18, (w,t0)=>{
+  const n = WN(18);
   pop('#ctaIcon', t0+.1, {s:.4});                  fx('pop', t0+.1);
   up('#ctaPre', t0+.25);
   up('#ctaQ', t0+.55);                             fx('rise', t0+.35);
