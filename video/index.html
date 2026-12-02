@@ -292,7 +292,7 @@
   <!-- S6c RM90 BILION -->
   <section class="scene" id="s6c">
     <div class="icon" id="flake6c" style="width:150px;height:150px;color:var(--ice)"><svg class="ic" viewBox="0 0 24 24"><path d="M12 2v20M3.3 7l17.4 10M20.7 7L3.3 17"/><path d="M9.5 3.5L12 5l2.5-1.5M9.5 20.5L12 19l2.5 1.5M3.6 10l2.4-1.3-.1-2.8M18.1 18.1l-.1-2.8 2.4-1.3M3.6 14l2.4 1.3-.1 2.8M18.1 5.9l-.1 2.8 2.4 1.3"/></svg></div>
-    <div class="h3 a">Aset terbeku di Malaysia<br>sekarang mencecah</div>
+    <div class="h3 a" style="font-size:46px">Harta pusaka belum selesai diagihkan<br>di Malaysia kini mencecah sekitar</div>
     <div class="money" id="m6c" style="font-size:230px;color:var(--ice);line-height:1">RM0</div>
     <div class="h1" id="bil6c" style="color:var(--ice);letter-spacing:.08em">BILION</div>
     <div id="clip6c" style="width:900px;background:#fff;border-radius:18px;padding:26px 30px 30px;text-align:left;box-shadow:0 30px 70px rgba(10,30,60,.45);transform:rotate(-2deg)">
@@ -357,7 +357,7 @@
       <div class="res ok" id="sBr1"><span>↓</span>Keluarga<br><b>tak buntu</b></div>
       <div class="res no" id="sBr2"><span>↓</span>Siapa<br><b>nak urus?</b></div>
     </div>
-    <div class="h3" id="sBf" style="font-size:46px">Call kami — <span class="gold">kami bantu cairkan</span><br>aset terbeku anda.</div>
+    <div class="h3" id="sBf" style="font-size:48px">Ambil tindakan sekarang<br><span class="gold">untuk mudahkan waris.</span></div>
   </section>
 
   <!-- SM 5 MANFAAT (from the infographic; khairiat kematian left out on request) -->
@@ -375,17 +375,6 @@
     <div class="note" id="sMn" style="font-size:26px;color:var(--muted)">*ikut pakej yang diambil</div>
   </section>
 
-  <!-- S9 COMPARE -->
-  <section class="scene" id="s9">
-    <div class="h2 a">Bandingkan</div>
-    <div class="p a">Contoh: aset bernilai <b class="gold">RM2 juta</b></div>
-    <div class="bars">
-      <div class="bar"><div class="l">3rd Party Trustee (2%++)</div><div class="track"><div class="fill" id="f1" style="width:100%;background:linear-gradient(90deg,#b8402f,var(--red))"></div></div><div class="val red" id="v1">RM0</div></div>
-      <div class="bar"><div class="l">Wasitah Intan (jumlah 15 tahun)</div><div class="track"><div class="fill" id="f2" style="width:14.6%;background:linear-gradient(90deg,#2e9c68,var(--green))"></div></div><div class="val green" id="v2">RM0</div></div>
-    </div>
-    <div class="h3" id="mo9" style="font-size:44px">Hanya <b class="gold">RM32.40</b> sebulan</div>
-    <div class="note a">*Anggaran berdasarkan caj 2% daripada nilai aset.</div>
-  </section>
 
 
 
@@ -429,9 +418,9 @@
   <section class="scene" id="s13">
     <div class="icon" id="ctaIcon" style="width:150px;height:150px"><svg class="ic" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M12 11.5l3 1.2v2.4c0 2-1.4 3.1-3 3.5-1.6-.4-3-1.5-3-3.5v-2.4z"/></svg></div>
     <div class="p" id="ctaPre" style="font-size:40px">Lebih baik rancang awal daripada menyesal.</div>
-    <div class="h2" id="ctaQ">Nak urusan pusaka keluarga<br><span class="gold">lebih mudah?</span></div>
-    <div class="logo" id="ctaYa" style="display:flex;align-items:center;gap:30px;padding:40px 64px"><div class="n" style="font-size:118px;white-space:nowrap">BALAS YA</div>
-      <svg viewBox="0 0 24 24" style="width:100px;height:100px;fill:#1b1406"><path d="M4 4l17 8-17 8 3-8z"/></svg></div>
+    <div class="h2" id="ctaQ">Nak urusan pusaka keluarga<br><span class="gold">lebih mudah?</span><div style="font-size:44px;font-weight:700;color:var(--muted);margin-top:14px">Ambil tindakan sekarang.</div></div>
+    <div class="logo" id="ctaYa" style="display:flex;align-items:center;gap:26px;padding:30px 48px"><div style="text-align:left"><div style="font-size:38px;font-weight:800;letter-spacing:.24em">BALAS</div><div class="n" style="font-size:86px;white-space:nowrap">NAK WASITAH</div></div>
+      <svg viewBox="0 0 24 24" style="width:84px;height:84px;fill:#1b1406"><path d="M4 4l17 8-17 8 3-8z"/></svg></div>
     <div id="ctaBantu" style="border:3px solid var(--gold);color:var(--gold2);font-size:46px;font-weight:800;letter-spacing:.2em;padding:20px 50px;border-radius:20px">UNTUK SAYA BANTU</div>
     <div id="ctaC"><div style="font-size:38px;color:var(--muted);font-weight:600">Penasihat Elsa</div><div style="font-size:84px;font-weight:900;color:var(--cream);margin-top:6px">019-660 5789</div></div>
   </section>
@@ -449,33 +438,31 @@ function fx(name, t, o={}){ SFX.push({name, t:+t.toFixed(3), ...o}); }
 
 // ---- Voiceover clips: [start, end, extra pause after] in the source VO file (seconds).
 // Cut points sit in the silences between babak; each babak's scene lasts clip + pause.
-const VO_SRC = 'vo/info_wasitah_3.wav';
+const VO_SRC = 'vo/info_wasitah_4.wav';
 const SPD = 1.15;  // voiceover tempo (pitch preserved) — everything below follows it
-const CLIPS = [            // [start, end, pause, file?] — times in that file; default file is VO_SRC
-  [0.00, 4.98, 1.0],      // 0 hook
-  [4.98, 12.19, 0.3],     // 1 aset beku
-  [12.19, 21.36, 0.3],    // 2 surat kuasa & perintah pembahagian
-  [21.36, 33.54, 0.4],    // 3 garis masa
-  [33.54, 44.07, 0.15],   // 4 bicara kuasa
-  [119.68, 129.66, 1.3],  // 5 hibah — follows bicara kuasa (skips the read-out "13")
-  [44.07, 56.00, 0.2],    // 6 kata sepakat
-  [56.00, 60.50, 2.4],    // 7 RM90 bilion (+ time to read the article clipping)
-  [60.50, 70.71, 0.5],    // 8 caj trustee
-  [70.71, 79.51, 0.25],   // 9 Wasitah Intan
-  [0.00, 13.10, 0.4, 'vo/new_5.wav'],  // 10 bezanya: dirancang awal … keluarga tak buntu
-  [0.00, 15.30, 1.2, 'vo/new_2.wav'],  // 11 5 manfaat
-  [79.51, 82.45, 0.15],                // 12 harga: "tiada caj dari kami selepas kematian"
-  [0.00, 16.70, 1.2, 'vo/new_3.wav'],  // 13 harga: tiga pelan (same scene as 12)
-  [0.00, 5.10, 0.5, 'vo/new_4.wav'],   // 14 meninggal awal
-  [91.07, 103.71, 0.4],   // 15 banding
-  [0.00, 24.60, 1.0, 'vo/new_6.wav'],  // 16 pilihan anda: A vs B
-  [129.66, 140.90, 0.2],  // 17 penutup: lindungi aset… terbesar di Malaysia
-  [140.90, 142.92, 3.4],  // 18 CTA: hubungi kami hari ini
+const CLIPS = [            // [start, end, pause] in info_wasitah_4.wav — one paragraph per scene
+  [0.00, 5.12, 1.0],      // 0 hook
+  [5.12, 12.48, 0.3],     // 1 aset beku
+  [12.48, 21.60, 0.3],    // 2 surat kuasa & perintah pembahagian
+  [21.60, 35.27, 0.4],    // 3 garis masa
+  [35.27, 45.94, 0.15],   // 4 bicara kuasa
+  [45.94, 53.97, 1.3],    // 5 dokumen hibah
+  [53.97, 66.67, 0.2],    // 6 kata sepakat … terus terbeku
+  [66.67, 74.00, 2.4],    // 7 RM90 bilion (+ time to read the article clipping)
+  [74.00, 84.40, 0.5],    // 8 caj trustee
+  [84.40, 95.15, 0.25],   // 9 pelan Wasitah, khairiat pusaka
+  [95.15, 119.15, 0.4],   // 10 bezanya: dirancang awal vs tanpa pelan
+  [119.15, 132.15, 1.2],  // 11 5 manfaat
+  [132.15, 160.55, 1.2],  // 12 tiada caj + tiga pelan
+  [160.55, 167.26, 0.5],  // 13 meninggal awal
+  [167.26, 192.50, 1.0],  // 14 pilihan A / B
+  [192.50, 203.47, 0.2],  // 15 penutup
+  [203.47, 214.99, 3.2],  // 16 CTA: balas NAK WASITAH
 ];
 // Animation cues below were written against the first voiceover take (info_wasitah_1).
-// REMAP pairs [time in take 1, time in current take] for every word both takes share, found by
+// REMAP pairs [time in take 1, time in take 4] for every word both takes share, found by
 // aligning the two transcripts; R() interpolates between them so cues follow the new take.
-const REMAP = [[0.62,0.66],[1.5,1.34],[1.8,1.64],[2.18,2.0],[3.26,3.02],[3.58,3.32],[3.92,3.72],[4.16,3.94],[4.42,4.24],[5.46,5.16],[6.5,6.06],[7.4,6.72],[7.64,6.86],[8.46,7.58],[9.62,8.46],[9.86,8.64],[10.7,9.42],[11.82,10.58],[12.44,10.94],[12.68,11.1],[12.92,11.32],[14.04,12.64],[14.8,13.42],[15.1,13.74],[15.48,14.2],[15.76,14.48],[16.14,14.8],[16.34,14.94],[17.26,15.76],[17.52,16.04],[17.76,16.32],[18.3,16.78],[18.6,17.12],[18.96,18.8],[19.76,19.24],[20.16,19.56],[20.58,20.0],[20.92,20.36],[22.4,21.7],[22.96,22.44],[24.44,23.8],[24.68,24.08],[25.12,24.46],[26.76,25.9],[27.1,26.28],[27.86,26.96],[28.8,27.94],[29.5,28.64],[29.76,28.8],[30.38,29.12],[32.02,31.3],[33.3,31.66],[34.36,34.26],[34.66,34.66],[34.96,35.0],[35.78,35.82],[36.06,36.16],[36.4,36.5],[37.68,37.56],[38.0,37.9],[38.16,38.0],[38.32,38.16],[38.62,38.54],[38.88,38.88],[39.44,39.44],[39.62,39.64],[40.36,40.64],[40.94,40.86],[41.22,41.1],[41.62,41.48],[42.44,42.5],[42.78,42.9],[43.34,43.38],[44.52,44.52],[46.26,46.2],[46.66,46.66],[46.88,46.94],[47.22,48.42],[48.36,49.82],[49.52,50.94],[49.86,51.34],[50.18,51.64],[50.34,51.8],[50.74,52.16],[51.14,52.56],[51.46,52.82],[52.2,53.54],[52.96,54.24],[53.16,54.4],[53.58,54.8],[53.86,55.1],[55.11,60.74],[55.48,61.06],[55.74,61.3],[56.74,62.1],[57.72,63.0],[58.28,63.52],[58.96,64.5],[59.42,64.66],[60.26,66.46],[60.56,66.88],[60.8,67.24],[61.0,67.52],[61.64,69.08],[61.96,69.5],[62.36,70.04],[63.46,71.04],[63.84,71.44],[64.92,72.32],[65.28,72.68],[67.38,74.7],[67.66,75.02],[68.04,75.48],[68.74,76.24],[69.1,76.54],[69.78,77.22],[70.04,77.48],[70.38,77.78],[71.38,80.02],[71.9,80.58],[72.22,81.28],[72.6,81.7],[73.66,82.14],[74.0,83.32],[74.56,83.82],[75.18,84.36],[75.82,85.08],[76.62,85.76],[76.92,86.14],[77.38,86.48],[78.36,87.54],[78.68,87.8],[79.06,88.32],[79.38,89.2],[79.86,89.76],[80.16,90.04],[80.42,90.34],[81.52,91.32],[82.64,92.46],[83.1,92.78],[83.28,92.94],[83.6,93.58],[84.52,95.1],[84.92,95.56],[85.38,96.0],[85.46,96.06],[87.58,97.96],[88.14,98.46],[88.6,98.9],[90.22,100.5],[90.68,100.9],[91.84,104.26],[92.4,104.8],[92.58,105.08],[92.78,105.28],[93.1,105.64],[93.32,105.84],[94.1,106.52],[94.48,106.94],[94.62,107.08],[94.84,107.34],[95.76,108.0],[96.78,108.74],[97.08,109.12],[97.26,109.28],[97.9,109.84],[98.26,110.14],[98.6,110.44],[98.88,110.68],[99.72,110.94],[100.2,111.88],[100.36,112.1],[100.6,112.36],[101.24,113.08],[101.58,113.52],[101.76,113.7],[102.04,114.0],[102.36,114.2],[103.36,114.98],[103.6,115.26],[103.98,115.62],[104.22,115.86],[104.48,116.14],[105.12,116.72],[105.58,117.06],[105.88,117.36],[106.12,117.58],[106.6,118.06],[107.68,119.14],[108.04,120.14],[108.74,120.66],[108.94,121.22],[109.1,121.4],[109.46,121.78],[110.12,122.64],[110.6,123.12],[110.84,123.42],[111.5,124.22],[111.94,124.6],[112.26,124.94],[112.62,125.42],[113.46,126.4],[113.76,126.76],[114.06,127.22],[114.66,127.98],[114.86,128.18],[115.22,128.62],[116.26,130.0],[116.98,130.76],[117.28,131.14],[118.12,131.44],[118.58,132.58],[118.9,133.0],[120.84,135.78],[121.9,136.76],[122.8,141.14],[123.14,141.82],[123.32,142.04],[123.54,142.28]];
+const REMAP = [[0.62,0.42],[1.5,1.24],[1.8,1.5],[2.18,1.86],[3.26,3.04],[3.58,3.4],[3.92,3.8],[4.16,4.04],[5.46,5.4],[6.5,6.24],[7.4,6.84],[7.64,7.06],[9.62,8.24],[9.86,8.42],[10.7,9.48],[11.3,9.88],[11.82,10.52],[12.44,11.2],[12.68,11.42],[12.92,11.66],[14.04,12.8],[14.8,13.26],[15.1,13.58],[15.48,13.9],[15.76,14.06],[16.14,14.3],[16.34,14.46],[17.26,15.34],[17.52,15.72],[17.76,16.0],[18.3,16.54],[18.6,16.86],[18.96,18.8],[19.76,19.42],[20.16,19.72],[20.58,20.16],[20.92,20.44],[22.4,21.9],[22.96,22.68],[24.44,24.28],[24.68,24.58],[25.12,25.02],[25.64,25.5],[26.08,25.98],[26.5,26.32],[26.76,26.6],[27.1,26.98],[27.86,27.84],[28.1,28.08],[28.8,28.66],[29.12,28.94],[29.5,29.32],[29.76,29.76],[30.38,30.04],[32.02,32.74],[33.3,33.24],[34.36,35.78],[34.66,36.26],[34.96,36.56],[35.78,37.4],[36.06,37.68],[36.4,38.04],[37.68,39.16],[38.0,39.58],[38.16,39.72],[38.32,39.88],[38.62,40.22],[38.88,40.48],[39.44,41.04],[39.62,41.24],[40.36,42.0],[40.94,42.62],[41.22,42.88],[41.62,43.52],[42.44,44.28],[42.78,44.66],[43.34,45.2],[44.52,54.58],[46.26,56.12],[46.66,56.8],[46.88,57.06],[47.22,58.38],[49.52,61.16],[49.86,61.64],[50.18,61.98],[50.34,62.16],[50.74,62.52],[51.14,62.9],[51.46,63.2],[52.2,64.0],[52.96,64.92],[53.16,65.1],[53.58,65.5],[53.86,65.8],[55.11,74.26],[55.48,74.56],[55.74,74.8],[56.74,75.62],[57.72,76.5],[58.28,77.12],[58.58,77.48],[58.96,78.04],[59.42,78.42],[60.26,80.2],[60.56,80.54],[60.8,80.92],[61.0,81.2],[61.64,82.76],[61.96,83.2],[62.36,83.64],[63.46,84.58],[63.84,85.28],[64.56,85.96],[64.92,86.24],[65.28,86.6],[67.38,90.5],[67.66,90.88],[68.04,91.24],[68.74,91.9],[69.1,92.24],[69.78,92.78],[70.04,92.98],[70.38,93.28],[71.38,132.34],[71.9,132.78],[72.22,133.48],[72.6,133.84],[74.0,142.1],[74.56,142.66],[75.18,143.28],[75.56,143.78],[75.82,144.18],[79.06,146.68],[79.38,147.2],[80.16,147.96],[80.42,149.26],[85.38,154.08],[85.46,154.22],[87.58,173.78],[88.14,174.42],[88.6,174.8],[90.22,176.28],[90.68,176.68],[91.84,186.22],[93.32,191.7],[116.26,193.44],[116.98,194.24],[117.28,194.56],[118.12,195.24],[118.58,195.98],[118.9,196.32],[120.84,198.92]];
 function R(x){
   const P=REMAP; if(x<=P[0][0]) return x+(P[0][1]-P[0][0]);
   for(let k=1;k<P.length;k++) if(x<=P[k][0]){ const [a0,b0]=P[k-1],[a1,b1]=P[k]; return a1===a0?b1:b0+(x-a0)*(b1-b0)/(a1-a0); }
@@ -530,8 +517,8 @@ scene('s2', 1, (w,t0)=>{
 scene('s3', 2, (w,t0)=>{
   up(q('#s3 .a',0), w(14.0));                      fx('rise', w(14.0));
   tl.fromTo('#doc3',{autoAlpha:0,y:200,rotation:-8},{autoAlpha:1,y:0,rotation:-3,duration:1,ease:'back.out(1.4)'},w(18.1));
-  tl.fromTo('#doc3b',{autoAlpha:0,y:200,rotation:8},{autoAlpha:1,y:0,rotation:3,duration:1,ease:'back.out(1.4)'},WN(2)(17.75));
-  fx('paper', WN(2)(17.75), {g:.8});
+  tl.fromTo('#doc3b',{autoAlpha:0,y:200,rotation:8},{autoAlpha:1,y:0,rotation:3,duration:1,ease:'back.out(1.4)'},WN(2)(17.64));
+  fx('paper', WN(2)(17.64), {g:.8});
   fx('paper', w(18.1));
   pop('#docs3 .seal', w(18.9), {s:0,st:.25});      fx('stamp', w(18.9)); fx('stamp', w(18.9)+.25, {g:.8});
   up(q('#s3 .a',1), w(19.0));
@@ -571,18 +558,18 @@ scene('s6', 6, (w,t0)=>{
 });
 // 6c — "Dan aset terbeku di Malaysia sekarang ini mencecah 90 bilion ringgit." (times in current take)
 scene('s6c', 7, (w,t0)=>{
-  const n = WN(7);
-  tl.fromTo('#flake6c',{autoAlpha:0,rotation:-90,scale:.4},{autoAlpha:1,rotation:0,scale:1,duration:.9,ease:E},n(56.35));
-  tl.to('#flake6c',{rotation:45,duration:3.5,ease:'none'},n(57.2));
-  fx('ice', n(56.35));
-  up('#s6c .h3', n(56.5));                         fx('rise', n(56.5));
-  up('#m6c', n(58.1), {y:30,d:.4});
-  count('#m6c', 90, n(58.2), .7, v=>'RM'+Math.round(v)); fx('counter', n(58.2), {d:.7});
-  tl.fromTo('#bil6c',{autoAlpha:0,scale:1.8},{autoAlpha:1,scale:1,duration:.5,ease:'expo.out'},n(59.25));
-  fx('impact', n(59.25));
-  tl.to('#m6c',{x:'+=12',duration:.05,repeat:5,yoyo:true,ease:'none'},n(59.4));
-  tl.fromTo('#clip6c',{autoAlpha:0,y:160,rotation:6},{autoAlpha:1,y:0,rotation:-2,duration:.7,ease:'back.out(1.4)'},n(59.6));
-  fx('paper', n(59.6)); fx('stamp', n(60.2), {g:.6});
+  const n = WN(7);   // "Di Malaysia, harta pusaka yang belum selesai diagihkan kini mencecah sekitar 90 bilion ringgit."
+  tl.fromTo('#flake6c',{autoAlpha:0,rotation:-90,scale:.4},{autoAlpha:1,rotation:0,scale:1,duration:.9,ease:E},n(67.14));
+  tl.to('#flake6c',{rotation:45,duration:4,ease:'none'},n(68.0));
+  fx('ice', n(67.14));
+  up('#s6c .h3', n(67.4));                         fx('rise', n(67.4));
+  up('#m6c', n(71.0), {y:30,d:.4});
+  count('#m6c', 90, n(71.1), .8, v=>'RM'+Math.round(v)); fx('counter', n(71.1), {d:.8});
+  tl.fromTo('#bil6c',{autoAlpha:0,scale:1.8},{autoAlpha:1,scale:1,duration:.5,ease:'expo.out'},n(72.5));
+  fx('impact', n(72.5));
+  tl.to('#m6c',{x:'+=12',duration:.05,repeat:5,yoyo:true,ease:'none'},n(72.65));
+  tl.fromTo('#clip6c',{autoAlpha:0,y:160,rotation:6},{autoAlpha:1,y:0,rotation:-2,duration:.7,ease:'back.out(1.4)'},n(73.1));
+  fx('paper', n(73.1)); fx('stamp', n(73.7), {g:.6});
 });
 // 7 — "Nak minta bantuan lawyer atau trustee? Kebanyakannya caj 2% ke atas. Setiap satu juta ringgit, dua puluh ribu ringgit."
 scene('s7', 8, (w,t0)=>{
@@ -604,115 +591,103 @@ scene('s8', 9, (w,t0)=>{
 });
 // 9 — "Tiada caj selepas kematian. Hanya RM32.40 sebulan, selama 15 tahun. Kami uruskan aset sehingga 2 juta ringgit."
 scene('s8b', 12, (w,t0)=>{
-  const n = WN(12), m = WN(13);   // "Tiada caj dari kami selepas kematian." + "Ada tiga pelan, bawah 60 tahun, aset sehingga 2 juta, RM32.40, aset sehingga 5 juta, RM70.20. Warga emas 60 tahun ke atas, RM91.80 sebulan."
-  pop('#s8bpill', n(80.31));                        fx('pop', n(80.31));
-  up('#s8bp', m(0.0));
-  up('#pl1', m(1.4), {y:40});                       fx('rise', m(1.4));
-  tl.fromTo('#pl1a',{scale:1},{scale:1.15,duration:.25,repeat:1,yoyo:true,transformOrigin:'0 50%',display:'inline-block'},m(3.82));
-  fx('cash', m(4.9));
-  up('#pl2', m(7.18), {y:40});                      fx('cash', m(9.4), {g:.8});
-  up('#pl3', m(11.7), {y:40});                      fx('cash', m(14.08), {g:.8});
-  up('#s8bn', m(16.3), {y:20});                     fx('check', m(16.3));
-  tl.to('#glow',{autoAlpha:0,duration:1},END[13]-1);
-}, 2);
+  const n = WN(12);   // "Tiada caj dari kami selepas kematian. Ada tiga pelan. Wasitah Intan… Wasitah Mutiara… Dan Wasitah Warga Emas… Tempoh bayaran 180 bulan."
+  pop('#s8bpill', n(132.34));                       fx('pop', n(132.34));
+  up('#s8bp', n(134.91));
+  up('#pl1', n(136.4), {y:40});                     fx('rise', n(136.4));
+  tl.fromTo('#pl1a',{scale:1},{scale:1.15,duration:.25,repeat:1,yoyo:true,transformOrigin:'0 50%',display:'inline-block'},n(140.82));
+  fx('cash', n(142.1));
+  up('#pl2', n(145.32), {y:40});                    fx('cash', n(148.94), {g:.8});
+  up('#pl3', n(151.0), {y:40});                     fx('cash', n(155.08), {g:.8});
+  up('#s8bn', n(157.94), {y:20});                   fx('check', n(158.92));
+  tl.to('#glow',{autoAlpha:0,duration:1},END[12]-1);
+});
 // 10 — bezanya (from the infographic)
 scene('sB', 10, (w,t0)=>{
-  const n = WN(10);   // "Bezanya, semuanya dirancang semasa anda masih hidup. Keputusan, dokumen dan dana siap awal. Keluarga tak buntu. Call kami dan kami yang akan bantu proses cairkan aset terbeku anda."
-  pop('#sBpill', n(0.0));                           fx('pop', n(0.0));
-  up('#sBh', n(1.22));                              fx('rise', n(1.22));
-  up('#sBok', n(3.7), {y:80});
-  [3.98, 5.06, 5.96].forEach((x,k)=>{ up(q('#sBok .lst span',k), n(x), {y:20}); fx('check', n(x), {p:1+k*.12,g:.8}); });
-  up('#sBno', n(6.6), {y:80});                      fx('rise', n(6.6));
-  up('#sBno .lst span', n(6.8), {y:20,st:.12});
-  pop('#sBr1', n(7.46), {s:.5});                    fx('success', n(7.46), {g:.8});
-  pop('#sBr2', n(8.25), {s:.5});                    fx('buzz', n(8.25), {g:.6});
-  up('#sBf', n(8.9));                               fx('rise', n(8.9));
+  const n = WN(10);   // "Bezanya, dengan pelan ini… Keputusan, dokumen dan dana… jadi keluarga tak buntu. Tapi kalau tanpa pelan… apa keputusan arwah, mana dokumennya, dari mana dana… Akhirnya, siapa yang nak urus? Jadi ambil tindakan sekarang untuk mudahkan waris."
+  pop('#sBpill', n(95.46));                         fx('pop', n(95.46));
+  up('#sBh', n(97.72));                             fx('rise', n(97.72));
+  up('#sBok', n(100.3), {y:80});
+  [100.52, 101.44, 102.08].forEach((x,k)=>{ up(q('#sBok .lst span',k), n(x), {y:20}); fx('check', n(x), {p:1+k*.12,g:.8}); });
+  pop('#sBr1', n(104.34), {s:.5});                  fx('success', n(104.4), {g:.8});
+  up('#sBno', n(106.32), {y:80});                   fx('rise', n(106.32));
+  [109.02, 110.58, 111.84].forEach((x,k)=>{ up(q('#sBno .lst span',k), n(x), {y:20}); fx('tick', n(x), {p:.8-k*.05,g:.8}); });
+  pop('#sBr2', n(113.68), {s:.5});                  fx('buzz', n(114.5), {g:.6});
+  up('#sBf', n(116.08));                            fx('rise', n(116.08));
 });
 // 11 — 5 manfaat (from the infographic; khairiat kematian left out)
 scene('sM', 11, (w,t0)=>{
-  const n = WN(11);   // "Dalam satu pelan, anda dapat lima manfaat: sesi penerangan pusaka, peruntukan pusaka…, simpanan dokumen di bilik kebal, serta dokumen pelantikan wasi dan wasiat secara percuma, ikut pakej."
-  pop('#sMpill', n(0.0));                           fx('pop', n(0.0));
-  up('#sMh', n(1.38));                              fx('rise', n(1.38));
-  [3.54, 5.48, 8.18, 10.92, 12.68].forEach((x,k)=>{ const c=q('#sM .mcard',k); up(c, n(x), {y:50}); pop(c.querySelector('.num'), n(x)+.2, {s:0}); fx('check', n(x)+.2, {p:1+k*.08,g:.8}); });
-  up('#sMn', n(14.4), {y:10});
-  up('#sMt', n(15.0));                              fx('success', n(15.0), {g:.8});
+  const n = WN(11);   // "Dalam satu pelan, anda dapat 5 manfaat. Sesi penerangan…, peruntukan pusaka…, simpanan dokumen di bilik kebal, serta dokumen pelantikan wasi dan wasiat secara percuma."
+  pop('#sMpill', n(119.48));                        fx('pop', n(119.48));
+  up('#sMh', n(120.7));                             fx('rise', n(120.7));
+  [122.4, 124.12, 126.4, 128.8, 130.42].forEach((x,k)=>{ const c=q('#sM .mcard',k); up(c, n(x), {y:50}); pop(c.querySelector('.num'), n(x)+.2, {s:0}); fx('check', n(x)+.2, {p:1+k*.08,g:.8}); });
+  up('#sMn', n(131.4), {y:10});
+  up('#sMt', n(131.7));                             fx('success', n(131.7), {g:.8});
 });
 // 14 — meninggal awal (from the infographic)
-scene('sE', 14, (w,t0)=>{
-  const n = WN(14);   // "Kalau meninggal lebih awal, baki bayaran tak perlu dihabiskan. Perlindungan tetap berjalan."
-  pop('#sEpill', n(0.0));                           fx('pop', n(0.0));
-  up('#sEh', n(0.58));                              fx('rise', n(0.58));
-  up('#sEbarw', n(1.3), {y:30});
-  tl.fromTo('#sEpaid',{scaleX:0},{scaleX:1,duration:.6,ease:'power2.out'},n(1.4)); fx('counter', n(1.4), {d:.6});
-  pop('#sEx', n(2.16), {s:0});                      fx('stamp', n(2.16), {g:.8});
-  pop('#sEsh', n(3.76), {s:.3});                    fx('success', n(3.76));
-  up('#sEf', n(3.9));
-});
-// 10 — "Bandingkan. Aset 2 juta, caj lawyer 40 ribu ke atas. Wasitah Intan? Jumlahnya RM5,832 sahaja."
-scene('s9', 15, (w,t0)=>{
-  up(q('#s9 .a',0), w(81.45));                     fx('rise', w(81.45));
-  up(q('#s9 .a',1), w(82.6));
-  tl.fromTo('#f1',{scaleX:0},{scaleX:1,duration:1.6,ease:'power2.out'},w(83.6));
-  count('#v1', 40000, w(83.6), 1.6, v=>rm(v)+'++'); fx('counter', w(83.6), {d:1.6}); fx('thud', w(85.3), {g:.6});
-  tl.fromTo('#f2',{scaleX:0},{scaleX:1,duration:1.4,ease:'power2.out'},w(87.6));
-  count('#v2', 5832, w(87.6), 1.4, rm);            fx('counter', w(87.6), {d:1.4,p:1.3});
-  tl.fromTo('#v2',{scale:1},{scale:1.12,duration:.3,repeat:1,yoyo:true,transformOrigin:'0 50%'},w(89.2));
-  fx('success', w(89.2));
-  up(q('#s9 .a',2), w(90.6));
-  pop('#mo9', WN(15)(101.55));                     fx('check', WN(10)(101.55), {p:1.26});
+scene('sE', 13, (w,t0)=>{
+  const n = WN(13);   // "Kalau meninggal lebih awal, baki bayaran tak perlu dihabiskan. Perlindungan tetap berjalan."
+  pop('#sEpill', n(160.9));                         fx('pop', n(160.9));
+  up('#sEh', n(161.86));                            fx('rise', n(161.86));
+  up('#sEbarw', n(162.5), {y:30});
+  tl.fromTo('#sEpaid',{scaleX:0},{scaleX:1,duration:.6,ease:'power2.out'},n(162.6)); fx('counter', n(162.6), {d:.6});
+  pop('#sEx', n(163.96), {s:0});                    fx('stamp', n(163.96), {g:.8});
+  pop('#sEsh', n(165.46), {s:.3});                  fx('success', n(165.46));
+  up('#sEf', n(165.6));
 });
 // 13 — "Dan bezanya bila ada dokumen hibah, dokumen itu dibentangkan semasa bicara kuasa, supaya aset tersebut terkeluar dari bahagian faraid."
 scene('s11', 5, (w,t0)=>{
-  up('#s11 .h2', w(107.6));                        fx('rise', w(107.6));
-  up('#boxF', w(108.0));
-  pop('#s11 .achip', w(108.2), {st:.12});          for(let k=0;k<4;k++) fx('pop', w(108.2)+k*.12, {p:1+k*.07,g:.7});
-  up('#boxH', w(108.7));
-  tl.fromTo('#hdoc',{autoAlpha:0,x:300,rotation:15},{autoAlpha:1,x:0,rotation:6,duration:.9,ease:E},w(109.05));
-  fx('paper', w(109.05));
-  tl.to('#hdoc',{x:-470,y:290,scale:.4,rotation:0,autoAlpha:0,duration:.8,ease:'power2.in'},w(110.8));
-  fx('whoosh', w(110.8), {g:.5});
-  tl.fromTo('#stamp',{autoAlpha:0,scale:2.4},{autoAlpha:1,scale:1,duration:.35,ease:'power4.in'},w(111.5));
-  fx('stamp', w(111.85));
-  tl.to(['#chipRumah','#stamp'],{y:'+=600',duration:1.1,ease:'power3.inOut'},w(114.0));
-  fx('whoosh', w(114.0), {g:.6});
-  tl.to('#chipRumah',{backgroundColor:'#4CC38A',duration:.4},w(115.0));
-  fx('success', w(115.0));
-  up('#s11 .p', w(115.4));
+  const n = WN(5);   // "Bila ada dokumen hibah, ia dibentangkan semasa bicara kuasa, supaya aset tersebut terkeluar dari bahagian faraid."
+  up('#s11 .h2', n(46.3));                         fx('rise', n(46.3));
+  up('#boxF', n(46.6));
+  pop('#s11 .achip', n(46.8), {st:.12});           for(let k=0;k<4;k++) fx('pop', n(46.8)+k*.12, {p:1+k*.07,g:.7});
+  up('#boxH', n(47.1));
+  tl.fromTo('#hdoc',{autoAlpha:0,x:300,rotation:15},{autoAlpha:1,x:0,rotation:6,duration:.9,ease:E},n(47.24));
+  fx('paper', n(47.24));
+  tl.to('#hdoc',{x:-470,y:290,scale:.4,rotation:0,autoAlpha:0,duration:.8,ease:'power2.in'},n(48.68));
+  fx('whoosh', n(48.68), {g:.5});
+  tl.fromTo('#stamp',{autoAlpha:0,scale:2.4},{autoAlpha:1,scale:1,duration:.35,ease:'power4.in'},n(49.4));
+  fx('stamp', n(49.75));
+  tl.to(['#chipRumah','#stamp'],{y:'+=600',duration:1.1,ease:'power3.inOut'},n(52.08));
+  fx('whoosh', n(52.08), {g:.6});
+  tl.to('#chipRumah',{backgroundColor:'#4CC38A',duration:.4},n(53.0));
+  fx('success', n(53.0));
+  up('#s11 .p', n(53.3));
 });
 // 16 — pilihan anda
-scene('sP', 16, (w,t0)=>{
-  const n = WN(16);   // "Jadi anda pilih: keluarkan RM32.40 sebulan, jumlahnya RM5,832 sahaja, dan kami bantu waris anda. Atau biarkan waris uruskan sendiri… bertahun-tahun… 2% dari jumlah nilai aset anda."
-  pop('#sPpill', n(0.0));                           fx('pop', n(0.0));
-  up('#sPa', n(1.54), {y:60});                      pop('#sPa .ol', n(1.74), {s:0}); fx('cash', n(2.3), {g:.8});
-  fx('check', n(5.6), {g:.8});
-  tl.to('#sPa',{boxShadow:'0 0 70px rgba(107,240,176,.55)',duration:.4,repeat:1,yoyo:true},n(8.62)); fx('success', n(8.62), {g:.8});
-  pop('#sPor', n(11.24), {s:.4});                   fx('rise', n(11.24));
-  up('#sPb', n(12.02), {y:60});                     pop('#sPb .ol', n(12.22), {s:0}); fx('buzz', n(12.3), {g:.5});
-  fx('tick', n(16.5), {g:.8});
-  fx('impact', n(21.88), {g:.6});
-  tl.to('#sPb',{opacity:.55,duration:.5},n(24.3));
-  tl.to('#sPa',{scale:1.04,duration:.35,repeat:3,yoyo:true,ease:'sine.inOut'},n(24.3)); fx('check', n(24.4), {p:1.26});
+scene('sP', 14, (w,t0)=>{
+  const n = WN(14);   // "Jadi anda pilih. Keluarkan RM32.40 sebulan, jumlahnya RM5,832 sahaja dan kami bantu waris anda. Atau biarkan waris uruskan sendiri… bertahun-tahun… dua peratus dari jumlah nilai aset anda."
+  pop('#sPpill', n(167.82));                        fx('pop', n(167.82));
+  up('#sPa', n(170.1), {y:60});                     pop('#sPa .ol', n(170.3), {s:0}); fx('cash', n(170.64), {g:.8});
+  fx('check', n(173.78), {g:.8});
+  tl.to('#sPa',{boxShadow:'0 0 70px rgba(107,240,176,.55)',duration:.4,repeat:1,yoyo:true},n(177.72)); fx('success', n(177.72), {g:.8});
+  pop('#sPor', n(179.84), {s:.4});                  fx('rise', n(179.84));
+  up('#sPb', n(180.58), {y:60});                    pop('#sPb .ol', n(180.78), {s:0}); fx('buzz', n(180.9), {g:.5});
+  fx('tick', n(184.66), {g:.8});
+  fx('impact', n(188.88), {g:.6});
+  tl.to('#sPb',{opacity:.55,duration:.5},n(191.7));
+  tl.to('#sPa',{scale:1.04,duration:.35,repeat:3,yoyo:true,ease:'sine.inOut'},n(191.7)); fx('check', n(191.8), {p:1.26});
 });
 // 14 — "Lindungi aset anda. Mudahkan urusan keluarga. Wasitah Intan, oleh Wasiyyah Berhad. Hubungi kami hari ini."
-scene('s12', 17, (w,t0)=>{
+scene('s12', 15, (w,t0)=>{
   tl.fromTo('#glow',{autoAlpha:0},{autoAlpha:1,duration:1},t0);
   up(q('#s12 .a',0), w(116.2));                    fx('rise', w(116.2));
   tl.fromTo(q('#s12 .a',1),{autoAlpha:0,scale:.6},{autoAlpha:1,scale:1,duration:.9,ease:'back.out(1.6)'},w(119.9));
   fx('riser', w(119.9)-1.1, {g:.7}); fx('reveal', w(119.9));
   pop(q('#s12 .a',2), w(120.8));                   fx('cash', w(120.8), {g:.6});
-  up('#claim', WN(17)(137.3));                     fx('rise', WN(17)(137.3));
+  up('#claim', WN(15)(200.72));                    fx('rise', WN(15)(200.72));
 });
 // 15 — "Hubungi kami hari ini." → ending hook card (BALAS YA)
-scene('s13', 18, (w,t0)=>{
-  const n = WN(18);
+scene('s13', 16, (w,t0)=>{
+  const n = WN(16);   // "Lebih baik rancang awal daripada menyesal. Nak urusan pusaka keluarga lebih mudah, ambil tindakan sekarang. Balas nak Wasitah, dan saya akan bantu anda."
   pop('#ctaIcon', t0+.1, {s:.4});                  fx('pop', t0+.1);
-  up('#ctaPre', t0+.25);
-  up('#ctaQ', t0+.55);                             fx('rise', t0+.35);
-  tl.fromTo('#ctaYa',{autoAlpha:0,scale:.6},{autoAlpha:1,scale:1,duration:.6,ease:'back.out(1.8)'},n(141.13));
-  fx('reveal', n(141.13), {g:.8});
-  tl.to('#ctaYa',{scale:1.05,duration:.35,repeat:5,yoyo:true,ease:'sine.inOut'},n(141.13)+.8);
-  up('#ctaBantu', n(141.13)+.5);
-  up('#ctaC', n(141.13)+1.0);                      fx('chime', n(141.13)+1.0);
+  up('#ctaPre', n(204.18));                        fx('rise', n(204.18));
+  up('#ctaQ', n(207.22));                          fx('rise', n(207.22));
+  tl.fromTo('#ctaYa',{autoAlpha:0,scale:.6},{autoAlpha:1,scale:1,duration:.6,ease:'back.out(1.8)'},n(211.42));
+  fx('reveal', n(211.42), {g:.8});
+  tl.to('#ctaYa',{scale:1.05,duration:.35,repeat:5,yoyo:true,ease:'sine.inOut'},n(211.42)+.8);
+  up('#ctaBantu', n(212.9));
+  up('#ctaC', n(213.5));                           fx('chime', n(213.5));
 });
 const DURATION = +T.toFixed(3);
 window.SFX = SFX; window.VO = VO.filter(v=>!v.silent).map(v=>({a:v.a/SPD, b:v.b/SPD, at:v.at, src:v.src||VO_SRC})); window.VO_SRC = VO_SRC; window.VO_TEMPO = SPD;
