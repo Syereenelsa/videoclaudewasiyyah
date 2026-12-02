@@ -167,6 +167,11 @@
   .opt .ob{font-size:37px;font-weight:600;line-height:1.3;color:var(--muted)}
   .opt .ob b{color:var(--cream)}
   .or{font-size:42px;font-weight:900;letter-spacing:.3em;color:var(--gold2)}
+  .res{border-radius:26px;padding:22px 20px;font-size:38px;font-weight:700;line-height:1.15;display:flex;flex-direction:column;align-items:center;gap:6px}
+  .res span{font-size:34px;opacity:.8}
+  .res b{font-size:46px;font-weight:900}
+  .res.ok{background:var(--green);color:#0d3b2a;box-shadow:0 0 40px rgba(107,240,176,.4)}
+  .res.no{background:var(--red);color:#fff}
 </style>
 </head>
 <body>
@@ -346,10 +351,13 @@
       <div class="card ok" id="sBok"><div class="k" style="color:var(--green)">DIRANCANG AWAL</div>
         <div class="lst ok"><span><i>✓</i>Keputusan</span><span><i>✓</i>Dokumen</span><span><i>✓</i>Dana</span></div></div>
       <div class="card no" id="sBno"><div class="k">TANPA PELAN</div>
-        <div class="lst no"><span><i>?</i>Siapa urus?</span><span><i>?</i>Dokumen?</span><span><i>?</i>Kos?</span></div>
-        <div class="badge" id="sBx" style="position:absolute;right:18px;bottom:18px;width:64px;height:64px;background:var(--red)"><div class="icon" style="width:36px;height:36px;color:#fff"><svg class="ic" viewBox="0 0 24 24" style="stroke-width:3"><path d="M6 6l12 12M18 6L6 18"/></svg></div></div></div>
+        <div class="lst no"><span><i>?</i>Keputusan?</span><span><i>?</i>Dokumen?</span><span><i>?</i>Dana?</span></div></div>
     </div>
-    <div class="h3" id="sBf" style="font-size:50px">Keluarga <span class="gold">tak buntu</span> —<br>call kami, kami bantu cairkan<br>aset terbeku anda.</div>
+    <div class="split" style="margin-top:-10px">
+      <div class="res ok" id="sBr1"><span>↓</span>Keluarga<br><b>tak buntu</b></div>
+      <div class="res no" id="sBr2"><span>↓</span>Siapa<br><b>nak urus?</b></div>
+    </div>
+    <div class="h3" id="sBf" style="font-size:46px">Call kami — <span class="gold">kami bantu cairkan</span><br>aset terbeku anda.</div>
   </section>
 
   <!-- SM 5 MANFAAT (from the infographic; khairiat kematian left out on request) -->
@@ -616,8 +624,9 @@ scene('sB', 10, (w,t0)=>{
   [3.98, 5.06, 5.96].forEach((x,k)=>{ up(q('#sBok .lst span',k), n(x), {y:20}); fx('check', n(x), {p:1+k*.12,g:.8}); });
   up('#sBno', n(6.6), {y:80});                      fx('rise', n(6.6));
   up('#sBno .lst span', n(6.8), {y:20,st:.12});
-  pop('#sBx', n(7.2), {s:0});                       fx('buzz', n(7.2), {g:.6});
-  up('#sBf', n(7.46));                              fx('success', n(8.9), {g:.7});
+  pop('#sBr1', n(7.46), {s:.5});                    fx('success', n(7.46), {g:.8});
+  pop('#sBr2', n(8.25), {s:.5});                    fx('buzz', n(8.25), {g:.6});
+  up('#sBf', n(8.9));                               fx('rise', n(8.9));
 });
 // 11 — 5 manfaat (from the infographic; khairiat kematian left out)
 scene('sM', 11, (w,t0)=>{
