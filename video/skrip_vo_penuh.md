@@ -29,7 +29,7 @@ Nak minta bantuan third party trustee? Kebanyakannya caj dua peratus ke atas. Ba
 
 Sebab itu, Wasiyyah Berhad perkenalkan pelan Wasitah, sebagai khairiat pusaka. Kami bantu uruskan pusaka anda, sehingga dapat Surat Kuasa dan Perintah Pembahagian.
 
-Bezanya, semuanya dirancang semasa anda masih hidup. Keputusan, dokumen dan dana siap awal. Kalau dirancang awal, keluarga tak buntu. Kalau tanpa pelan — siapa yang nak urus? Call kami, dan kami yang akan bantu proses cairkan aset terbeku anda.
+Bezanya, dengan pelan ini, semuanya dirancang semasa anda masih hidup. Keputusan, dokumen dan dana — semuanya siap awal. Jadi, keluarga tak buntu. Tapi kalau tanpa pelan, keluarga tertanya-tanya: apa keputusan arwah? Mana dokumennya? Dari mana dana untuk uruskan? Akhirnya — siapa yang nak urus? Jadi, call kami, dan kami yang akan bantu proses cairkan aset terbeku anda.
 
 Dalam satu pelan, anda dapat lima manfaat: sesi penerangan pusaka, peruntukan pusaka untuk kos urusan, simpanan dokumen di bilik kebal, serta dokumen pelantikan wasi dan wasiat secara percuma, ikut pakej.
 
