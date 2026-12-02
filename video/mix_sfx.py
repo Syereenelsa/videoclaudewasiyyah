@@ -347,16 +347,23 @@ def fftconv(x, h):
 
 def voice_track(data, n):
     import subprocess, os
-    src = os.path.join(os.path.dirname(os.path.abspath(__file__)), data['vo_src'])
+    here = os.path.dirname(os.path.abspath(__file__))
     tempo = data.get('vo_tempo', 1) or 1
     af = ['-af', f'atempo={tempo}'] if tempo != 1 else []
-    raw = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', src, *af, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'],
-                         capture_output=True, check=True).stdout
-    src = np.frombuffer(raw, np.float32).astype(float)
-    src /= np.max(np.abs(src))
+    cache = {}
+
+    def load(rel):
+        if rel not in cache:
+            raw = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', os.path.join(here, rel), *af, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'],
+                                 capture_output=True, check=True).stdout
+            x = np.frombuffer(raw, np.float32).astype(float)
+            cache[rel] = x / np.max(np.abs(x))
+        return cache[rel]
+
     out = np.zeros(n)
     f = int(.015 * SR)
     for c in data['vo']:
+        src = load(c.get('src') or data['vo_src'])
         seg = src[int(c['a'] * SR):int(c['b'] * SR)].copy()
         seg[:f] *= np.linspace(0, 1, f); seg[-f:] *= np.linspace(1, 0, f)
         place(out, seg, c['at'])
