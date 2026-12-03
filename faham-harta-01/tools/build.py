@@ -148,11 +148,13 @@ SFX = [  # (file, cue or seconds, volume, duration)
 def cue(x): return K[x] if isinstance(x, str) else round(x, 3)
 
 # ---------------------------------------------------------------- html pieces
-cap_html = "\n".join(
+# On-screen VO captions. Off for the final: the infographic text already carries the key words.
+SHOW_CAPTIONS = False
+cap_html = "" if not SHOW_CAPTIONS else "\n".join(
     f'        <div class="cap" id="cap{i}"><span>{html.escape(txt)}</span></div>'
     for i, (s, e, txt) in enumerate(caps)
 )
-cap_js = json.dumps([[s, e] for s, e, _ in caps])
+cap_js = json.dumps([[s, e] for s, e, _ in caps] if SHOW_CAPTIONS else [])
 sfx_html = "\n".join(
     f'      <audio id="sfx{i:02d}" class="clip" src="assets/sfx/{f}.wav" data-start="{cue(c)}" data-duration="{d}" '
     f'data-volume="{v}" data-audio-group="sfx" data-track-index="{4 + i % 2}"></audio>'
