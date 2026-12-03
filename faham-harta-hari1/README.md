@@ -30,3 +30,15 @@ ffmpeg -y -i renders/video_silent.mp4 -i renders/audio.wav -c:v copy -c:a aac -b
 ```
 Tukar teks: edit `LINES` dalam `index.html`; masa visual setiap babak ada dalam blok timeline di bawahnya.
 Voice-over belum dimasukkan — tiap kapsyen ikut skrip asal, jadi VO boleh dirakam ikut masa jadual di atas.
+
+## Voice-over (VO)
+- `assets/vo_hari01.wav` – suara VO; `assets/vo_words.json` – cap masa setiap perkataan (Whisper, `tools/asr.py`).
+- `tools/vo_sync.py` – padankan setiap perkataan di skrin dengan perkataan yang disebut → `vo_sync.js` (peta masa video → masa animasi). `index.html` guna peta ini secara automatik; padam `vo_sync.js` untuk kembali ke masa asal tanpa VO.
+- `audio.py` – bila `vo_sync.js` ada: VO + muzik yang diperlahankan bila ada suara (ducking) + SFX ikut masa baharu.
+
+Tukar VO baharu:
+```bash
+python3 -I tools/asr.py assets/vo_hari01.wav assets/vo_words.json   # perlu: pip install faster-whisper
+python3 tools/vo_sync.py && python3 audio.py && node render.js 30 4
+ffmpeg -y -i renders/video_silent.mp4 -i renders/audio.wav -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart renders/FahamHarta_Hari01_VO.mp4
+```

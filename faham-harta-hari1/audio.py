@@ -1,8 +1,16 @@
 """Build the soundtrack: a soft synthesized pad + arpeggio bed, with SFX placed on the animation cues."""
-import wave, numpy as np, os
-SR = 44100; DUR = 82.0
-N = int(SR * DUR); t = np.arange(N) / SR
+import wave, numpy as np, os, subprocess
+import re, json
+SR = 44100
 here = os.path.dirname(os.path.abspath(__file__))
+_sync = os.path.join(here, 'vo_sync.js')
+VO = json.loads(re.search(r"window.VO = (\{.*\});", open(_sync).read()).group(1).replace('dur:', '"dur":').replace('offset:', '"offset":').replace('warp:', '"warp":')) if os.path.exists(_sync) else None
+OLD_DUR = 82.0
+DUR = VO['dur'] if VO else OLD_DUR
+def remap(old):   # timeline time -> video time
+    if not VO: return old
+    w = np.array(VO['warp']); return float(np.interp(old, w[:, 1], w[:, 0]))
+N = int(SR * DUR); t = np.arange(N) / SR
 
 def hz(n): return 440 * 2 ** ((n - 69) / 12)   # MIDI -> Hz
 # Am - F - C - G, 4 s per chord
@@ -31,16 +39,15 @@ d = int(0.32 * SR); echo = np.zeros(N); echo[d:] = music[:-d] * 0.3; music = mus
 # duck the bed slightly during the dark hook and swell on the end card
 gain = np.ones(N)
 fade = lambda a, b, g0, g1: np.interp(t, [a, b], [g0, g1])
-gain *= np.where(t < 7.5, 1, np.where(t < 10.2, 0.6, 1))
+gain *= np.where(t < remap(7.5), 1, np.where(t < remap(10.2), 0.6, 1))
 gain *= np.clip(t / 1.5, 0, 1) * np.clip((DUR - t) / 2.5, 0, 1)
-gain *= np.where(t > 77, 1.35, 1)
+gain *= np.where(t > remap(77.8), 1.35, 1)
 music *= gain
 
 def load(name):
     with wave.open(os.path.join(here, 'assets/sfx', name + '.wav')) as w:
         x = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768
         return x.reshape(-1, w.getnchannels()).mean(axis=1)
-import re, json
 # word-reveal timing mirrors index.html: span = min(n*0.26, (end-start)*0.62)
 html = open(os.path.join(here, 'index.html'), encoding='utf-8').read()
 LINES = [(float(x), float(y), t) for x, y, t in re.findall(r"\[(\d+\.?\d*), (\d+\.?\d*), '([^']*)'\]", html)]
@@ -48,8 +55,9 @@ def wt(i, k):
     a, b, txt = LINES[i]; n = len(txt.split()); span = min(n*0.26, (b-a)*0.62)
     return a + k * (span/(n-1) if n > 1 else 0)
 cues = []
-for i, (a, b, txt) in enumerate(LINES):          # soft typing ticks on every word
-    for k in range(len(txt.split())): cues.append((wt(i, k), 'tick', .10))
+if not VO:
+    for i, (a, b, txt) in enumerate(LINES):      # soft typing ticks on every word
+        for k in range(len(txt.split())): cues.append((wt(i, k), 'tick', .10))
 cues += [  # (time, sfx, gain)
     (0.1, 'whoosh', .4), (1.8, 'pop', .4),
     *[(wt(1, 4+i), 'pop', .5) for i in range(4)], *[(wt(1, 4+i)+0.1, 'clock', .12) for i in range(4)],
@@ -70,8 +78,17 @@ cues += [  # (time, sfx, gain)
 ]
 sfx = np.zeros(N)
 for at, name, g in cues:
-    x = load(name) * g; a = int(at * SR); b = min(N, a + len(x)); sfx[a:b] += x[:b - a]
-mix = music + sfx * 0.85
+    x = load(name) * g; a = int(remap(at) * SR); b = min(N, a + len(x)); sfx[a:b] += x[:b - a]
+if VO:
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', os.path.join(here, 'assets/vo_hari01.wav'), '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True).stdout
+    v = np.frombuffer(raw, dtype=np.float32).copy()
+    voice = np.zeros(N); a = int(VO['offset'] * SR); b = min(N, a + len(v)); voice[a:b] = v[:b - a]
+    voice *= min(0.1 / np.sqrt((v ** 2).mean()), 0.95 / np.abs(v).max())   # normalise speech without clipping
+    env = np.convolve(np.abs(voice), np.ones(int(0.25 * SR)) / int(0.25 * SR), mode='same')
+    duck = 1 - 0.6 * np.clip(env / (env.max() * 0.25), 0, 1)  # music down ~8 dB under speech
+    mix = voice + music * duck * 0.9 + sfx * 0.55
+else:
+    mix = music + sfx * 0.85
 mix = np.tanh(mix * 1.1) * 0.89            # soft limiter
 st = np.stack([mix, mix], axis=1)
 os.makedirs(os.path.join(here, 'renders'), exist_ok=True)
