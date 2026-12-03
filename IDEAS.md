@@ -1,0 +1,58 @@
+# Faham Harta – 1 Minit Ilmu Aset & Pusaka (Elsa Advisor)
+
+Siri video infografik harian 9:16. Sumber: chat perancangan pengguna (bank idea 30 hari).
+
+## Senarai 30 hari
+| Hari | Tajuk | Status |
+|---|---|---|
+| 1 | Apa sebenarnya berlaku kepada harta kita apabila meninggal dunia? | ✅ `faham-harta-hari1/` |
+| 2 | 5 jenis aset yang keluarga perlu urus selepas kematian | ✅ `faham-harta-hari2/` |
+| 3 | Kenapa akaun bank si mati tidak boleh terus digunakan? | rujukan: `notes/hari03-rujukan-chatgpt.md` |
+| 4 | Rumah masih ada loan, apa berlaku apabila pemilik meninggal? | |
+| 5 | Adakah semua harta si mati terus dibahagikan kepada waris? | |
+| 6 | Apa beza harta pusaka, harta sepencarian dan harta hibah? | |
+| 7 | 3 kesilapan orang ramai dalam merancang harta | |
+| 8 | Faraid: Kenapa bahagian waris tidak semestinya sama? | |
+| 9 | Adakah isteri hanya dapat 1/8 daripada harta suami? | |
+| 10 | Anak perempuan sahaja: Bagaimana pembahagian pusaka? | |
+| 11 | Bolehkah ibu bapa tidak memberikan harta kepada salah seorang anak melalui wasiat? | |
+| 12 | Wasiat bolehkah diberikan kepada anak sendiri? | |
+| 13 | Kenapa wasiat biasanya terhad kepada 1/3? | |
+| 14 | Siapa sebenarnya yang layak menjadi pentadbir pusaka? | |
+| 15 | Apa beza hibah dengan wasiat? | |
+| 16 | Bolehkah rumah yang masih ada loan dibuat hibah? | |
+| 17 | Kalau dah ada penama, masih perlu hibah? | |
+| 18 | Hibah rumah kepada isteri: Apa yang perlu difahami? | |
+| 19 | Bolehkah hibah dibatalkan? | |
+| 20 | Apa itu hibah bersyarat? | |
+| 21 | Hibah takaful: Bagaimana ia membantu penerima manfaat? | |
+| 22 | Suami isteri sama-sama bayar rumah. Siapa sebenarnya pemilik? | |
+| 23 | Kalau meninggal tanpa anak, siapa waris kita? | |
+| 24 | Harta atas nama suami, bolehkah isteri terus memilikinya? | |
+| 25 | Kenapa keluarga boleh bergaduh kerana harta pusaka? | |
+| 26 | Ada 3 buah rumah, adakah semua akan dibahagikan secara sama rata? | |
+| 27 | Bila masa terbaik untuk mula merancang harta? | |
+| 28 | Adakah orang muda juga perlu buat hibah? | |
+| 29 | 5 dokumen penting yang keluarga patut tahu lokasi penyimpanannya | |
+| 30 | Kalau esok kita tiada, adakah keluarga tahu apa yang perlu dilakukan? | |
+
+## Format bergilir (supaya tak bosan)
+- **A – Faham Warisan**: tajuk besar, fakta ringkas, diagram, carta, rumusan (faraid, wasiat, hibah, pentadbiran).
+- **B – Kisah Sebuah Keluarga**: situasi keluarga beranimasi (awareness, emosi).
+- **C – Betul atau Salah?**: mitos → fakta (penama, hibah, faraid, wasiat, rumah loan).
+- **D – Bagaimana Prosesnya?**: flowchart bernombor (urusan pusaka, dokumen, tuntutan).
+
+## Gaya visual (tetap) — ikut video rujukan pengguna
+Latar putih kelabu + cahaya ungu lembut; fon JetBrains Mono tebal; ayat keluar perkataan demi perkataan
+dengan kata kunci `{g:emas}` `{t:teal}` `{r:merah}`; label `// BAHAGIAN` di atas; karakter flat dengan ekspresi
+(happy/neutral/worried) atas bayang lantai; baris senarai ✓, kotak garis putus, cop merah, odometer/digit emas.
+Templat: `faham-harta-hari2/` (struktur `LINES` + `SECTIONS`).
+
+## Aliran kerja harian
+1. Skrip VO (blok satu perenggan, sedia copy-paste, 75–95 s, BM santai) — teks skrin = teks VO.
+2. Video draf dengan masa anggaran (tanpa VO) → hantar.
+3. Pengguna hantar VO → `tools/asr.py` → `tools/vo_sync.py` → `audio.py` → `render.js` → hantar video akhir.
+
+## Prinsip ketepatan
+Tiada angka faraid khusus melainkan kes jelas & betul; sertakan nota kecil "*tertakluk keadaan waris / prosedur institusi".
+CTA berbentuk pendidikan (tiada promosi harga). Teaser hari seterusnya di kad akhir.
