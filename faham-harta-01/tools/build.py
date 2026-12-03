@@ -45,8 +45,18 @@ PHRASES = [
     ("s9", "Nak semak keadaan harta keluarga anda?", 0.3),
     ("s9", "Hubungi Elsa Advisor untuk sesi konsultasi.", 0.6),
 ]
-# Optional measured times from a recorded VO: list of [start, end] per phrase.
-PHRASE_TIMES = None
+# Measured times from the recorded VO (tools/vo_phrases.json): [start, end] per phrase.
+# Word-level cue overrides live in tools/vo_cues.json.
+_vp = pathlib.Path(__file__).resolve().parent / "vo_phrases.json"
+PHRASE_TIMES = json.loads(_vp.read_text()) if _vp.exists() else None
+_vc = pathlib.Path(__file__).resolve().parent / "vo_cues.json"
+VO_CUES = json.loads(_vc.read_text()) if _vc.exists() else {}
+VOICE = (pathlib.Path(__file__).resolve().parent.parent / "assets" / "voice.wav").exists()
+VOICE_DUR = 0
+if VOICE:
+    import wave
+    with wave.open(str(pathlib.Path(__file__).resolve().parent.parent / "assets" / "voice.wav")) as _w:
+        VOICE_DUR = round(_w.getnframes() / _w.getframerate(), 2)
 
 # ---------------------------------------------------------------- timing
 P, caps = {}, []
@@ -113,6 +123,7 @@ K = {
     "s9_cta": p("s9", 3) + 0.1,
     "end_in": SC["end"] + 0.1,
 }
+K.update(VO_CUES)
 K = {k: round(v, 3) for k, v in K.items()}
 
 SFX = [  # (file, cue or seconds, volume, duration)
@@ -157,7 +168,8 @@ out = (tpl.replace("%%TOTAL%%", str(TOTAL))
           .replace("%%CAPS%%", cap_html)
           .replace("%%CAPJS%%", cap_js)
           .replace("%%K%%", json.dumps(K))
-          .replace("%%SFX%%", sfx_html))
+          .replace("%%SFX%%", sfx_html)
+          .replace("%%VOICE%%", f'<audio id="voice" class="clip" src="assets/voice.wav" data-start="0" data-duration="{VOICE_DUR}" data-volume="1" data-track-index="1"></audio>' if VOICE else ""))
 for k in order:
     out = out.replace(f"%%A_{k}%%", scene_attrs(k))
     out = out.replace(f"%%S_{k}%%", str(SPAN[k][0]))
