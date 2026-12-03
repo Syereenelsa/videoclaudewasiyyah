@@ -32,9 +32,11 @@
       #tag .t1 { background:var(--em); color:var(--cr); }
       #tag .t2 { background:var(--cr); color:var(--bu); border:2px solid var(--bu); }
 
-      #caps { position:absolute; left:120px; width:660px; top:0; height:1248px; z-index:9; pointer-events:none; }
+      /* content is laid out in the 1080x1920 grid, then scaled 1.18x so it fills more of the frame while staying inside the Reels/TikTok safe area */
+      #stage { position:absolute; left:0; top:0; width:1080px; height:1920px; transform-origin:504px 290px; transform:translate(36px,-30px) scale(1.18); }
+      #caps { position:absolute; left:120px; width:760px; top:0; height:1420px; z-index:9; pointer-events:none; }
       .cap { position:absolute; left:0; right:0; bottom:0; display:flex; justify-content:center; opacity:0; }
-      .cap span { background:var(--ch); color:var(--cr); font-weight:700; font-size:34px; line-height:1.28; padding:14px 26px; border-radius:22px; text-align:center; border:2px solid rgba(246,239,226,.28); box-shadow:0 8px 24px rgba(0,0,0,.18); }
+      .cap span { background:var(--ch); color:var(--cr); font-weight:700; font-size:42px; line-height:1.25; padding:18px 30px; border-radius:22px; text-align:center; border:2px solid rgba(246,239,226,.28); box-shadow:0 8px 24px rgba(0,0,0,.18); }
 
       /* S1 */
       #s1dark { position:absolute; inset:0; background:var(--ch); z-index:3; }
@@ -102,7 +104,18 @@
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="%%TOTAL%%" data-width="1080" data-height="1920">
-      <div id="bg" data-layout-ignore><div id="bg-pat"></div></div>
+      <div id="bg" data-layout-ignore><div id="bg-pat"></div>
+        <svg id="bg-sky" width="1080" height="470" viewBox="0 0 1080 470" style="position:absolute;left:0;top:1450px">
+          <defs><linearGradient id="skyfade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D6EADF" stop-opacity="0"/><stop offset=".35" stop-color="#D6EADF" stop-opacity=".75"/><stop offset="1" stop-color="#D6EADF"/></linearGradient></defs>
+          <rect x="0" y="0" width="1080" height="470" fill="url(#skyfade)"/>
+          <g fill="#0E6B52" opacity=".16">
+            <path d="M0 470 V330 H60 V280 L110 240 L160 280 V330 H230 V250 H300 V330 H340 V300 L400 250 L460 300 V330 H520 V220 Q560 160 600 220 V330 H660 V270 H720 V230 H780 V330 H820 V290 L880 240 L940 290 V330 H1000 V260 H1080 V470 Z"/>
+            <circle cx="560" cy="150" r="10"/><rect x="556" y="120" width="8" height="30"/>
+          </g>
+          <g fill="#0E6B52" opacity=".28">
+            <path d="M0 470 V400 H90 V370 L150 330 L210 370 V400 H300 V360 H370 V400 H430 V380 L500 335 L570 380 V400 H660 V350 H740 V400 H800 V375 L860 335 L920 375 V400 H1080 V470 Z"/>
+          </g>
+        </svg></div>
 
       <!-- icon library -->
       <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -189,6 +202,7 @@
         </defs>
       </svg>
 
+      <div id="stage">
       <!-- ============ S1 HOOK ============ -->
       <div id="s1" %%A_s1%%>
         <div id="s1grid">
@@ -329,6 +343,7 @@
       </div>
 
       <div id="tag"><span class="t1">FAHAM HARTA · EP 01</span><span class="t2">DRAF</span></div>
+      </div>
 
       <div id="caps">
 %%CAPS%%
