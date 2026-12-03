@@ -1,11 +1,14 @@
-# Skrip Voiceover Penuh — Wasitah Khairiat Pusaka (versi terkini)
+# Skrip Voiceover Penuh — Wasitah Khairiat Pusaka (versi 3)
 
 Tampal **arahan gaya** dulu, kemudian **keseluruhan skrip** sekali jalan di Google AI Studio.
-Satu perenggan = satu babak. Jangan letak nombor atau label babak (nanti AI terbaca).
+Satu perenggan = satu babak. Jangan letak nombor atau label babak.
+
+Perubahan dari versi 2: babak "bicara kuasa" dan "dokumen hibah" digabung jadi satu perenggan;
+Bezanya dan penutup ikut rakaman terakhir ("ambil tindakan sekarang", "balas NAK WASITAH").
 
 ## Arahan gaya
 
-Baca dalam Bahasa Melayu Malaysia dengan sebutan dan loghat Malaysia standard, bukan Bahasa Indonesia. Nada mesra, tenang dan meyakinkan, seperti penasihat kewangan yang prihatin bercakap dengan keluarga. Kelajuan sederhana, jelas. Berhenti kira-kira satu saat di antara setiap perenggan. Sebut "third party trustee" dalam bahasa Inggeris.
+Baca dalam Bahasa Melayu Malaysia dengan sebutan dan loghat Malaysia standard, bukan Bahasa Indonesia. Nada mesra, tenang dan meyakinkan, seperti penasihat kewangan yang prihatin bercakap dengan keluarga. Kelajuan sederhana, jelas. Berhenti kira-kira satu saat di antara setiap perenggan. Sebut "third party trustee" dalam bahasa Inggeris. Sebut "dua peratus" dengan jelas, bukan "dua ratus".
 
 ## Skrip
 
@@ -17,9 +20,7 @@ Untuk keluarkan duit dan tukar nama geran, waris perlu dapatkan Surat Kuasa dan 
 
 Prosesnya panjang. Tarikh bicara kuasa biasanya enam hingga tujuh bulan. Kalau ada ahli faraid gagal hadir dan tiada borang persetujuan — terpaksa tangguh, dan tunggu lagi tarikh bicara kuasa yang baru.
 
-Ketika bicara kuasa, semua aset dibentangkan. Aset yang ada hibah akan terkeluar dari aset faraid. Yang tiada hibah, ikut faraid atau muafakat waris.
-
-Bila ada dokumen hibah, ia dibentangkan semasa bicara kuasa, supaya aset tersebut terkeluar dari bahagian faraid.
+Ketika bicara kuasa, semua aset dibentangkan. Aset yang ada dokumen hibah akan terkeluar dari bahagian faraid. Yang tiada hibah, ikut faraid atau muafakat waris.
 
 Setelah dapat kata sepakat, barulah Surat Kuasa dan Perintah Pembahagian dikeluarkan. Masalahnya, ramai waris tak mampu uruskan proses ini. Akibatnya, banyak aset terus terbeku.
 
@@ -29,9 +30,9 @@ Nak minta bantuan third party trustee? Kebanyakannya caj dua peratus ke atas. Ba
 
 Sebab itu, Wasiyyah Berhad perkenalkan pelan Wasitah, sebagai khairiat pusaka. Kami bantu uruskan pusaka anda, sehingga dapat Surat Kuasa dan Perintah Pembahagian.
 
-Bezanya, dengan pelan ini, semuanya dirancang semasa anda masih hidup. Keputusan, dokumen dan dana — semuanya siap awal. Jadi, keluarga tak buntu. Tapi kalau tanpa pelan, keluarga tertanya-tanya: apa keputusan arwah? Mana dokumennya? Dari mana dana untuk uruskan? Akhirnya — siapa yang nak urus? Jadi, call kami, dan kami yang akan bantu proses cairkan aset terbeku anda.
+Bezanya, dengan pelan ini, semuanya dirancang semasa anda masih hidup. Keputusan, dokumen dan dana — semuanya siap awal. Jadi, keluarga tak buntu. Tapi kalau tanpa pelan, keluarga tertanya-tanya: apa keputusan arwah? Mana dokumennya? Dari mana dana untuk uruskan? Akhirnya — siapa yang nak urus? Jadi, ambil tindakan sekarang untuk mudahkan waris.
 
-Dalam satu pelan, anda dapat lima manfaat: sesi penerangan pusaka, peruntukan pusaka untuk kos urusan, simpanan dokumen di bilik kebal, serta dokumen pelantikan wasi dan wasiat secara percuma, ikut pakej.
+Dalam satu pelan, anda dapat lima manfaat: sesi penerangan pusaka, peruntukan pusaka untuk kos urusan, simpanan dokumen di bilik kebal, serta dokumen pelantikan wasi dan wasiat secara percuma.
 
 Tiada caj dari kami selepas kematian. Ada tiga pelan. Wasitah Intan, untuk bawah enam puluh tahun dengan aset sehingga dua juta — tiga puluh dua ringgit empat puluh sen sebulan. Wasitah Mutiara, aset sehingga lima juta — tujuh puluh ringgit dua puluh sen. Dan Wasitah Warga Emas, untuk enam puluh tahun ke atas — sembilan puluh satu ringgit lapan puluh sen. Tempoh bayaran seratus lapan puluh bulan.
 
@@ -41,4 +42,4 @@ Jadi, anda pilih. Keluarkan tiga puluh dua ringgit empat puluh sen sebulan — j
 
 Lindungi aset anda. Mudahkan urusan keluarga. Wasitah Khairiat Pusaka, oleh Wasiyyah Berhad — syarikat amanah patuh syariah terbesar di Malaysia.
 
-Lebih baik rancang awal daripada menyesal. Nak urusan pusaka keluarga lebih mudah? Balas YA sekarang, dan saya akan bantu anda.
+Lebih baik rancang awal daripada menyesal. Nak urusan pusaka keluarga lebih mudah? Ambil tindakan sekarang. Balas "nak Wasitah", dan saya akan bantu anda.
