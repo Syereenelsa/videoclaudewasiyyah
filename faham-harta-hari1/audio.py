@@ -31,7 +31,7 @@ d = int(0.32 * SR); echo = np.zeros(N); echo[d:] = music[:-d] * 0.3; music = mus
 # duck the bed slightly during the dark hook and swell on the end card
 gain = np.ones(N)
 fade = lambda a, b, g0, g1: np.interp(t, [a, b], [g0, g1])
-gain *= np.where(t < 6, 1, np.where(t < 10.5, 0.55, 1))
+gain *= np.where(t < 7.5, 1, np.where(t < 10.2, 0.6, 1))
 gain *= np.clip(t / 1.5, 0, 1) * np.clip((DUR - t) / 2.5, 0, 1)
 gain *= np.where(t > 77, 1.35, 1)
 music *= gain
@@ -40,21 +40,33 @@ def load(name):
     with wave.open(os.path.join(here, 'assets/sfx', name + '.wav')) as w:
         x = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768
         return x.reshape(-1, w.getnchannels()).mean(axis=1)
-cues = [  # (time, sfx, gain)
-    (0.2, 'whoosh', .5), (2.2, 'pop', .6), (3.0, 'pop', .6), (3.8, 'pop', .6), (4.6, 'pop', .6),
-    (5.3, 'riser', .45), (6.6, 'impact', .55), (8.8, 'stamp', .55), (9.1, 'whoosh', .4),
-    (10.4, 'whoosh', .45), (10.9, 'pop', .5), (12.3, 'swish', .45), (12.6, 'swish', .45), (12.9, 'swish', .45), (13.2, 'swish', .45),
-    (13.7, 'cash', .5), (14.15, 'tick', .7), (15.05, 'tick', .7), (15.95, 'tick', .7),
-    (17.6, 'whoosh', .45), (18.9, 'lock', .7), (19.0, 'impact', .3),
-    (21.2, 'whoosh', .45), (24.2, 'ding', .35), (28.2, 'ding', .35), (32.2, 'ding', .35), (36.2, 'ding', .35),
-    (40.3, 'whoosh', .45), (40.7, 'pop', .5), (42.1, 'pop', .5), (42.5, 'pop', .5), (42.9, 'pop', .5),
-    (45.3, 'whoosh', .4), (46.0, 'tick', .6), (46.35, 'tick', .6), (46.7, 'tick', .6), (47.05, 'tick', .6), (47.4, 'tick', .6), (47.9, 'pop', .5),
-    (50.3, 'whoosh', .4), (51.65, 'stamp', .8),
-    (54.4, 'whoosh', .45), (55.3, 'pop', .5), (57.05, 'swish', .45), (60.05, 'swish', .45), (63.05, 'swish', .45),
-    (66.0, 'whoosh', .4), (66.85, 'impact', .45),
-    (68.7, 'whoosh', .45), (69.6, 'clock', .35), (69.3, 'pop', .4), (71.75, 'pop', .5), (72.3, 'swish', .4),
-    (74.0, 'ding', .4), (74.8, 'ding', .4), (75.6, 'ding', .4),
-    (77.1, 'riser', .4), (77.8, 'whoosh', .5), (79.2, 'pop', .6), (79.6, 'swish', .4),
+import re, json
+# word-reveal timing mirrors index.html: span = min(n*0.26, (end-start)*0.62)
+html = open(os.path.join(here, 'index.html'), encoding='utf-8').read()
+LINES = [(float(x), float(y), t) for x, y, t in re.findall(r"\[(\d+\.?\d*), (\d+\.?\d*), '([^']*)'\]", html)]
+def wt(i, k):
+    a, b, txt = LINES[i]; n = len(txt.split()); span = min(n*0.26, (b-a)*0.62)
+    return a + k * (span/(n-1) if n > 1 else 0)
+cues = []
+for i, (a, b, txt) in enumerate(LINES):          # soft typing ticks on every word
+    for k in range(len(txt.split())): cues.append((wt(i, k), 'tick', .10))
+cues += [  # (time, sfx, gain)
+    (0.1, 'whoosh', .4), (1.8, 'pop', .4),
+    *[(wt(1, 4+i), 'pop', .5) for i in range(4)], *[(wt(1, 4+i)+0.1, 'clock', .12) for i in range(4)],
+    (wt(2, 8), 'riser', .35), (wt(2, 10)+0.1, 'impact', .45),
+    (10.1, 'whoosh', .4), (10.4, 'pop', .45),
+    *[(wt(3, 6)+i*0.22, 'swish', .4) for i in range(4)], (wt(3, 6)+1.0, 'cash', .4),
+    *[(wt(4, i*3-1)+0.1, 'ding', .25) for i in (1, 2, 3)],
+    (17.4, 'whoosh', .35), (wt(5, 2)+0.35, 'lock', .65), (wt(5, 5)+0.28, 'stamp', .7),
+    (21.0, 'whoosh', .4), *[(24.0+i*4+2.6, 'ding', .3) for i in range(4)], (39.0, 'pop', .5),
+    (40.3, 'whoosh', .4), *[(41.6+i*0.3, 'pop', .4) for i in range(5)],
+    (45.1, 'whoosh', .35), *[(47.0+i*0.3, 'tick', .5) for i in range(5)],
+    (49.9, 'whoosh', .35), (wt(13, 5)+0.28, 'stamp', .75),
+    (54.3, 'whoosh', .4), (56.3, 'pop', .4), (60.3, 'pop', .5), (62.7, 'pop', .4), (63.0, 'pop', .4), (63.3, 'pop', .4),
+    (65.6, 'whoosh', .4), (66.0, 'impact', .4), (wt(18, 4)+0.28, 'stamp', .7),
+    (68.5, 'whoosh', .4), (71.6, 'riser', .3), (72.4, 'ding', .35),
+    *[(wt(21, k), 'ding', .35) for k in (0, 2, 5)],
+    (77.8, 'whoosh', .45), (79.3, 'pop', .6), (78.6, 'swish', .4),
 ]
 sfx = np.zeros(N)
 for at, name, g in cues:

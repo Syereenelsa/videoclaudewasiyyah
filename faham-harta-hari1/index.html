@@ -6,648 +6,450 @@
 <meta name="viewport" content="width=1080">
 <style>
   :root{
-    --cream:#F6F0E3; --paper:#FFFBF3; --sand:#E9DFC9;
-    --emerald:#0F6B4F; --emerald2:#2E8B6A; --mint:#BFE3D3; --mintHi:#8FE3C0; --deep:#0A4A37;
-    --burgundy:#7A1F33; --rose:#B5576B; --gold:#D4A72C;
-    --char:#2B2B2B; --grey:#6E6A62;
+    --bg:#F3F4F8; --navy:#1E2A47; --mute:#8A90A2; --line:#E3E6EE;
+    --gold:#C08A12; --teal:#1F8A6B; --red:#D9412E;
+    --card:#FFFFFF;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html,body{background:#111;}
-  body{font-family:'Inter','Inter Display',system-ui,sans-serif;color:var(--char);}
-  #canvas{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--cream);}
+  html,body{background:#111}
+  body{font-family:'JetBrains Mono',ui-monospace,monospace;color:var(--navy)}
+  #canvas{position:relative;width:1080px;height:1920px;overflow:hidden;
+    background:radial-gradient(60% 38% at 50% 52%, #E4E6F8 0%, rgba(228,230,248,0) 70%),
+               linear-gradient(180deg,#F7F8FB 0%,#F1F2F7 100%);}
   .abs{position:absolute}
   .h{opacity:0;visibility:hidden}
   svg{display:block;overflow:visible}
+  #glow{left:290px;top:620px;width:500px;height:700px;border-radius:50%;background:#DADDF5;filter:blur(110px);opacity:.55}
 
-  /* background */
-  #bg-pattern{position:absolute;inset:-200px;opacity:.07;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%230F6B4F' stroke-width='3'%3E%3Crect x='35' y='35' width='50' height='50'/%3E%3Crect x='35' y='35' width='50' height='50' transform='rotate(45 60 60)'/%3E%3Ccircle cx='60' cy='60' r='9'/%3E%3C/g%3E%3C/svg%3E");}
-  .blob{position:absolute;border-radius:50%;filter:blur(90px);}
-  #blob1{width:700px;height:700px;background:#0F6B4F;opacity:.13;left:-260px;top:200px}
-  #blob2{width:640px;height:640px;background:#7A1F33;opacity:.09;right:-240px;top:1050px}
+  /* kicker + headline */
+  .kick{left:0;right:0;top:175px;text-align:center;font-size:30px;font-weight:500;letter-spacing:4px;color:#4A5370}
+  .say{left:70px;right:70px;top:240px;text-align:center;font-size:58px;font-weight:800;line-height:1.32;letter-spacing:-1px}
+  .say .w{display:inline-block}
+  .g{color:var(--gold)} .t{color:var(--teal)} .r{color:var(--red)} .m{color:var(--mute)}
 
-  /* header */
-  #header{position:absolute;left:60px;right:60px;top:150px;height:90px;display:flex;align-items:center;gap:22px;z-index:3}
-  .pill-brand{background:var(--emerald);color:var(--cream);font-weight:800;font-size:34px;letter-spacing:2px;padding:14px 26px;border-radius:999px}
-  .head-sub{font-size:28px;font-weight:600;color:var(--grey);line-height:1.15}
-  .head-day{margin-left:auto;font-weight:800;font-size:30px;color:var(--burgundy);letter-spacing:1px}
-  #progress{position:absolute;left:60px;top:258px;width:960px;height:10px;border-radius:10px;background:#E5DCC8;z-index:3;overflow:hidden}
-  #progress-fill{width:100%;height:100%;background:linear-gradient(90deg,var(--emerald),var(--emerald2));transform-origin:left center;transform:scaleX(0);border-radius:10px}
+  #ground{left:120px;top:1352px;width:840px;height:56px;border-radius:50%;background:#E2E4EC}
+  #wm{left:0;right:0;top:1470px;text-align:center;font-size:26px;font-weight:500;color:#A2A7B6;letter-spacing:1px}
 
-  #stage{position:absolute;left:0;top:300px;width:1080px;height:860px;z-index:2}
-  #dim{position:absolute;inset:0;background:#15201C;z-index:5}
-  #over{position:absolute;left:0;top:300px;width:1080px;height:860px;z-index:6}
+  /* odometer */
+  .odo{display:flex;align-items:flex-end;gap:8px;justify-content:center}
+  .odo .rm{font-size:34px;font-weight:800;color:var(--gold);margin-right:8px;margin-bottom:14px}
+  .odo .d{width:72px;height:100px;border:4px solid var(--gold);border-radius:14px;background:#FFFDF6;overflow:hidden;position:relative}
+  .odo .strip{position:absolute;left:0;top:0;width:100%}
+  .odo .strip span{display:block;height:92px;line-height:92px;text-align:center;font-size:62px;font-weight:800;color:var(--gold)}
+  .odo .cm{font-size:56px;font-weight:800;color:var(--gold);margin:0 -4px 6px}
 
-  /* captions */
-  #capcard{position:absolute;left:60px;top:1195px;width:960px;height:290px;background:var(--paper);border-radius:40px;
-    box-shadow:0 18px 50px rgba(43,43,43,.14);z-index:8;border:3px solid #EFE6D3}
-  #capcard::before{content:"";position:absolute;left:44px;top:-3px;width:120px;height:8px;border-radius:0 0 8px 8px;background:var(--emerald)}
-  .cap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px 54px;
-    font-size:52px;line-height:1.25;font-weight:600;color:var(--char);letter-spacing:-.3px}
-  .cap b{color:var(--emerald);font-weight:800}
-  .cap b.r{color:var(--burgundy)}
-  #footer{position:absolute;left:0;right:0;top:1515px;text-align:center;font-size:28px;font-weight:700;color:var(--grey);letter-spacing:3px;z-index:3}
-  #footer span{color:var(--emerald)}
-
-  /* generic cards */
-  .card{position:absolute;background:var(--paper);border-radius:36px;box-shadow:0 14px 36px rgba(43,43,43,.12);border:3px solid #EFE6D3}
-  .label{font-weight:800;font-size:40px;text-align:center;color:var(--char)}
-  .center{display:flex;flex-direction:column;align-items:center;justify-content:center}
-  .note{position:absolute;left:0;right:0;text-align:center;font-size:26px;font-style:italic;color:var(--grey);font-weight:500}
-
-  /* S1 */
-  #s1-bay{left:0;right:0;top:330px;text-align:center;font-size:136px;font-weight:800;letter-spacing:-3px}
-  #s1-bay i{font-style:normal;color:var(--emerald)}
-  #s1-swash{left:300px;top:500px;width:480px;height:40px}
-  .acard{width:400px;height:350px;gap:18px}
-  #qmark{left:0;right:0;top:120px;text-align:center;font-size:520px;font-weight:800;color:var(--gold);line-height:1;text-shadow:0 20px 60px rgba(0,0,0,.4)}
-  #title{left:60px;right:60px;top:70px;text-align:center;color:var(--cream)}
-  .chip{display:inline-block;font-weight:800;font-size:34px;letter-spacing:4px;padding:12px 28px;border-radius:999px}
-  #title .chip{background:var(--gold);color:var(--char);margin-bottom:40px}
-  .tl{font-size:92px;font-weight:800;line-height:1.08;letter-spacing:-2px}
-  .tl.hi{color:var(--mintHi)}
-  .tl.sm{font-size:70px;color:#F3E9D2}
-
-  /* S2 */
-  #chest{left:290px;top:470px;width:500px;height:300px}
-  .chest-top{position:absolute;left:-18px;right:-18px;top:0;height:70px;background:var(--deep);border-radius:22px;border:5px solid var(--char)}
-  .chest-body{position:absolute;left:0;right:0;top:50px;bottom:0;background:linear-gradient(180deg,var(--emerald),#0C5A42);border-radius:0 0 28px 28px;border:5px solid var(--char);border-top:none}
-  .chest-plate{position:absolute;left:40px;right:40px;top:110px;height:110px;background:var(--paper);border:5px solid var(--char);border-radius:18px;
-    display:flex;align-items:center;justify-content:center;font-size:42px;font-weight:800;color:var(--emerald);letter-spacing:1px;white-space:nowrap}
-  .mini{width:180px;height:150px;top:70px}
-  .tick{display:flex;align-items:center;gap:18px;left:240px;width:600px;height:86px;padding:0 30px;font-size:40px;font-weight:700;border-radius:999px;background:var(--paper);box-shadow:0 10px 26px rgba(43,43,43,.1);border:3px solid #EFE6D3}
-  .tick .dot{width:52px;height:52px;border-radius:50%;background:var(--emerald);color:#fff;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:800;flex:none}
-  #family2{left:600px;top:420px;width:440px;height:350px}
-  #lock{left:470px;top:395px;width:140px;height:170px;z-index:3}
-  #s2-no{left:0;right:0;top:110px;text-align:center}
-  #s2-no .big{font-size:66px;font-weight:800;color:var(--burgundy);letter-spacing:-1px;line-height:1.1}
-  #s2-no .chip{background:var(--burgundy);color:var(--cream);font-size:28px;margin-bottom:22px}
-
-  /* S3 */
-  #s3-head{left:0;right:0;top:20px;text-align:center}
-  .kicker{font-size:32px;font-weight:800;letter-spacing:5px;color:var(--emerald)}
-  .htitle{font-size:66px;font-weight:800;letter-spacing:-1.5px;margin-top:8px}
-  .htitle em{font-style:normal;color:var(--burgundy)}
-  #s3-line{left:136px;top:262px;width:8px;height:495px;background:var(--emerald);border-radius:8px;transform-origin:top center;transform:scaleY(0)}
-  .row{left:60px;width:960px;height:145px;display:flex;align-items:center;gap:26px;padding:0 30px 0 28px;
-    background:var(--paper);border-radius:34px;border:4px solid var(--emerald);box-shadow:0 12px 30px rgba(43,43,43,.1)}
-  .num{width:100px;height:100px;border-radius:50%;background:var(--emerald);color:var(--cream);font-size:52px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none;border:6px solid var(--paper);box-shadow:0 0 0 4px var(--emerald)}
-  .row svg{width:110px;height:110px;flex:none}
-  .rt{font-size:44px;font-weight:800;line-height:1.1}
-  .rs{font-size:30px;font-weight:500;color:var(--grey);margin-top:6px}
-
-  /* S4 */
-  .node{width:230px;height:230px;border-radius:50%;background:var(--paper);border:5px solid var(--emerald);box-shadow:0 12px 30px rgba(43,43,43,.12);display:flex;align-items:flex-end;justify-content:center;overflow:hidden;gap:2px}
-  .nlabel{position:absolute;width:300px;text-align:center;font-size:36px;font-weight:800;color:var(--char)}
-  .nlabel span{background:var(--emerald);color:var(--cream);padding:8px 22px;border-radius:999px;font-size:32px}
-  #n-dead{left:425px;top:20px;border-color:#9A958B;filter:grayscale(1)}
-  #pie{left:310px;top:40px;width:460px;height:460px}
-  #pie-label{left:310px;top:40px;width:460px;height:460px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-  #pie-label .a{font-size:30px;font-weight:700;color:var(--grey);letter-spacing:3px}
-  #pie-label .b{font-size:44px;font-weight:800;color:var(--emerald);line-height:1}
-  #faraid{left:0;right:0;top:560px;text-align:center}
-  #faraid .chip{background:var(--emerald);color:var(--cream);font-size:50px;letter-spacing:3px;padding:18px 44px}
-  #doc{left:340px;top:140px;width:400px;height:480px}
-  #stamp{left:560px;top:420px;width:250px;height:250px}
-  #s4c-head{left:0;right:0;top:20px;text-align:center}
-  #s4c-sub{left:0;right:0;top:665px;text-align:center;font-size:40px;font-weight:700;color:var(--char)}
-  #s4c-sub b{color:var(--emerald)}
-
-  /* S5 */
-  #family5{left:330px;top:20px;width:420px;height:290px}
-  #q5{left:720px;top:-30px;font-size:210px;font-weight:800;color:var(--burgundy);line-height:1}
-  .qcard{left:60px;width:960px;height:138px;display:flex;align-items:center;gap:28px;padding:0 36px;background:var(--paper);border-radius:34px;border:3px solid #EFE6D3;box-shadow:0 12px 30px rgba(43,43,43,.1)}
-  .qicon{width:92px;height:92px;border-radius:26px;background:var(--burgundy);display:flex;align-items:center;justify-content:center;flex:none}
-  .qicon svg{width:58px;height:58px}
-  .qt{font-size:42px;font-weight:700;line-height:1.15}
-  #s5-big{left:40px;right:40px;top:380px;text-align:center}
-  #s5-big .k{font-size:40px;font-weight:800;letter-spacing:8px;color:var(--burgundy)}
-  #s5-big .m{font-size:54px;font-weight:700;margin:18px 0 14px;line-height:1.15}
-  #s5-big .z{font-size:92px;font-weight:800;color:var(--burgundy);letter-spacing:-2px;line-height:1.02}
-
-  /* S6 */
-  #hour{left:450px;top:20px;width:180px;height:240px}
-  .kt{left:0;right:0;text-align:center}
-  .kt .a{font-size:64px;font-weight:700;line-height:1.15}
-  .kt .b{font-size:108px;font-weight:800;letter-spacing:-3px;line-height:1.05}
-  #k1{top:320px} #k1 .b{color:var(--burgundy)}
-  #k2{top:340px} #k2 .b{color:var(--emerald);font-size:124px}
-  #k2-swash{left:260px;top:610px;width:560px;height:44px}
-  .chk{left:150px;width:780px;height:120px;display:flex;align-items:center;gap:30px;padding:0 40px;background:var(--emerald);color:var(--cream);border-radius:999px;font-size:50px;font-weight:800;box-shadow:0 16px 36px rgba(15,107,79,.3)}
-  .chk .c{width:70px;height:70px;border-radius:50%;background:var(--gold);color:var(--char);display:flex;align-items:center;justify-content:center;font-size:44px;flex:none}
-
-  /* end card */
-  #end{position:absolute;inset:0;z-index:9;background:radial-gradient(120% 70% at 50% 30%,#13805F 0%,#0B4F3B 55%,#083829 100%);color:var(--cream)}
-  #end-pattern{position:absolute;inset:0;opacity:.08;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23F6F0E3' stroke-width='3'%3E%3Crect x='35' y='35' width='50' height='50'/%3E%3Crect x='35' y='35' width='50' height='50' transform='rotate(45 60 60)'/%3E%3Ccircle cx='60' cy='60' r='9'/%3E%3C/g%3E%3C/svg%3E")}
-  #e-mark{left:420px;top:330px;width:240px;height:240px;border-radius:50%;border:6px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:104px;font-weight:800;color:var(--gold);letter-spacing:-4px}
-  #e-name{left:0;right:0;top:620px;text-align:center;font-size:104px;font-weight:800;letter-spacing:-3px}
-  #e-line{left:390px;top:760px;width:300px;height:6px;background:var(--gold);border-radius:6px;transform-origin:center;transform:scaleX(0)}
-  #e-tag{left:0;right:0;top:800px;text-align:center;font-size:46px;font-weight:800;letter-spacing:6px;color:var(--gold)}
-  #e-sub{left:120px;right:120px;top:900px;text-align:center;font-size:40px;font-weight:500;line-height:1.3;color:#E8F2EC}
-  #e-follow{left:330px;top:1040px;width:420px;height:116px;border-radius:999px;background:var(--gold);color:var(--char);display:flex;align-items:center;justify-content:center;font-size:48px;font-weight:800;letter-spacing:3px;box-shadow:0 16px 40px rgba(0,0,0,.3)}
-  #e-next{left:90px;top:1240px;width:900px;height:200px;border-radius:34px;background:rgba(246,240,227,.1);border:3px solid rgba(246,240,227,.25);padding:30px 40px}
-  #e-next .k{font-size:28px;font-weight:800;letter-spacing:5px;color:var(--gold)}
-  #e-next .t{font-size:42px;font-weight:700;line-height:1.2;margin-top:12px}
+  .lab{font-size:26px;font-weight:800;text-align:center;letter-spacing:1px;color:var(--navy)}
+  .bubble{width:150px;height:150px;border-radius:50%;background:#fff;box-shadow:0 14px 30px rgba(30,42,71,.12);display:flex;align-items:center;justify-content:center;font-size:96px;font-weight:800;color:var(--red)}
+  .dash{border:4px dashed var(--teal);border-radius:22px;background:rgba(31,138,107,.06)}
+  .row{display:flex;align-items:center;gap:22px;height:96px;padding:0 30px;background:#fff;border-radius:18px;box-shadow:0 10px 26px rgba(30,42,71,.08);font-size:34px;font-weight:800}
+  .row .ck{margin-left:auto;width:52px;height:52px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-size:30px}
+  .tag{border:5px solid var(--red);color:var(--red);border-radius:16px;padding:14px 34px;font-size:50px;font-weight:800;letter-spacing:4px;background:#FFF6F4;box-shadow:inset 0 0 0 4px #fff, inset 0 0 0 7px rgba(217,65,46,.35)}
+  .hrow{display:flex;align-items:center;gap:20px;height:88px;padding:0 26px 0 20px;background:#fff;border-radius:16px;box-shadow:0 10px 24px rgba(30,42,71,.08);border-left:10px solid;font-size:32px;font-weight:800}
+  .av{width:62px;height:62px;border-radius:50%;overflow:hidden;background:#EEF0F6;flex:none}
+  .pill{margin-left:auto;font-size:24px;font-weight:800;padding:8px 18px;border-radius:999px;background:#EDEFF7;color:#4A5370}
+  .bar{display:flex;gap:6px;height:44px;padding:6px;background:#fff;border-radius:12px;box-shadow:0 8px 20px rgba(30,42,71,.08)}
+  .bar i{display:block;height:100%;border-radius:7px;transform-origin:left center;transform:scaleX(0)}
+  .note{left:0;right:0;text-align:center;font-size:24px;font-weight:500;color:var(--mute)}
+  .doc{width:420px;height:520px;background:#fff;border-radius:22px;box-shadow:0 16px 36px rgba(30,42,71,.12);overflow:hidden}
+  .doc .hd{height:86px;background:var(--teal);color:#fff;font-size:30px;font-weight:800;letter-spacing:2px;display:flex;align-items:center;justify-content:center}
+  .chk{display:flex;align-items:center;gap:24px;height:104px;padding:0 34px;background:#fff;border-radius:20px;box-shadow:0 10px 26px rgba(30,42,71,.08);font-size:40px;font-weight:800}
+  .chk .ck{width:58px;height:58px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-size:32px;flex:none}
+  .btn{height:110px;border-radius:999px;background:var(--teal);color:#fff;font-size:46px;font-weight:800;letter-spacing:3px;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 30px rgba(31,138,107,.3)}
 </style>
 </head>
 <body>
-<!-- ============ SVG LIBRARY ============ -->
-<svg width="0" height="0" style="position:absolute">
-  <defs>
-    <symbol id="i-house" viewBox="0 0 200 180">
-      <rect x="132" y="28" width="20" height="40" fill="#2B2B2B"/>
-      <rect x="30" y="80" width="140" height="95" rx="6" fill="#FFF8EC" stroke="#2B2B2B" stroke-width="6"/>
-      <path d="M12 90 L100 16 L188 90 Z" fill="#7A1F33" stroke="#2B2B2B" stroke-width="6" stroke-linejoin="round"/>
-      <rect x="84" y="114" width="34" height="61" rx="4" fill="#0F6B4F" stroke="#2B2B2B" stroke-width="6"/>
-      <rect x="44" y="104" width="28" height="28" rx="3" fill="#BFE3D3" stroke="#2B2B2B" stroke-width="6"/>
-      <rect x="130" y="104" width="28" height="28" rx="3" fill="#BFE3D3" stroke="#2B2B2B" stroke-width="6"/>
-    </symbol>
-    <symbol id="i-car" viewBox="0 0 220 150">
-      <path d="M18 100 Q18 74 44 71 L64 42 Q71 32 84 32 L140 32 Q152 32 160 42 L182 69 Q206 73 206 100 L206 110 Q206 118 198 118 L26 118 Q18 118 18 110 Z" fill="#0F6B4F" stroke="#2B2B2B" stroke-width="6" stroke-linejoin="round"/>
-      <path d="M76 69 L91 44 L114 44 L114 69 Z" fill="#BFE3D3" stroke="#2B2B2B" stroke-width="5" stroke-linejoin="round"/>
-      <path d="M126 44 L147 44 L166 69 L126 69 Z" fill="#BFE3D3" stroke="#2B2B2B" stroke-width="5" stroke-linejoin="round"/>
-      <rect x="188" y="84" width="16" height="10" rx="3" fill="#D4A72C"/>
-      <circle cx="62" cy="118" r="21" fill="#2B2B2B"/><circle cx="62" cy="118" r="8" fill="#E9DFC9"/>
-      <circle cx="164" cy="118" r="21" fill="#2B2B2B"/><circle cx="164" cy="118" r="8" fill="#E9DFC9"/>
-    </symbol>
-    <symbol id="i-bank" viewBox="0 0 200 180">
-      <path d="M14 62 L100 14 L186 62 Z" fill="#0F6B4F" stroke="#2B2B2B" stroke-width="6" stroke-linejoin="round"/>
-      <circle cx="100" cy="45" r="12" fill="#D4A72C" stroke="#2B2B2B" stroke-width="4"/>
-      <rect x="24" y="62" width="152" height="16" fill="#E9DFC9" stroke="#2B2B2B" stroke-width="6"/>
-      <rect x="38" y="80" width="22" height="68" fill="#FFF8EC" stroke="#2B2B2B" stroke-width="5"/>
-      <rect x="72" y="80" width="22" height="68" fill="#FFF8EC" stroke="#2B2B2B" stroke-width="5"/>
-      <rect x="106" y="80" width="22" height="68" fill="#FFF8EC" stroke="#2B2B2B" stroke-width="5"/>
-      <rect x="140" y="80" width="22" height="68" fill="#FFF8EC" stroke="#2B2B2B" stroke-width="5"/>
-      <rect x="14" y="150" width="172" height="20" rx="3" fill="#E9DFC9" stroke="#2B2B2B" stroke-width="6"/>
-    </symbol>
-    <symbol id="i-invest" viewBox="0 0 200 180">
-      <rect x="26" y="112" width="34" height="58" rx="4" fill="#BFE3D3" stroke="#2B2B2B" stroke-width="6"/>
-      <rect x="74" y="86" width="34" height="84" rx="4" fill="#2E8B6A" stroke="#2B2B2B" stroke-width="6"/>
-      <rect x="122" y="56" width="34" height="114" rx="4" fill="#0F6B4F" stroke="#2B2B2B" stroke-width="6"/>
-      <path d="M22 92 L72 58 L104 70 L160 22" fill="none" stroke="#7A1F33" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M134 20 L164 18 L162 48" fill="none" stroke="#7A1F33" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-      <circle cx="176" cy="140" r="20" fill="#D4A72C" stroke="#2B2B2B" stroke-width="5"/>
-      <text x="176" y="148" font-family="Inter" font-weight="800" font-size="20" text-anchor="middle" fill="#2B2B2B">RM</text>
-    </symbol>
-    <symbol id="i-lock" viewBox="0 0 140 170">
-      <path d="M38 80 L38 52 Q38 18 70 18 Q102 18 102 52 L102 80" fill="none" stroke="#2B2B2B" stroke-width="16" stroke-linecap="round"/>
-      <rect x="14" y="74" width="112" height="90" rx="18" fill="#D4A72C" stroke="#2B2B2B" stroke-width="6"/>
-      <circle cx="70" cy="110" r="13" fill="#2B2B2B"/><rect x="64" y="112" width="12" height="30" rx="5" fill="#2B2B2B"/>
-    </symbol>
-    <symbol id="i-search" viewBox="0 0 160 160">
-      <rect x="22" y="18" width="96" height="124" rx="10" fill="#FFF8EC" stroke="#2B2B2B" stroke-width="6"/>
-      <rect x="48" y="10" width="44" height="18" rx="5" fill="#2B2B2B"/>
-      <path d="M40 52 H100 M40 74 H92 M40 96 H76" stroke="#6E6A62" stroke-width="7" stroke-linecap="round"/>
-      <circle cx="108" cy="104" r="26" fill="#BFE3D3" stroke="#0F6B4F" stroke-width="9"/>
-      <path d="M127 123 L146 142" stroke="#0F6B4F" stroke-width="12" stroke-linecap="round"/>
-    </symbol>
-    <symbol id="i-debt" viewBox="0 0 160 160">
-      <path d="M30 14 H100 L130 44 V146 H30 Z" fill="#FFF8EC" stroke="#2B2B2B" stroke-width="6" stroke-linejoin="round"/>
-      <path d="M100 14 V44 H130" fill="#E9DFC9" stroke="#2B2B2B" stroke-width="6" stroke-linejoin="round"/>
-      <text x="80" y="92" font-family="Inter" font-weight="800" font-size="40" text-anchor="middle" fill="#7A1F33">RM</text>
-      <path d="M48 112 H112 M48 128 H96" stroke="#6E6A62" stroke-width="6" stroke-linecap="round"/>
-      <circle cx="126" cy="128" r="22" fill="#7A1F33" stroke="#2B2B2B" stroke-width="5"/>
-      <path d="M126 116 V130 M126 138 V139" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
-    </symbol>
-    <symbol id="i-rings" viewBox="0 0 160 160">
-      <circle cx="60" cy="96" r="38" fill="none" stroke="#D4A72C" stroke-width="13"/>
-      <circle cx="102" cy="96" r="38" fill="none" stroke="#B88B16" stroke-width="13"/>
-      <path d="M48 40 L60 26 L72 40 L60 54 Z" fill="#BFE3D3" stroke="#2B2B2B" stroke-width="4" stroke-linejoin="round"/>
-    </symbol>
-    <symbol id="i-scroll" viewBox="0 0 160 160">
-      <rect x="28" y="14" width="96" height="130" rx="8" fill="#FFF8EC" stroke="#2B2B2B" stroke-width="6"/>
-      <path d="M46 44 H106 M46 64 H106 M46 84 H88" stroke="#6E6A62" stroke-width="6" stroke-linecap="round"/>
-      <path d="M100 116 L92 150 L108 140 L120 152 L118 116" fill="#7A1F33" stroke="#2B2B2B" stroke-width="4" stroke-linejoin="round"/>
-      <circle cx="108" cy="112" r="20" fill="#7A1F33" stroke="#2B2B2B" stroke-width="5"/>
-      <circle cx="108" cy="112" r="8" fill="#D4A72C"/>
-    </symbol>
-    <symbol id="i-doc" viewBox="0 0 400 480">
-      <path d="M30 20 H300 L370 90 V460 H30 Z" fill="#FFFBF3" stroke="#2B2B2B" stroke-width="8" stroke-linejoin="round"/>
-      <path d="M300 20 V90 H370" fill="#E9DFC9" stroke="#2B2B2B" stroke-width="8" stroke-linejoin="round"/>
-      <rect x="70" y="70" width="170" height="26" rx="8" fill="#0F6B4F"/>
-      <path d="M70 150 H330 M70 190 H330 M70 230 H300 M70 270 H330 M70 310 H240" stroke="#C9C0AE" stroke-width="12" stroke-linecap="round"/>
-      <path d="M70 400 Q100 370 120 400 T170 395" fill="none" stroke="#2B2B2B" stroke-width="6" stroke-linecap="round"/>
-    </symbol>
-    <symbol id="i-stamp" viewBox="0 0 250 250">
-      <circle cx="125" cy="125" r="112" fill="none" stroke="#7A1F33" stroke-width="12"/>
-      <circle cx="125" cy="125" r="88" fill="none" stroke="#7A1F33" stroke-width="5"/>
-      <text x="125" y="150" font-family="Inter" font-weight="800" font-size="76" text-anchor="middle" fill="#7A1F33" letter-spacing="4">SAH</text>
-      <text x="125" y="78" font-family="Inter" font-weight="800" font-size="20" text-anchor="middle" fill="#7A1F33" letter-spacing="3">PUSAKA</text>
-      <text x="125" y="192" font-family="Inter" font-weight="800" font-size="20" text-anchor="middle" fill="#7A1F33" letter-spacing="3">PENTADBIRAN</text>
-    </symbol>
-    <symbol id="i-list" viewBox="0 0 60 60"><path d="M10 14 H50 M10 30 H50 M10 46 H34" stroke="#fff" stroke-width="7" stroke-linecap="round"/></symbol>
-    <symbol id="i-folder" viewBox="0 0 60 60"><path d="M6 16 Q6 10 12 10 H24 L30 16 H48 Q54 16 54 22 V46 Q54 52 48 52 H12 Q6 52 6 46 Z" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/></symbol>
-    <symbol id="i-who" viewBox="0 0 60 60"><circle cx="30" cy="20" r="11" fill="none" stroke="#fff" stroke-width="6"/><path d="M10 54 Q10 36 30 36 Q50 36 50 54" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/></symbol>
-    <symbol id="i-hour" viewBox="0 0 180 240">
-      <rect x="20" y="10" width="140" height="22" rx="8" fill="#7A1F33" stroke="#2B2B2B" stroke-width="5"/>
-      <rect x="20" y="208" width="140" height="22" rx="8" fill="#7A1F33" stroke="#2B2B2B" stroke-width="5"/>
-      <path d="M40 32 Q40 100 88 120 Q40 140 40 208 H140 Q140 140 92 120 Q140 100 140 32 Z" fill="#FFF8EC" stroke="#2B2B2B" stroke-width="6" stroke-linejoin="round"/>
-      <path d="M58 60 Q90 70 122 60 Q115 98 90 112 Q65 98 58 60 Z" fill="#D4A72C"/>
-      <path d="M60 200 Q90 160 120 200 Z" fill="#D4A72C"/>
-    </symbol>
-    <!-- people (viewBox 100x200) -->
-    <symbol id="p-man" viewBox="0 0 100 200">
-      <path d="M16 200 L16 98 Q16 62 50 62 Q84 62 84 98 L84 200 Z" fill="#0F6B4F" stroke="#2B2B2B" stroke-width="5"/>
-      <path d="M50 62 L50 120" stroke="#0A4A37" stroke-width="5"/>
-      <circle cx="50" cy="34" r="22" fill="#E3B48C" stroke="#2B2B2B" stroke-width="5"/>
-      <path d="M28 28 Q30 8 50 9 Q70 8 72 28 Q62 18 50 20 Q38 18 28 28 Z" fill="#2B2B2B"/>
-    </symbol>
-    <symbol id="p-woman" viewBox="0 0 100 200">
-      <path d="M14 200 L16 100 Q18 64 50 64 Q82 64 84 100 L86 200 Z" fill="#B5576B" stroke="#2B2B2B" stroke-width="5"/>
-      <path d="M50 8 Q80 8 80 40 L84 92 Q50 108 16 92 L20 40 Q20 8 50 8 Z" fill="#7A1F33" stroke="#2B2B2B" stroke-width="5" stroke-linejoin="round"/>
-      <circle cx="50" cy="40" r="17" fill="#E3B48C" stroke="#2B2B2B" stroke-width="4"/>
-    </symbol>
-    <symbol id="p-boy" viewBox="0 0 100 200">
-      <path d="M18 200 L18 102 Q18 68 50 68 Q82 68 82 102 L82 200 Z" fill="#D4A72C" stroke="#2B2B2B" stroke-width="5"/>
-      <circle cx="50" cy="40" r="24" fill="#E3B48C" stroke="#2B2B2B" stroke-width="5"/>
-      <path d="M26 34 Q28 12 50 13 Q72 12 74 34 Q62 24 50 26 Q38 24 26 34 Z" fill="#2B2B2B"/>
-    </symbol>
-    <symbol id="p-girl" viewBox="0 0 100 200">
-      <path d="M16 200 L18 104 Q20 70 50 70 Q80 70 82 104 L84 200 Z" fill="#BFE3D3" stroke="#2B2B2B" stroke-width="5"/>
-      <path d="M50 12 Q80 12 80 44 L84 96 Q50 110 16 96 L20 44 Q20 12 50 12 Z" fill="#2E8B6A" stroke="#2B2B2B" stroke-width="5" stroke-linejoin="round"/>
-      <circle cx="50" cy="44" r="18" fill="#E3B48C" stroke="#2B2B2B" stroke-width="4"/>
-    </symbol>
-    <symbol id="p-elder" viewBox="0 0 100 200">
-      <path d="M16 200 L16 98 Q16 62 50 62 Q84 62 84 98 L84 200 Z" fill="#6E6A62" stroke="#2B2B2B" stroke-width="5"/>
-      <circle cx="50" cy="34" r="22" fill="#E3B48C" stroke="#2B2B2B" stroke-width="5"/>
-      <path d="M30 22 Q34 4 50 6 Q66 4 70 22 Z" fill="#FFFBF3" stroke="#2B2B2B" stroke-width="4"/>
-    </symbol>
-  </defs>
-</svg>
-
 <div id="canvas">
-  <div id="bg-pattern"></div>
-  <div class="blob" id="blob1"></div>
-  <div class="blob" id="blob2"></div>
+  <div id="glow" class="abs"></div>
+  <div id="ground" class="abs"></div>
+  <div id="wm" class="abs">@elsaadvisor · faham harta</div>
 
-  <div id="header">
-    <div class="pill-brand">FAHAM HARTA</div>
-    <div class="head-sub">1 Minit Ilmu<br>Aset &amp; Pusaka</div>
-    <div class="head-day">HARI 01 / 30</div>
+  <!-- kickers -->
+  <div id="k1" class="abs kick h">// 01 · BAYANGKAN</div>
+  <div id="k2" class="abs kick h">// 02 · HARTA PUSAKA</div>
+  <div id="k3" class="abs kick h">// 03 · SELESAI DULU</div>
+  <div id="k4" class="abs kick h">// 04 · WARIS &amp; FARAID</div>
+  <div id="k5" class="abs kick h">// 05 · PERSOALAN</div>
+  <div id="k6" class="abs kick h">// 06 · MULA SEKARANG</div>
+
+  <!-- headlines (filled from LINES) -->
+  <div id="says"></div>
+
+  <!-- ===== S1 ===== -->
+  <div id="odo1" class="abs odo h" style="left:0;right:0;top:600px"></div>
+  <div id="odo1n" class="abs note h" style="top:722px">*contoh nilai aset</div>
+  <div id="as1" class="abs h" style="left:70px;top:790px;width:210px"><svg width="210" height="170" data-icon="house"></svg><div class="lab" style="margin-top:10px">RUMAH</div></div>
+  <div id="as2" class="abs h" style="left:310px;top:790px;width:210px"><svg width="210" height="170" data-icon="car"></svg><div class="lab" style="margin-top:10px">KERETA</div></div>
+  <div id="as3" class="abs h" style="left:560px;top:790px;width:210px"><svg width="210" height="170" data-icon="bank"></svg><div class="lab" style="margin-top:10px">SIMPANAN</div></div>
+  <div id="as4" class="abs h" style="left:800px;top:790px;width:210px"><svg width="210" height="170" data-icon="chart"></svg><div class="lab" style="margin-top:10px">ASB</div></div>
+  <div id="me1" class="abs h" style="left:470px;top:1080px"><div class="person" id="me1p" data-p="man" data-face="happy" data-h="280"></div></div>
+  <div id="me1l" class="abs lab h" style="left:390px;width:300px;top:1395px">KITA</div>
+  <div id="me1l2" class="abs lab h" style="left:390px;width:300px;top:1395px;color:var(--mute)">ARWAH</div>
+  <div id="q1" class="abs bubble h" style="left:650px;top:1010px">?</div>
+
+  <!-- ===== S2 ===== -->
+  <div id="box" class="abs dash h" style="left:270px;top:600px;width:540px;height:270px">
+    <div style="text-align:center;margin-top:26px;font-size:48px;font-weight:800;color:var(--teal);letter-spacing:2px">HARTA PUSAKA</div>
   </div>
-  <div id="progress"><div id="progress-fill"></div></div>
-
-  <!-- ================= STAGE ================= -->
-  <div id="stage">
-    <!-- S1 -->
-    <div id="s1-bay" class="abs h">Bayangkan<i>...</i></div>
-    <svg id="s1-swash" class="abs" viewBox="0 0 480 40"><path id="swash1" d="M10 28 Q120 6 240 20 T470 14" fill="none" stroke="#0F6B4F" stroke-width="12" stroke-linecap="round" stroke-dasharray="520" stroke-dashoffset="520"/></svg>
-
-    <div id="a1" class="card center acard h" style="left:100px;top:50px"><svg width="240" height="200"><use href="#i-house"/></svg><div class="label">Rumah</div></div>
-    <div id="a2" class="card center acard h" style="left:580px;top:50px"><svg width="250" height="180"><use href="#i-car"/></svg><div class="label">Kereta</div></div>
-    <div id="a3" class="card center acard h" style="left:100px;top:450px"><svg width="240" height="200"><use href="#i-bank"/></svg><div class="label">Simpanan Bank</div></div>
-    <div id="a4" class="card center acard h" style="left:580px;top:450px"><svg width="240" height="200"><use href="#i-invest"/></svg><div class="label">ASB &amp; Pelaburan</div></div>
-
-    <!-- S2 -->
-    <svg id="m1" class="abs mini h" style="left:80px"><use href="#i-house"/></svg>
-    <svg id="m2" class="abs mini h" style="left:320px"><use href="#i-car"/></svg>
-    <svg id="m3" class="abs mini h" style="left:580px"><use href="#i-bank"/></svg>
-    <svg id="m4" class="abs mini h" style="left:820px"><use href="#i-invest"/></svg>
-    <div id="chest" class="abs h">
-      <div class="chest-body"></div>
-      <div class="chest-top"></div>
-      <div class="chest-plate">HARTA PUSAKA</div>
-    </div>
-    <div id="s2-note" class="note h" style="top:805px">*tertakluk kepada hak pemilikan &amp; kepentingan pihak lain</div>
-    <div id="t1" class="abs tick h" style="top:60px"><div class="dot">✓</div>Rumah masih ada</div>
-    <div id="t2" class="abs tick h" style="top:170px"><div class="dot">✓</div>Kereta masih ada</div>
-    <div id="t3" class="abs tick h" style="top:280px"><div class="dot">✓</div>Duit simpanan masih ada</div>
-    <div id="family2" class="abs h" style="display:flex;align-items:flex-end;justify-content:center;gap:4px">
-      <svg width="120" height="240"><use href="#p-man"/></svg>
-      <svg width="116" height="232"><use href="#p-woman"/></svg>
-      <svg width="86" height="172"><use href="#p-boy"/></svg>
-      <svg width="82" height="164"><use href="#p-girl"/></svg>
-    </div>
-    <svg id="lock" class="abs h"><use href="#i-lock"/></svg>
-    <div id="s2-no" class="abs h"><div class="chip">BELUM BOLEH</div><div class="big">Tak boleh terus<br>ambil &amp; bahagi</div></div>
-
-    <!-- S3 -->
-    <div id="s3-head" class="abs h"><div class="kicker">SEBELUM PUSAKA DIAGIHKAN</div><div class="htitle"><em>4</em> Perkara Perlu Diselesaikan</div></div>
-    <div id="s3-line" class="abs"></div>
-    <div id="r1" class="abs row h" style="top:190px"><div class="num">1</div><svg><use href="#i-search"/></svg><div><div class="rt">Kenal pasti harta &amp; tanggungan</div><div class="rs">Senaraikan semua aset si mati</div></div></div>
-    <div id="r2" class="abs row h" style="top:355px"><div class="num">2</div><svg><use href="#i-debt"/></svg><div><div class="rt">Selesaikan hutang</div><div class="rs">Hutang &amp; tanggungan berkaitan</div></div></div>
-    <div id="r3" class="abs row h" style="top:520px"><div class="num">3</div><svg><use href="#i-rings"/></svg><div><div class="rt">Harta sepencarian</div><div class="rs">Uruskan tuntutan, jika berkenaan</div></div></div>
-    <div id="r4" class="abs row h" style="top:685px"><div class="num">4</div><svg><use href="#i-scroll"/></svg><div><div class="rt">Hibah &amp; wasiat yang sah</div><div class="rs">Dilaksanakan mengikut hukum syarak</div></div></div>
-
-    <!-- S4a tree -->
-    <svg id="tree-lines" class="abs" style="left:0;top:0" width="1080" height="860" viewBox="0 0 1080 860">
-      <path class="tline" d="M540 255 V360 H210 V445" fill="none" stroke="#0F6B4F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="600" stroke-dashoffset="600"/>
-      <path class="tline" d="M540 255 V445" fill="none" stroke="#0F6B4F" stroke-width="8" stroke-linecap="round" stroke-dasharray="600" stroke-dashoffset="600"/>
-      <path class="tline" d="M540 255 V360 H870 V445" fill="none" stroke="#0F6B4F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="600" stroke-dashoffset="600"/>
-    </svg>
-    <div id="n-dead" class="abs node h"><svg width="130" height="200" style="margin-bottom:-20px"><use href="#p-man"/></svg></div>
-    <div id="l-dead" class="abs nlabel h" style="left:390px;top:-34px"><span style="background:#6E6A62">Si Mati</span></div>
-    <div id="n1" class="abs node h" style="left:95px;top:440px"><svg width="120" height="200" style="margin-bottom:-24px"><use href="#p-woman"/></svg></div>
-    <div id="n2" class="abs node h" style="left:425px;top:440px"><svg width="90" height="160" style="margin-bottom:-14px"><use href="#p-boy"/></svg><svg width="86" height="150" style="margin-bottom:-14px"><use href="#p-girl"/></svg></div>
-    <div id="n3" class="abs node h" style="left:755px;top:440px"><svg width="96" height="170" style="margin-bottom:-18px"><use href="#p-elder"/></svg><svg width="94" height="166" style="margin-bottom:-18px"><use href="#p-woman"/></svg></div>
-    <div id="l1" class="abs nlabel h" style="left:60px;top:690px"><span>Pasangan</span></div>
-    <div id="l2" class="abs nlabel h" style="left:390px;top:690px"><span>Anak</span></div>
-    <div id="l3" class="abs nlabel h" style="left:720px;top:690px"><span>Ibu Bapa</span></div>
-    <div id="s4-note" class="note h" style="top:790px">*contoh sahaja — waris bergantung kepada keadaan keluarga</div>
-
-    <!-- S4b pie -->
-    <svg id="pie" class="abs h" viewBox="0 0 460 460">
-      <circle cx="230" cy="230" r="200" fill="#FFFBF3" stroke="#EFE6D3" stroke-width="6"/>
-      <g transform="rotate(-90 230 230)" fill="none" stroke-width="110">
-        <circle class="seg" cx="230" cy="230" r="150" stroke="#0F6B4F" pathLength="100" stroke-dasharray="0 100" stroke-dashoffset="0"/>
-        <circle class="seg" cx="230" cy="230" r="150" stroke="#2E8B6A" pathLength="100" stroke-dasharray="0 100" stroke-dashoffset="-30"/>
-        <circle class="seg" cx="230" cy="230" r="150" stroke="#6BB896" pathLength="100" stroke-dasharray="0 100" stroke-dashoffset="-52"/>
-        <circle class="seg" cx="230" cy="230" r="150" stroke="#D4A72C" pathLength="100" stroke-dasharray="0 100" stroke-dashoffset="-70"/>
-        <circle class="seg" cx="230" cy="230" r="150" stroke="#7A1F33" pathLength="100" stroke-dasharray="0 100" stroke-dashoffset="-86"/>
-      </g>
-      <circle cx="230" cy="230" r="95" fill="#FFFBF3" stroke="#EFE6D3" stroke-width="6"/>
-    </svg>
-    <div id="pie-label" class="abs h"><div class="a">BAKI</div><div class="b">HARTA</div></div>
-    <div id="faraid" class="abs h"><span class="chip">HUKUM FARAID</span></div>
-    <div id="s4b-note" class="note h" style="top:720px">*ilustrasi sahaja, bukan nisbah sebenar</div>
-
-    <!-- S4c admin -->
-    <div id="s4c-head" class="abs h"><div class="kicker">LANGKAH SETERUSNYA</div><div class="htitle">Pentadbiran <em>Pusaka</em></div></div>
-    <svg id="doc" class="abs h"><use href="#i-doc"/></svg>
-    <svg id="stamp" class="abs h"><use href="#i-stamp"/></svg>
-    <div id="s4c-sub" class="abs h">Melalui <b>saluran yang ditetapkan</b></div>
-
-    <!-- S5 -->
-    <div id="family5" class="abs h" style="display:flex;align-items:flex-end;justify-content:center;gap:4px">
-      <svg width="110" height="220"><use href="#p-man"/></svg>
-      <svg width="106" height="212"><use href="#p-woman"/></svg>
-      <svg width="78" height="156"><use href="#p-boy"/></svg>
-      <svg width="76" height="152"><use href="#p-girl"/></svg>
-    </div>
-    <div id="q5" class="abs h">?</div>
-    <div id="q1" class="abs qcard h" style="top:340px"><div class="qicon"><svg><use href="#i-list"/></svg></div><div class="qt">Keluarga tahu berapa banyak harta kita?</div></div>
-    <div id="q2" class="abs qcard h" style="top:500px"><div class="qicon"><svg><use href="#i-folder"/></svg></div><div class="qt">Di mana dokumen penting disimpan?</div></div>
-    <div id="q3" class="abs qcard h" style="top:660px"><div class="qicon"><svg><use href="#i-who"/></svg></div><div class="qt">Siapa yang akan menguruskannya?</div></div>
-    <div id="s5-big" class="abs h"><div class="k">JANGAN SAMPAI</div><div class="m">harta yang dikumpul bertahun-tahun</div><div class="z">MEMBEBANKAN<br>KELUARGA</div></div>
-
-    <!-- S6 -->
-    <svg id="hour" class="abs h"><use href="#i-hour"/></svg>
-    <div id="k1" class="abs kt h"><div class="a">Pengurusan harta</div><div class="b">BUKAN BERMULA</div><div class="a">selepas kematian.</div></div>
-    <div id="k2" class="abs kt h"><div class="a">Ia bermula ketika kita</div><div class="b">MASIH HIDUP</div></div>
-    <svg id="k2-swash" class="abs" viewBox="0 0 560 44"><path id="swash2" d="M10 30 Q140 6 280 22 T550 16" fill="none" stroke="#D4A72C" stroke-width="13" stroke-linecap="round" stroke-dasharray="600" stroke-dashoffset="600"/></svg>
-    <div id="c1" class="abs chk h" style="top:300px"><div class="c">✓</div>Kenali aset anda</div>
-    <div id="c2" class="abs chk h" style="top:450px"><div class="c">✓</div>Fahami hak waris</div>
-    <div id="c3" class="abs chk h" style="top:600px"><div class="c">✓</div>Rancang lebih awal</div>
+  <svg id="mi1" class="abs h" style="left:80px;top:930px" width="200" height="170" data-icon="house"></svg>
+  <svg id="mi2" class="abs h" style="left:320px;top:930px" width="200" height="170" data-icon="car"></svg>
+  <svg id="mi3" class="abs h" style="left:560px;top:930px" width="200" height="170" data-icon="bank"></svg>
+  <svg id="mi4" class="abs h" style="left:800px;top:930px" width="200" height="170" data-icon="chart"></svg>
+  <div id="lock" class="abs h" style="left:760px;top:560px"><svg width="110" height="130" data-icon="lock"></svg></div>
+  <div id="ck1" class="abs row h" style="left:230px;width:620px;top:920px">rumah <span class="m">— masih ada</span><div class="ck">✓</div></div>
+  <div id="ck2" class="abs row h" style="left:230px;width:620px;top:1030px">kereta <span class="m">— masih ada</span><div class="ck">✓</div></div>
+  <div id="ck3" class="abs row h" style="left:230px;width:620px;top:1140px">duit <span class="m">— masih ada</span><div class="ck">✓</div></div>
+  <div id="tag2" class="abs h" style="left:0;right:0;top:925px;text-align:center"><span class="tag">BELUM BOLEH AGIH</span></div>
+  <div id="fam2" class="abs h" style="left:300px;top:1095px;display:flex;align-items:flex-end;gap:26px">
+    <div class="person" id="f2w" data-p="woman" data-face="worried" data-h="285"></div>
+    <div class="person" id="f2b" data-p="boy" data-face="worried" data-h="220"></div>
+    <div class="person" id="f2g" data-p="girl" data-face="worried" data-h="215"></div>
   </div>
+  <div id="n2" class="abs note h" style="top:1420px">*tertakluk kepada hak pemilikan &amp; kepentingan pihak lain</div>
 
-  <div id="footer">ELSA ADVISOR · <span>FAHAM ASET, RANCANG PUSAKA</span></div>
+  <!-- ===== S3 ===== -->
+  <div id="st1" class="abs row h" style="left:130px;width:820px;font-size:32px;top:610px">① senarai harta &amp; tanggungan<div class="ck">✓</div></div>
+  <div id="st2" class="abs row h" style="left:130px;width:820px;font-size:32px;top:726px">② hutang &amp; tanggungan<div class="ck">✓</div></div>
+  <div id="st3" class="abs row h" style="left:130px;width:820px;font-size:32px;top:842px">③ harta sepencarian <span class="m">*</span><div class="ck">✓</div></div>
+  <div id="st4" class="abs row h" style="left:130px;width:820px;font-size:32px;top:958px">④ hibah / wasiat sah<div class="ck">✓</div></div>
+  <svg id="arr3" class="abs h" style="left:510px;top:1080px" width="60" height="110" viewBox="0 0 60 110"><path d="M30 6 V92 M10 72 L30 96 L50 72" fill="none" stroke="#1F8A6B" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div id="baki" class="abs dash h" style="left:290px;top:1205px;width:500px;height:120px;display:flex;align-items:center;justify-content:center;font-size:48px;font-weight:800;color:var(--teal);letter-spacing:2px">BAKI HARTA</div>
+  <div id="n3" class="abs note h" style="top:1350px">*③ jika berkenaan</div>
 
-  <div id="dim" class="h"></div>
-  <div id="over">
-    <div id="qmark" class="abs h">?</div>
-    <div id="title" class="abs h">
-      <div class="chip t0">HARI 01</div>
-      <div class="tl t1">APA SEBENARNYA</div>
-      <div class="tl t2">BERLAKU KEPADA</div>
-      <div class="tl hi t3">HARTA KITA</div>
-      <div class="tl sm t4">apabila meninggal dunia?</div>
+  <!-- ===== S4 ===== -->
+  <div id="dead" class="abs h" style="left:475px;top:600px"><div class="person" data-p="man" data-face="neutral" data-h="240" style="filter:grayscale(1);opacity:.55"></div></div>
+  <div id="deadl" class="abs lab h" style="left:390px;width:300px;top:850px;color:var(--mute)">ARWAH</div>
+  <svg id="lines4" class="abs" style="left:0;top:0" width="1080" height="1920">
+    <path class="ln" d="M540 885 V960 H175 V1030 M540 960 H905 V1030 M355 960 V1030 M540 960 V1030 M725 960 V1030" fill="none" stroke="#C7CBDA" stroke-width="5" stroke-dasharray="2000" stroke-dashoffset="2000" stroke-linecap="round"/>
+  </svg>
+  <div id="hr1" class="abs h" style="left:110px;top:1110px;width:130px"><div class="person" data-p="elderw" data-face="neutral" data-h="240"></div></div>
+  <div id="hr2" class="abs h" style="left:290px;top:1110px;width:130px"><div class="person" data-p="elder" data-face="neutral" data-h="240"></div></div>
+  <div id="hr3" class="abs h" style="left:475px;top:1100px;width:130px"><div class="person" data-p="woman" data-face="neutral" data-h="250"></div></div>
+  <div id="hr4" class="abs h" style="left:665px;top:1160px;width:130px"><div class="person" data-p="boy" data-face="neutral" data-h="190"></div></div>
+  <div id="hr5" class="abs h" style="left:845px;top:1165px;width:130px"><div class="person" data-p="girl" data-face="neutral" data-h="185"></div></div>
+  <div id="hl" class="abs h" style="left:0;top:1405px;width:1080px">
+    <div class="lab abs" style="left:85px;width:180px;font-size:22px">IBU</div>
+    <div class="lab abs" style="left:265px;width:180px;font-size:22px">BAPA</div>
+    <div class="lab abs" style="left:450px;width:180px;font-size:22px">PASANGAN</div>
+    <div class="lab abs" style="left:640px;width:180px;font-size:22px">ANAK ♂</div>
+    <div class="lab abs" style="left:820px;width:180px;font-size:22px">ANAK ♀</div>
+  </div>
+  <div id="fr1" class="abs hrow h" style="left:150px;width:780px;top:600px;border-color:#B07A8A"><div class="av" data-av="elderw"></div>IBU<span class="pill">faraid</span></div>
+  <div id="fr2" class="abs hrow h" style="left:150px;width:780px;top:702px;border-color:#A9805C"><div class="av" data-av="elder"></div>BAPA<span class="pill">faraid</span></div>
+  <div id="fr3" class="abs hrow h" style="left:150px;width:780px;top:804px;border-color:#6F63C9"><div class="av" data-av="woman"></div>PASANGAN<span class="pill">faraid</span></div>
+  <div id="fr4" class="abs hrow h" style="left:150px;width:780px;top:906px;border-color:#1F8FB0"><div class="av" data-av="boy"></div>ANAK ♂<span class="pill">faraid</span></div>
+  <div id="fr5" class="abs hrow h" style="left:150px;width:780px;top:1008px;border-color:#E8B53A"><div class="av" data-av="girl"></div>ANAK ♀<span class="pill">faraid</span></div>
+  <div id="bar4" class="abs bar h" style="left:150px;width:780px;top:1150px">
+    <i style="flex:12;background:#B07A8A"></i><i style="flex:12;background:#A9805C"></i><i style="flex:9;background:#6F63C9"></i><i style="flex:26;background:#1F8FB0"></i><i style="flex:13;background:#E8B53A"></i>
+  </div>
+  <div id="n4" class="abs note h" style="top:1225px">*ilustrasi — bahagian sebenar ikut keadaan waris</div>
+  <div id="doc4" class="abs doc h" style="left:330px;top:600px">
+    <div class="hd">PENTADBIRAN PUSAKA</div>
+    <div style="padding:34px 40px">
+      <svg width="120" height="100" data-icon="house" style="margin:0 auto 26px"></svg>
+      <div style="height:16px;border-radius:8px;background:#E6E8F0;margin-bottom:18px"></div>
+      <div style="height:16px;border-radius:8px;background:#E6E8F0;margin-bottom:18px;width:80%"></div>
+      <div style="height:16px;border-radius:8px;background:#E6E8F0;margin-bottom:40px;width:90%"></div>
+      <svg width="140" height="40" viewBox="0 0 140 40"><path d="M4 30 Q24 2 40 26 T80 22 T130 18" fill="none" stroke="#1E2A47" stroke-width="5" stroke-linecap="round"/></svg>
     </div>
   </div>
+  <div id="seal4" class="abs h" style="left:640px;top:950px;width:120px;height:120px;border-radius:50%;background:var(--gold);color:#fff;font-size:64px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 8px #fff,0 10px 24px rgba(0,0,0,.15)">✓</div>
+  <div id="doc4l" class="abs lab h" style="left:0;right:0;top:1160px;font-size:32px;color:var(--teal)">saluran yang ditetapkan ✓</div>
 
-  <!-- captions -->
-  <div id="capcard" class="h">
-    <div id="cap1" class="cap h">Hari ini kita masih ada <b>rumah</b>, <b>kereta</b>, <b>simpanan bank</b>, <b>ASB</b> dan pelbagai aset lain.</div>
-    <div id="cap2" class="cap h">Tetapi, apa akan berlaku kepada semua harta ini apabila kita <b class="r">meninggal dunia</b>?</div>
-    <div id="cap3" class="cap h">Apabila seseorang meninggal dunia, harta yang ditinggalkan menjadi <b>harta pusaka</b>.</div>
-    <div id="cap4" class="cap h">Rumah masih ada. Kereta masih ada. Duit simpanan pun masih ada.</div>
-    <div id="cap5" class="cap h">Tetapi, waris <b class="r">tidak boleh</b> sewenang-wenangnya mengambil dan membahagikan harta tersebut.</div>
-    <div id="cap6" class="cap h">Sebelum harta pusaka boleh diagihkan, ada beberapa perkara yang perlu <b>diselesaikan</b>.</div>
-    <div id="cap7" class="cap h"><b>Pertama</b>, kenal pasti semua harta dan tanggungan si mati.</div>
-    <div id="cap8" class="cap h"><b>Kedua</b>, selesaikan hutang dan tanggungan yang berkaitan.</div>
-    <div id="cap9" class="cap h"><b>Ketiga</b>, uruskan tuntutan harta sepencarian, jika berkenaan.</div>
-    <div id="cap10" class="cap h"><b>Keempat</b>, laksanakan hibah atau wasiat yang sah mengikut hukum syarak.</div>
-    <div id="cap11" class="cap h">Selepas urusan ini diselesaikan, <b>waris yang berhak</b> perlu dikenal pasti.</div>
-    <div id="cap12" class="cap h">Bagi orang Islam, <b>baki harta pusaka</b> dibahagikan mengikut <b>hukum faraid</b>, tertakluk kepada hak setiap waris.</div>
-    <div id="cap13" class="cap h">Proses pentadbiran harta juga perlu melalui <b>saluran yang ditetapkan</b>.</div>
-    <div id="cap14" class="cap h">Persoalannya...</div>
-    <div id="cap15" class="cap h">Adakah keluarga kita tahu berapa banyak <b>harta yang kita ada</b>?</div>
-    <div id="cap16" class="cap h">Di mana <b>dokumen penting</b> kita disimpan?</div>
-    <div id="cap17" class="cap h">Siapa yang perlu <b>menguruskan</b> semua ini apabila kita sudah tiada?</div>
-    <div id="cap18" class="cap h">Kenali aset anda. Fahami hak waris. Rancang pengurusan harta <b>lebih awal</b>.</div>
+  <!-- ===== S5 ===== -->
+  <div id="fam5" class="abs h" style="left:300px;top:1095px;display:flex;align-items:flex-end;gap:26px">
+    <div class="person" id="f5w" data-p="woman" data-face="worried" data-h="285"></div>
+    <div class="person" id="f5b" data-p="boy" data-face="worried" data-h="220"></div>
+    <div class="person" id="f5g" data-p="girl" data-face="worried" data-h="215"></div>
   </div>
+  <div id="odo5" class="abs odo h" style="left:0;right:0;top:700px"></div>
+  <div id="fold5" class="abs h" style="left:420px;top:640px"><svg width="240" height="200" data-icon="folder"></svg></div>
+  <div id="fold5q" class="abs bubble h" style="left:600px;top:600px;width:110px;height:110px;font-size:70px">?</div>
+  <div id="qb1" class="abs bubble h" style="left:300px;top:930px;width:100px;height:100px;font-size:62px">?</div>
+  <div id="qb2" class="abs bubble h" style="left:480px;top:990px;width:90px;height:90px;font-size:56px">?</div>
+  <div id="qb3" class="abs bubble h" style="left:650px;top:995px;width:90px;height:90px;font-size:56px">?</div>
+  <div id="pile5" class="abs h" style="left:400px;top:600px"><svg width="280" height="230" data-icon="pile"></svg></div>
+  <div id="tag5" class="abs h" style="left:0;right:0;top:870px;text-align:center"><span class="tag">BEBAN WARIS</span></div>
 
-  <!-- end card -->
-  <div id="end" class="h">
-    <div id="end-pattern"></div>
-    <div class="abs" style="left:0;right:0;top:200px;text-align:center"><span id="e-kick" class="chip h" style="background:rgba(246,240,227,.14);color:#F6F0E3;font-size:30px">FAHAM HARTA · HARI 01</span></div>
-    <div id="e-mark" class="abs h">EA</div>
-    <div id="e-name" class="abs h">Elsa Advisor</div>
-    <div id="e-line" class="abs"></div>
-    <div id="e-tag" class="abs h">FAHAM ASET, RANCANG PUSAKA</div>
-    <div id="e-sub" class="abs h">Follow untuk ilmu pengurusan aset, hibah &amp; pusaka setiap hari.</div>
-    <div id="e-follow" class="abs h">+ FOLLOW</div>
-    <div id="e-next" class="abs h"><div class="k">ESOK · HARI 02</div><div class="t">5 Jenis Aset Yang Keluarga Perlu Urus Selepas Kematian</div></div>
+  <!-- ===== S6 ===== -->
+  <div id="ghost6" class="abs h" style="left:470px;top:1080px"><div class="person" data-p="man" data-face="neutral" data-h="280" style="filter:grayscale(1);opacity:.4"></div></div>
+  <div id="live6" class="abs h" style="left:470px;top:1080px"><div class="person" data-p="man" data-face="happy" data-h="280"></div></div>
+  <div id="wife6" class="abs h" style="left:640px;top:1092px"><div class="person" data-p="woman" data-face="happy" data-h="270"></div></div>
+  <div id="spark6" class="abs h" style="left:380px;top:980px;font-size:60px;color:var(--gold)">✦</div>
+  <div id="spark6b" class="abs h" style="left:800px;top:1010px;font-size:44px;color:var(--gold)">✦</div>
+  <div id="cl1" class="abs chk h" style="left:180px;width:720px;top:610px"><div class="ck">✓</div>kenali aset</div>
+  <div id="cl2" class="abs chk h" style="left:180px;width:720px;top:734px"><div class="ck">✓</div>fahami hak waris</div>
+  <div id="cl3" class="abs chk h" style="left:180px;width:720px;top:858px"><div class="ck">✓</div>rancang awal</div>
+  <div id="next6" class="abs dash h" style="left:150px;top:610px;width:780px;padding:30px 36px">
+    <div style="font-size:26px;font-weight:800;letter-spacing:4px;color:var(--teal)">// ESOK · HARI 02</div>
+    <div style="font-size:38px;font-weight:800;line-height:1.3;margin-top:12px">5 jenis aset yang keluarga perlu urus selepas kematian</div>
+  </div>
+  <div id="btn6" class="abs btn h" style="left:330px;width:420px;top:880px">+ FOLLOW</div>
+  <div id="fam6" class="abs h" style="left:250px;top:1095px;display:flex;align-items:flex-end;gap:22px">
+    <div class="person" data-p="man" data-face="happy" data-h="290"></div>
+    <div class="person" data-p="woman" data-face="happy" data-h="280"></div>
+    <div class="person" data-p="boy" data-face="happy" data-h="220"></div>
+    <div class="person" data-p="girl" data-face="happy" data-h="215"></div>
   </div>
 </div>
 
 <script src="vendor/gsap.min.js"></script>
 <script>
-const DUR = 82;
-const tl = gsap.timeline({paused:true, defaults:{ease:'power3.out'}});
-window.DUR = DUR;
-
-// wrap caption content so inline text flows as one block inside the flex box
-document.querySelectorAll('.cap').forEach(c => { c.innerHTML = '<span>' + c.innerHTML + '</span>'; });
-// helpers ------------------------------------------------------------
-const IN = (sel, at, o={}) => tl.fromTo(sel,
-  {autoAlpha:0, y:o.y ?? 40, x:o.x ?? 0, scale:o.s ?? 0.9, rotation:o.r ?? 0},
-  {autoAlpha:1, y:0, x:0, scale:1, rotation:0, duration:o.d ?? 0.55, ease:o.e ?? 'back.out(1.7)', stagger:o.st ?? 0}, at);
-const OUT = (sel, at, o={}) => tl.to(sel, {autoAlpha:0, y:o.y ?? -20, scale:o.s ?? 1, duration:o.d ?? 0.35, ease:'power2.in', stagger:o.st ?? 0}, at);
-const capOn = (at) => tl.to('#capcard', {autoAlpha:1, y:0, duration:0.4}, at);
-const capOff = (at) => tl.to('#capcard', {autoAlpha:0, y:30, duration:0.35, ease:'power2.in'}, at);
-function CAP(n, a, b){
-  tl.fromTo('#cap'+n, {autoAlpha:0, y:24}, {autoAlpha:1, y:0, duration:0.38, ease:'power2.out'}, a);
-  tl.to('#cap'+n, {autoAlpha:0, y:-18, duration:0.25, ease:'power2.in'}, b - 0.25);
+const DUR = 82; window.DUR = DUR;
+// ---------------------------------------------------------------- artwork
+const SKIN = '#F2C9A0', INK = '#2B2F45';
+const PEOPLE = {
+  man:    {body:'#5DA9E9', legs:'#3A3F55', hair:'#2B2F45'},
+  woman:  {body:'#F6B8CF', legs:'#3A3F55', hijab:'#8B7FD6'},
+  boy:    {body:'#1F8FB0', legs:'#24324F', hair:'#2B2F45'},
+  girl:   {body:'#F7C948', legs:'#E8B53A', hijab:'#F08A7E'},
+  elder:  {body:'#A9805C', legs:'#4A4038', hair:'#D9DBE3', glasses:true},
+  elderw: {body:'#6C6F7F', legs:'#3A3F55', hijab:'#C9A99A', glasses:true},
+};
+function faceSVG(kind, cy){
+  const eyes = `<circle cx="47" cy="${cy}" r="4.5" fill="${INK}"/><circle cx="73" cy="${cy}" r="4.5" fill="${INK}"/>`;
+  const blush = `<circle cx="38" cy="${cy+12}" r="6" fill="#F49A9A" opacity=".45"/><circle cx="82" cy="${cy+12}" r="6" fill="#F49A9A" opacity=".45"/>`;
+  const m = cy + 18;
+  return {
+    happy:   `<g class="f-happy">${eyes}${blush}<path d="M49 ${m} Q60 ${m+11} 71 ${m}" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round"/></g>`,
+    neutral: `<g class="f-neutral">${eyes}<path d="M52 ${m+3} H68" stroke="${INK}" stroke-width="4" stroke-linecap="round"/></g>`,
+    worried: `<g class="f-worried">${eyes}<path d="M39 ${cy-11} L52 ${cy-8} M81 ${cy-11} L68 ${cy-8}" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/><path d="M49 ${m+7} Q60 ${m-3} 71 ${m+7}" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round"/><path d="M90 ${cy-14} q6 9 0 13 q-6 -4 0 -13z" fill="#7CC4F0"/></g>`,
+  }[kind];
 }
-const pulse = (sel, at, s=1.06) => tl.to(sel, {scale:s, duration:0.12, yoyo:true, repeat:1, ease:'power1.inOut'}, at);
-
-// global -------------------------------------------------------------
-gsap.set('#capcard', {y:30});
-tl.to('#progress-fill', {scaleX:1, duration:DUR, ease:'none'}, 0);
-tl.fromTo('#bg-pattern', {x:0, y:0}, {x:-120, y:-240, duration:DUR, ease:'none'}, 0);
-tl.fromTo('#blob1', {x:0, y:0}, {x:160, y:300, duration:DUR, ease:'sine.inOut'}, 0);
-tl.fromTo('#blob2', {x:0, y:0}, {x:-180, y:-380, duration:DUR, ease:'sine.inOut'}, 0);
-tl.fromTo('#header,#progress', {autoAlpha:0, y:-30}, {autoAlpha:1, y:0, duration:0.6}, 0.05);
-
-// ===== S1 HOOK (0 - 10.6) =====
-IN('#s1-bay', 0.15, {s:0.7, y:0, d:0.7});
-tl.to('#swash1', {strokeDashoffset:0, duration:0.7, ease:'power2.inOut'}, 0.7);
-OUT('#s1-bay', 1.85, {s:1.1});
-tl.to('#s1-swash', {autoAlpha:0, duration:0.3}, 1.85);
-
-capOn(2.0);
-CAP(1, 2.05, 6.0);
-['#a1','#a2','#a3','#a4'].forEach((s,i) => IN(s, 2.2 + i*0.8, {s:0.5, y:60}));
-// gentle float
-tl.to('#a1,#a4', {y:-10, duration:1.6, ease:'sine.inOut'}, 5.4);
-tl.to('#a2,#a3', {y:10, duration:1.6, ease:'sine.inOut'}, 5.4);
-
-// darken
-CAP(2, 6.05, 8.45);
-tl.fromTo('#dim', {autoAlpha:0}, {autoAlpha:0.86, duration:0.9, ease:'power2.inOut'}, 6.0);
-tl.to('#a1,#a2,#a3,#a4', {filter:'grayscale(1)', duration:0.9}, 6.0);
-IN('#qmark', 6.6, {s:0.2, y:0, r:-25, d:0.7, e:'back.out(2.2)'});
-tl.to('#qmark', {rotation:6, duration:0.9, yoyo:true, repeat:1, ease:'sine.inOut'}, 7.3);
-capOff(8.4);
-OUT('#qmark', 8.45, {s:2.2, y:0, d:0.4});
-tl.to('#title', {autoAlpha:1, duration:0.01}, 8.6);
-IN('#title .t0', 8.6, {y:20});
-IN('#title .t1', 8.8, {y:50, s:1});
-IN('#title .t2', 8.95, {y:50, s:1});
-IN('#title .t3', 9.1, {y:50, s:1.4, e:'back.out(2.5)'});
-IN('#title .t4', 9.35, {y:30, s:1});
-OUT('#title', 10.35, {y:-40});
-tl.to('#dim', {autoAlpha:0, duration:0.5, ease:'power2.inOut'}, 10.4);
-OUT('#a1,#a2,#a3,#a4', 10.3, {s:0.8, st:0.04});
-
-// ===== S2 HARTA PUSAKA (10.6 - 21.4) =====
-capOn(10.75);
-CAP(3, 10.8, 14.0);
-IN('#chest', 10.9, {s:0.6, y:80, d:0.6});
-['#m1','#m2','#m3','#m4'].forEach((s,i) => IN(s, 11.05 + i*0.12, {s:0.4, y:30}));
-const flyX = [450-80, 450-320, 450-580, 450-820];
-['#m1','#m2','#m3','#m4'].forEach((s,i) => {
-  const at = 12.3 + i*0.3;
-  tl.to(s, {keyframes:{x:[0, flyX[i]*0.5, flyX[i]], y:[0, -60, 400], scale:[1, 0.9, 0.3], easeEach:'none'}, duration:0.55, ease:'power1.in'}, at);
-  tl.to(s, {autoAlpha:0, duration:0.08}, at + 0.5);
-  pulse('#chest', at + 0.52, 1.05);
+function personSVG(type, face, h){
+  const p = PEOPLE[type]; const w = h * 120/280; const fem = !!p.hijab; const small = type==='boy'||type==='girl';
+  const cy = 72;
+  let s = `<svg width="${w}" height="${h}" viewBox="0 0 120 280">`;
+  s += `<rect x="41" y="205" width="15" height="72" rx="4" fill="${p.legs}"/><rect x="64" y="205" width="15" height="72" rx="4" fill="${p.legs}"/>`;
+  if (fem) s += `<path d="M30 122 Q60 112 90 122 L104 214 Q60 222 16 214 Z" fill="${p.body}"/>`;
+  else     s += `<rect x="24" y="118" width="72" height="92" rx="12" fill="${p.body}"/>`;
+  s += `<rect x="10" y="124" width="15" height="70" rx="7.5" fill="${p.body}" style="filter:brightness(.9)"/><rect x="95" y="124" width="15" height="70" rx="7.5" fill="${p.body}" style="filter:brightness(.9)"/>`;
+  s += `<circle cx="17.5" cy="196" r="7.5" fill="${SKIN}"/><circle cx="102.5" cy="196" r="7.5" fill="${SKIN}"/>`;
+  if (fem){
+    s += `<circle cx="60" cy="${cy-2}" r="50" fill="${p.hijab}"/><path d="M16 96 Q60 146 104 96 L100 132 Q60 146 20 132 Z" fill="${p.hijab}"/>`;
+    s += `<circle cx="60" cy="${cy+2}" r="36" fill="${SKIN}"/>`;
+  } else {
+    s += `<rect x="52" y="104" width="16" height="18" fill="${SKIN}"/><circle cx="60" cy="${cy}" r="44" fill="${SKIN}"/>`;
+    s += `<path d="M16 ${cy-4} Q18 ${cy-50} 60 ${cy-48} Q102 ${cy-50} 104 ${cy-4} Q96 ${cy-26} 74 ${cy-28} Q52 ${cy-20} 30 ${cy-26} Q20 ${cy-18} 16 ${cy-4} Z" fill="${p.hair}"/>`;
+  }
+  ['happy','neutral','worried'].forEach(k => { s += `<g style="opacity:${k===face?1:0}" class="fw-${k}">${faceSVG(k, cy+(fem?4:2))}</g>`; });
+  if (p.glasses) s += `<g fill="none" stroke="${INK}" stroke-width="3"><circle cx="47" cy="${cy+4}" r="11"/><circle cx="73" cy="${cy+4}" r="11"/><path d="M58 ${cy+4} H62"/></g>`;
+  return s + `</svg>`;
+}
+function headSVG(type){ // avatar crop
+  return personSVG(type,'happy',280).replace('viewBox="0 0 120 280"','viewBox="10 12 100 100"').replace(/width="[^"]+" height="280"/,'width="62" height="62"');
+}
+const ICONS = {
+  house:`<svg viewBox="0 0 210 170"><rect x="140" y="20" width="22" height="44" fill="#B24A30"/><rect x="36" y="72" width="138" height="94" fill="#FBF3E2"/><path d="M14 80 L105 12 L196 80 Z" fill="#E0613F"/><circle cx="105" cy="52" r="10" fill="#fff"/><rect x="52" y="94" width="34" height="26" fill="#F7DC8A"/><rect x="124" y="94" width="34" height="26" fill="#F7DC8A"/><rect x="92" y="112" width="28" height="54" fill="#1F8A6B"/><circle cx="114" cy="140" r="2.5" fill="#fff"/></svg>`,
+  car:`<svg viewBox="0 0 210 170"><path d="M20 112 Q20 88 44 86 L66 58 Q72 50 84 50 L132 50 Q144 50 150 58 L172 84 Q192 88 192 112 L192 124 L20 124 Z" fill="#1F8FB0"/><path d="M78 84 L92 62 L112 62 L112 84 Z M122 62 L140 62 L158 84 L122 84 Z" fill="#CFE8F2"/><rect x="176" y="98" width="14" height="9" rx="3" fill="#F7DC8A"/><circle cx="62" cy="126" r="20" fill="#2B2F45"/><circle cx="62" cy="126" r="8" fill="#D9DBE3"/><circle cx="152" cy="126" r="20" fill="#2B2F45"/><circle cx="152" cy="126" r="8" fill="#D9DBE3"/></svg>`,
+  bank:`<svg viewBox="0 0 210 170"><path d="M18 62 L105 16 L192 62 Z" fill="#6F63C9"/><circle cx="105" cy="45" r="11" fill="#F7C948"/><rect x="28" y="62" width="154" height="14" fill="#D9DBE3"/><rect x="42" y="80" width="22" height="64" fill="#EEF0F6"/><rect x="76" y="80" width="22" height="64" fill="#EEF0F6"/><rect x="112" y="80" width="22" height="64" fill="#EEF0F6"/><rect x="146" y="80" width="22" height="64" fill="#EEF0F6"/><rect x="18" y="146" width="174" height="18" rx="3" fill="#D9DBE3"/></svg>`,
+  chart:`<svg viewBox="0 0 210 170"><rect x="30" y="104" width="36" height="60" rx="5" fill="#A8DCC8"/><rect x="82" y="78" width="36" height="86" rx="5" fill="#4FB08E"/><rect x="134" y="46" width="36" height="118" rx="5" fill="#1F8A6B"/><path d="M26 86 L78 52 L110 64 L170 16" fill="none" stroke="#E0613F" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M144 14 L172 14 L172 42" fill="none" stroke="#E0613F" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  lock:`<svg viewBox="0 0 110 130"><path d="M30 62 V40 Q30 14 55 14 Q80 14 80 40 V62" fill="none" stroke="#2B2F45" stroke-width="13" stroke-linecap="round"/><rect x="12" y="56" width="86" height="70" rx="14" fill="#F7C948"/><circle cx="55" cy="86" r="10" fill="#2B2F45"/><rect x="50" y="88" width="10" height="22" rx="4" fill="#2B2F45"/></svg>`,
+  folder:`<svg viewBox="0 0 240 200"><path d="M14 40 Q14 26 28 26 H88 L106 46 H212 Q226 46 226 60 V176 Q226 190 212 190 H28 Q14 190 14 176 Z" fill="#E8B53A"/><rect x="34" y="62" width="172" height="40" rx="6" fill="#fff"/><path d="M14 84 Q14 74 26 74 H214 Q226 74 226 86 V176 Q226 190 212 190 H28 Q14 190 14 176 Z" fill="#F7C948"/></svg>`,
+  pile:`<svg viewBox="0 0 280 230"><rect x="40" y="150" width="200" height="34" rx="6" fill="#E3E6EE" transform="rotate(-3 140 167)"/><rect x="52" y="116" width="190" height="34" rx="6" fill="#fff" stroke="#D9DBE3" stroke-width="3" transform="rotate(4 147 133)"/><rect x="36" y="84" width="200" height="34" rx="6" fill="#FBF3E2" stroke="#D9DBE3" stroke-width="3" transform="rotate(-5 136 101)"/><rect x="58" y="50" width="180" height="34" rx="6" fill="#fff" stroke="#D9DBE3" stroke-width="3" transform="rotate(3 148 67)"/><rect x="44" y="18" width="190" height="34" rx="6" fill="#FBF3E2" stroke="#D9DBE3" stroke-width="3" transform="rotate(-2 139 35)"/><rect x="24" y="184" width="232" height="36" rx="8" fill="#E0613F"/><text x="140" y="210" text-anchor="middle" font-family="JetBrains Mono" font-weight="800" font-size="17" fill="#fff">HUTANG · DOKUMEN · BIL</text></svg>`,
+};
+document.querySelectorAll('svg[data-icon]').forEach(el => {
+  const src = ICONS[el.dataset.icon]; const vb = src.match(/viewBox="([^"]+)"/)[1];
+  el.setAttribute('viewBox', vb); el.innerHTML = src.replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'');
 });
-IN('#s2-note', 12.0, {y:10, s:1});
+document.querySelectorAll('.person').forEach(el => { el.innerHTML = personSVG(el.dataset.p, el.dataset.face, +el.dataset.h); });
+document.querySelectorAll('.av').forEach(el => { el.innerHTML = headSVG(el.dataset.av); });
 
-CAP(4, 14.05, 17.45);
-IN('#t1', 14.15, {x:-60, y:0, s:1});
-IN('#t2', 15.05, {x:-60, y:0, s:1});
-IN('#t3', 15.95, {x:-60, y:0, s:1});
-OUT('#t1,#t2,#t3', 17.3, {st:0.06});
+// odometer builder
+function buildOdo(el, chars){
+  let h = '<span class="rm">RM</span>';
+  [...chars].forEach(c => {
+    if (c === ',') h += '<span class="cm">,</span>';
+    else if (c === '?') h += '<div class="d"><div class="strip"><span style="color:#D9412E">?</span></div></div>';
+    else h += '<div class="d"><div class="strip">' + [...Array(10)].map((_,i)=>`<span>${i}</span>`).join('') + '</div></div>';
+  });
+  el.innerHTML = h;
+}
+buildOdo(document.getElementById('odo1'), '000,000');
+buildOdo(document.getElementById('odo5'), '???,???');
 
-CAP(5, 17.5, 21.3);
-tl.to('#chest', {x:-210, duration:0.6, ease:'power3.inOut'}, 17.55);
-tl.fromTo('#family2', {autoAlpha:0, x:300}, {autoAlpha:1, x:0, duration:0.7, ease:'power3.out'}, 17.7);
-tl.fromTo('#lock', {autoAlpha:0, x:-210, y:-420, rotation:-20}, {autoAlpha:1, x:-210, y:0, rotation:0, duration:0.45, ease:'bounce.out'}, 18.55);
-IN('#s2-no', 18.95, {s:0.8, y:20});
-tl.to('#lock', {rotation:8, duration:0.08, yoyo:true, repeat:5, ease:'none'}, 19.6);
-OUT('#chest,#lock,#family2,#s2-no,#s2-note', 21.1, {st:0.03});
-
-// ===== S3 4 PERKARA (21.4 - 40.5) =====
-CAP(6, 21.5, 24.15);
-IN('#s3-head', 21.55, {y:30, s:1});
-tl.to('#s3-line', {scaleY:0.0, duration:0.01}, 21.5);
-const rows = ['#r1','#r2','#r3','#r4'];
-rows.forEach((r,i) => {
-  const at = 24.2 + i*4;
-  IN(r, at, {x:120, y:0, s:1, d:0.6, e:'power3.out'});
-  tl.fromTo(r+' .num', {scale:0.3}, {scale:1, duration:0.5, ease:'back.out(3)'}, at + 0.1);
-  tl.to('#s3-line', {scaleY:Math.min(1, i/3), duration:0.6, ease:'power2.out'}, at);
-  if(i>0) tl.to(rows[i-1], {borderColor:'rgba(15,107,79,0)', opacity:0.62, duration:0.4}, at);
-  CAP(7+i, at, i<3 ? at+3.95 : 40.4);
+// ---------------------------------------------------------------- script lines
+// [start, end, text]  — {g:..} gold, {t:..} teal, {r:..} red
+const LINES = [
+  [0.3, 1.75, 'Bayangkan...'],
+  [1.8, 5.5, 'hari ini kita ada {g:rumah}, {g:kereta}, {g:simpanan}, {g:ASB}...'],
+  [5.6, 9.9, 'tapi apa jadi pada semua harta ini bila kita {r:meninggal} {r:dunia?}'],
+  [10.3, 13.7, 'Bila seseorang meninggal, hartanya jadi {t:harta} {t:pusaka.}'],
+  [13.8, 17.2, 'Rumah {t:masih} {t:ada.} Kereta {t:masih} {t:ada.} Duit pun {t:masih} {t:ada.}'],
+  [17.3, 21.0, 'Tapi waris {r:tak} {r:boleh} terus {r:ambil} dan {r:bahagi.}'],
+  [21.3, 23.9, 'Sebelum diagih, ada {g:4} {g:perkara} kena selesai dulu:'],
+  [24.0, 27.9, '{t:Satu,} kenal pasti semua harta & tanggungan si mati.'],
+  [28.0, 31.9, '{t:Dua,} selesaikan hutang & tanggungan berkaitan.'],
+  [32.0, 35.9, '{t:Tiga,} tuntutan harta sepencarian, jika ada.'],
+  [36.0, 40.2, '{t:Empat,} laksana hibah atau wasiat yang {t:sah} ikut syarak.'],
+  [40.5, 45.0, 'Lepas itu, kenal pasti {t:waris} yang {t:berhak.}'],
+  [45.2, 49.8, '{g:Baki} {g:harta} dibahagi ikut {g:hukum} {g:faraid,} tertakluk hak setiap waris.'],
+  [50.0, 54.2, 'Dan ia perlu melalui {t:saluran} {t:pentadbiran} yang ditetapkan.'],
+  [54.5, 55.9, 'Persoalannya...'],
+  [56.0, 59.4, 'Keluarga kita {g:tahu} ke berapa harta kita ada?'],
+  [59.5, 62.4, 'Dokumen penting disimpan {g:di} {g:mana?}'],
+  [62.5, 65.4, '{g:Siapa} yang akan uruskan semua ini?'],
+  [65.5, 68.3, 'Jangan sampai harta kita {r:membebankan} {r:keluarga.}'],
+  [68.6, 71.4, 'Urus harta {r:bukan} bermula selepas mati...'],
+  [71.5, 74.0, '...tapi ketika kita {t:masih} {t:hidup.}'],
+  [74.2, 77.6, '{t:Kenali} aset. {t:Fahami} hak waris. {t:Rancang} awal.'],
+  [77.8, 82.0, 'Follow {g:Elsa} {g:Advisor} untuk ilmu aset, hibah & pusaka.'],
+];
+const says = document.getElementById('says');
+LINES.forEach((L, i) => {
+  const d = document.createElement('div'); d.className = 'abs say h'; d.id = 'say' + i;
+  d.innerHTML = L[2].split(/\s+/).map(tok =>
+    '<span class="w">' + tok.replace(/\{(\w):([^}]+)\}/g, '<span class="$1">$2</span>') + '</span>').join(' ');
+  says.appendChild(d);
 });
-tl.to('#r4', {borderColor:'rgba(15,107,79,0)', opacity:0.9, duration:0.3}, 39.4);
-tl.to(rows, {opacity:1, duration:0.3}, 39.4);
-pulse(rows, 39.5, 1.03);
-OUT('#s3-head,#r1,#r2,#r3,#r4', 40.25, {st:0.04});
-tl.to('#s3-line', {autoAlpha:0, duration:0.3}, 40.25);
 
-// ===== S4 WARIS & FARAID (40.5 - 54.5) =====
-CAP(11, 40.6, 45.35);
-IN('#n-dead', 40.7, {s:0.5, y:0});
-IN('#l-dead', 40.9, {y:10, s:1});
-tl.to('.tline', {strokeDashoffset:0, duration:0.8, ease:'power2.inOut', stagger:0.1}, 41.4);
-IN('#n1', 42.1, {s:0.4, y:0}); IN('#l1', 42.3, {y:10, s:1});
-IN('#n2', 42.5, {s:0.4, y:0}); IN('#l2', 42.7, {y:10, s:1});
-IN('#n3', 42.9, {s:0.4, y:0}); IN('#l3', 43.1, {y:10, s:1});
-IN('#s4-note', 43.4, {y:10, s:1});
-OUT('#n-dead,#l-dead,#n1,#n2,#n3,#l1,#l2,#l3,#s4-note', 45.2, {s:0.85, st:0.02});
-tl.to('#tree-lines', {autoAlpha:0, duration:0.3}, 45.2);
-
-CAP(12, 45.4, 50.35);
-IN('#pie', 45.5, {s:0.5, y:0, r:-60, d:0.7});
-IN('#pie-label', 45.8, {s:0.6, y:0});
-const segs = [30, 22, 18, 16, 14];
-document.querySelectorAll('.seg').forEach((el,i) => {
-  tl.to(el, {attr:{'stroke-dasharray': segs[i]-0.6 + ' 100'}, duration:0.45, ease:'power2.out'}, 46.0 + i*0.35);
+// ---------------------------------------------------------------- timeline
+const tl = gsap.timeline({paused:true, defaults:{ease:'power3.out'}});
+const IN = (sel, at, o={}) => tl.fromTo(sel,
+  {autoAlpha:0, y:o.y ?? 30, x:o.x ?? 0, scale:o.s ?? 0.85, rotation:o.r ?? 0},
+  {autoAlpha:1, y:0, x:0, scale:1, rotation:0, duration:o.d ?? 0.5, ease:o.e ?? 'back.out(1.8)', stagger:o.st ?? 0}, at);
+const OUT = (sel, at, o={}) => tl.to(sel, {autoAlpha:0, y:o.y ?? 0, scale:o.s ?? 0.92, duration:o.d ?? 0.3, ease:'power2.in', stagger:o.st ?? 0}, at);
+const pulse = (sel, at, s=1.08) => tl.to(sel, {scale:s, duration:0.12, yoyo:true, repeat:1, ease:'power1.inOut'}, at);
+const face = (scope, k, at) => { ['happy','neutral','worried'].forEach(f => tl.to(`${scope} .fw-${f}`, {opacity: f===k?1:0, duration:0.2}, at)); };
+const wordT = {}; // start time of each word, for syncing visuals
+LINES.forEach((L, i) => {
+  const words = document.querySelectorAll(`#say${i} .w`);
+  const n = words.length, span = Math.min(n * 0.26, (L[1]-L[0]) * 0.62), gap = n > 1 ? span / (n-1) : 0;
+  tl.set(`#say${i}`, {autoAlpha:1}, L[0]);
+  tl.fromTo(words, {opacity:0, y:16}, {opacity:1, y:0, duration:0.18, ease:'power2.out', stagger:gap}, L[0]);
+  tl.to(`#say${i}`, {autoAlpha:0, duration:0.22, ease:'power2.in'}, L[1] - 0.22);
+  wordT[i] = k => L[0] + k * gap;
 });
-IN('#faraid', 47.9, {s:0.6, y:20});
-IN('#s4b-note', 48.3, {y:10, s:1});
-tl.to('#pie', {rotation:10, duration:2, ease:'sine.inOut'}, 48.0);
-OUT('#pie,#pie-label,#faraid,#s4b-note', 50.25, {s:0.85, st:0.03});
-
-CAP(13, 50.4, 54.45);
-IN('#s4c-head', 50.45, {y:30, s:1});
-IN('#doc', 50.55, {y:120, s:0.9, r:-4, d:0.6, e:'power3.out'});
-tl.fromTo('#stamp', {autoAlpha:0, scale:2.6, rotation:-30}, {autoAlpha:1, scale:1, rotation:-12, duration:0.3, ease:'power4.in'}, 51.4);
-tl.to('#doc', {y:8, duration:0.08, yoyo:true, repeat:1}, 51.7);
-IN('#s4c-sub', 52.0, {y:20, s:1});
-OUT('#s4c-head,#doc,#stamp,#s4c-sub', 54.3, {st:0.03});
-
-// ===== S5 REALITI (54.5 - 68.8) =====
-CAP(14, 54.7, 56.95);
-IN('#family5', 54.75, {y:60, s:0.9});
-IN('#q5', 55.3, {s:0.2, r:-30, y:0, e:'back.out(2.5)'});
-tl.to('#q5', {y:-16, rotation:8, duration:1.2, yoyo:true, repeat:9, ease:'sine.inOut'}, 55.9);
-CAP(15, 57.0, 60.0);
-IN('#q1', 57.05, {x:-100, y:0, s:1, e:'power3.out'});
-CAP(16, 60.0, 63.0);
-IN('#q2', 60.05, {x:-100, y:0, s:1, e:'power3.out'});
-CAP(17, 63.0, 66.0);
-IN('#q3', 63.05, {x:-100, y:0, s:1, e:'power3.out'});
-capOff(65.9);
-OUT('#q1,#q2,#q3', 65.9, {st:0.05});
-tl.to('#q5', {autoAlpha:0, y:120, rotation:40, duration:0.4, ease:'power2.in'}, 65.95);
-tl.to('#family5', {y:30, scale:0.92, duration:0.6}, 66.1);
-IN('#s5-big .k', 66.25, {y:20, s:1});
-IN('#s5-big .m', 66.5, {y:30, s:1});
-IN('#s5-big .z', 66.85, {s:1.5, y:0, e:'back.out(2)'});
-tl.to('#s5-big', {autoAlpha:1, duration:0.01}, 66.2);
-pulse('#s5-big .z', 67.8, 1.04);
-OUT('#family5,#s5-big', 68.6, {st:0.04});
-
-// ===== S6 CTA (68.8 - 82) =====
-IN('#hour', 68.9, {s:0.5, y:0});
-tl.to('#hour', {rotation:180, duration:0.8, ease:'power3.inOut'}, 69.6);
-IN('#k1 .a:first-child', 69.0, {y:30, s:1});
-IN('#k1 .b', 69.3, {s:1.4, y:0, e:'back.out(2)'});
-IN('#k1 .a:last-child', 69.65, {y:30, s:1});
-tl.to('#k1', {autoAlpha:1, duration:0.01}, 69.0);
-OUT('#k1', 71.35, {y:-30});
-tl.to('#k2', {autoAlpha:1, duration:0.01}, 71.5);
-IN('#k2 .a', 71.5, {y:30, s:1});
-IN('#k2 .b', 71.75, {s:0.6, y:0, e:'back.out(2.2)'});
-tl.to('#swash2', {strokeDashoffset:0, duration:0.6, ease:'power2.inOut'}, 72.3);
-tl.to('#hour', {rotation:360, duration:0.8, ease:'power3.inOut'}, 72.0);
-OUT('#k2,#hour', 73.75, {y:-30});
-tl.to('#k2-swash', {autoAlpha:0, duration:0.3}, 73.75);
-capOn(73.9);
-CAP(18, 73.95, 77.1);
-['#c1','#c2','#c3'].forEach((s,i) => IN(s, 74.0 + i*0.8, {x:-120, y:0, s:1, e:'back.out(1.4)'}));
-capOff(77.0);
-
-// end card
-tl.fromTo('#end', {autoAlpha:1, yPercent:100}, {autoAlpha:1, yPercent:0, duration:0.75, ease:'power4.inOut'}, 77.1);
-IN('#e-kick', 77.7, {y:20, s:1});
-IN('#e-mark', 77.8, {s:0.3, r:-90, y:0, d:0.7, e:'back.out(1.8)'});
-IN('#e-name', 78.1, {y:40, s:1});
-tl.to('#e-line', {scaleX:1, duration:0.5, ease:'power2.out'}, 78.35);
-IN('#e-tag', 78.5, {y:20, s:1});
-IN('#e-sub', 78.8, {y:20, s:1});
-IN('#e-follow', 79.2, {s:0.4, y:0, e:'back.out(2.5)'});
-tl.to('#e-follow', {scale:1.07, duration:0.4, yoyo:true, repeat:3, ease:'sine.inOut'}, 79.9);
-IN('#e-next', 79.6, {y:60, s:1});
+const KICK = [[1,0.1,10.0],[2,10.2,21.1],[3,21.2,40.3],[4,40.4,54.3],[5,54.4,68.4],[6,68.5,DUR]];
+KICK.forEach(([k,a,b]) => { IN('#k'+k, a, {y:-10, s:1, d:0.4}); if (b < DUR) OUT('#k'+k, b - 0.2); });
+// odometer roll
+function odoTo(sel, value, at, dur=0.9){
+  const digits = String(value).padStart(6,'0').split('').map(Number);
+  document.querySelectorAll(sel + ' .strip').forEach((s,i) => tl.to(s, {y:-digits[i]*92, duration:dur, ease:'power3.inOut'}, at + i*0.04));
+}
+gsap.set("#odo1 .strip", {y:0});
 tl.set({}, {}, DUR);
+tl.fromTo('#glow', {scale:0.9}, {scale:1.15, duration:DUR/2, yoyo:true, repeat:1, ease:'sine.inOut'}, 0);
+
+// ===== S1 (0 - 10) =====
+IN('#odo1', 1.8, {y:20, s:0.95});
+const w1 = wordT[1];
+[['#as1',450000],['#as2',530000],['#as3',580000],['#as4',700000]].forEach(([s,v],i) => {
+  const at = w1(4 + i);
+  IN(s, at, {y:40, s:0.5});
+  odoTo('#odo1', v, at + 0.05);
+});
+IN('#odo1n', 3.2, {y:8, s:1});
+IN('#me1', 2.2, {y:40, s:1});
+IN('#me1l', 2.4, {y:10, s:1});
+const w2 = wordT[2];
+tl.to('#as1,#as2,#as3,#as4,#odo1', {filter:'grayscale(1)', opacity:0.45, duration:0.6}, w2(8));
+face('#me1p', 'neutral', w2(8));
+tl.to('#me1', {opacity:0.35, filter:'grayscale(1)', duration:0.8}, w2(9));
+OUT('#me1l', w2(9)); IN('#me1l2', w2(9) + 0.2, {y:10, s:1});
+IN('#q1', w2(10) + 0.1, {s:0.2, y:0, r:-30, e:'back.out(2.4)'});
+tl.to('#q1', {rotation:8, duration:0.6, yoyo:true, repeat:3, ease:'sine.inOut'}, w2(10) + 0.7);
+OUT('#as1,#as2,#as3,#as4,#odo1,#odo1n,#me1,#me1l2,#q1', 9.85, {st:0.02});
+
+// ===== S2 (10.2 - 21) =====
+IN('#box', 10.4, {s:0.8, y:20});
+['#mi1','#mi2','#mi3','#mi4'].forEach((s,i) => IN(s, 10.6 + i*0.12, {s:0.4}));
+const slots = [370, 490, 610, 730], cxs = [180, 420, 660, 900];
+['#mi1','#mi2','#mi3','#mi4'].forEach((s,i) => {
+  const at = wordT[3](6) + i*0.22;
+  tl.to(s, {x:slots[i]-cxs[i], y:790-1015, scale:0.5, duration:0.55, ease:'power2.inOut'}, at);
+  pulse('#box', at + 0.5, 1.04);
+});
+IN('#n2', 11.2, {y:8, s:1});
+const w4 = wordT[4];
+IN('#ck1', w4(0), {x:-60, y:0, s:1}); IN('#ck2', w4(3), {x:-60, y:0, s:1}); IN('#ck3', w4(6), {x:-60, y:0, s:1});
+[1,2,3].forEach(i => tl.fromTo(`#ck${i} .ck`, {scale:0}, {scale:1, duration:0.35, ease:'back.out(3)'}, w4(i*3-1) + 0.1));
+OUT('#ck1,#ck2,#ck3', 17.1, {st:0.04});
+IN('#fam2', 17.4, {y:60, s:1, d:0.6, e:'power3.out'});
+const w5 = wordT[5];
+tl.fromTo('#lock', {autoAlpha:0, y:-260, rotation:-20}, {autoAlpha:1, y:0, rotation:0, duration:0.45, ease:'bounce.out'}, w5(2));
+tl.to('#box,#mi1,#mi2,#mi3,#mi4', {filter:'grayscale(.8)', duration:0.5}, w5(2));
+tl.fromTo('#tag2', {autoAlpha:0, scale:2.2, rotation:-12}, {autoAlpha:1, scale:1, rotation:-4, duration:0.3, ease:'power4.in'}, w5(5));
+tl.to('#lock', {rotation:8, duration:0.07, yoyo:true, repeat:5, ease:'none'}, w5(2) + 0.6);
+OUT('#box,#mi1,#mi2,#mi3,#mi4,#lock,#tag2,#fam2,#n2', 20.9, {st:0.02});
+
+// ===== S3 (21.2 - 40.3) =====
+['#st1','#st2','#st3','#st4'].forEach((s,i) => {
+  const at = 24.0 + i*4;
+  IN(s, at, {x:80, y:0, s:1, e:'power3.out'});
+  tl.fromTo(s+' .ck', {scale:0}, {scale:1, duration:0.35, ease:'back.out(3)'}, at + 2.6);
+  tl.fromTo(s, {borderLeft:'0px solid #1F8A6B'}, {borderLeft:'10px solid #1F8A6B', duration:0.3}, at + 0.2);
+  if (i > 0) tl.to(['#st1','#st2','#st3','#st4'][i-1], {opacity:0.6, duration:0.3}, at);
+});
+IN('#n3', 33, {y:8, s:1});
+tl.to('#st1,#st2,#st3', {opacity:1, duration:0.3}, 38.6);
+IN('#arr3', 38.7, {y:-20, s:1});
+IN('#baki', 39.0, {s:0.6, y:0});
+pulse('#baki', 39.6, 1.06);
+OUT('#st1,#st2,#st3,#st4,#arr3,#baki,#n3', 40.1, {st:0.02});
+
+// ===== S4 (40.4 - 54.3) =====
+IN('#dead', 40.6, {y:20, s:1});
+IN('#deadl', 40.8, {y:8, s:1});
+tl.to('.ln', {strokeDashoffset:0, duration:1.0, ease:'power2.inOut'}, 41.2);
+['#hr1','#hr2','#hr3','#hr4','#hr5'].forEach((s,i) => IN(s, 41.6 + i*0.3, {y:50, s:1}));
+IN('#hl', 42.2, {y:10, s:1});
+OUT('#dead,#deadl,#hr1,#hr2,#hr3,#hr4,#hr5,#hl', 45.0, {st:0.02});
+tl.to('#lines4', {autoAlpha:0, duration:0.3}, 45.0);
+['#fr1','#fr2','#fr3','#fr4','#fr5'].forEach((s,i) => IN(s, 45.3 + i*0.25, {x:-60, y:0, s:1, e:'power3.out'}));
+IN('#bar4', 46.6, {y:10, s:1});
+tl.to('#bar4 i', {scaleX:1, duration:0.45, stagger:0.3, ease:'power2.out'}, 47.0);
+IN('#n4', 47.6, {y:8, s:1});
+OUT('#fr1,#fr2,#fr3,#fr4,#fr5,#bar4,#n4', 49.8, {st:0.02});
+IN('#doc4', 50.1, {y:80, s:0.9, e:'power3.out', d:0.6});
+tl.fromTo('#seal4', {autoAlpha:0, scale:2.4, rotation:-40}, {autoAlpha:1, scale:1, rotation:0, duration:0.3, ease:'power4.in'}, wordT[13](5));
+IN('#doc4l', wordT[13](6), {y:10, s:1});
+OUT('#doc4,#seal4,#doc4l', 54.1, {st:0.03});
+
+// ===== S5 (54.4 - 68.4) =====
+IN('#fam5', 54.6, {y:60, s:1, d:0.6, e:'power3.out'});
+IN('#odo5', 56.2, {y:20, s:0.95});
+tl.fromTo('#odo5 .d', {rotationX:90}, {rotationX:0, duration:0.4, stagger:0.06}, 56.3);
+OUT('#odo5', 59.3);
+IN('#fold5', 59.6, {y:30, s:0.7});
+IN('#fold5q', 60.3, {s:0.2, y:0, r:-30, e:'back.out(2.4)'});
+OUT('#fold5,#fold5q', 62.3);
+IN('#qb1', 62.7, {s:0.2, y:20, e:'back.out(2.4)'});
+IN('#qb2', 63.0, {s:0.2, y:20, e:'back.out(2.4)'});
+IN('#qb3', 63.3, {s:0.2, y:20, e:'back.out(2.4)'});
+tl.to('#qb1,#qb2,#qb3', {y:-10, duration:0.6, yoyo:true, repeat:2, ease:'sine.inOut', stagger:0.15}, 63.8);
+OUT('#qb1,#qb2,#qb3', 65.3);
+tl.fromTo('#pile5', {autoAlpha:0, y:-300}, {autoAlpha:1, y:0, duration:0.55, ease:'bounce.out'}, 65.6);
+tl.fromTo('#tag5', {autoAlpha:0, scale:2.2, rotation:10}, {autoAlpha:1, scale:1, rotation:3, duration:0.3, ease:'power4.in'}, wordT[18](4));
+tl.to('#fam5', {y:14, scaleY:0.97, transformOrigin:'50% 100%', duration:0.3, yoyo:true, repeat:1}, 66.1);
+OUT('#fam5,#pile5,#tag5', 68.2, {st:0.03});
+
+// ===== S6 (68.5 - 82) =====
+IN('#ghost6', 68.7, {y:30, s:1});
+tl.to('#ghost6', {autoAlpha:0, duration:0.4}, 71.6);
+tl.fromTo('#live6', {autoAlpha:0, scale:0.9}, {autoAlpha:1, scale:1, duration:0.5, ease:'back.out(2)'}, 71.6);
+IN('#wife6', 72.1, {x:60, y:0, s:1});
+IN('#spark6,#spark6b', 72.4, {s:0, y:0, r:-90, st:0.15});
+tl.to('#spark6,#spark6b', {rotation:90, scale:1.2, duration:0.8, yoyo:true, repeat:2, ease:'sine.inOut'}, 72.9);
+const w21 = wordT[21];
+IN('#cl1', w21(0), {x:-80, y:0, s:1, e:'power3.out'});
+IN('#cl2', w21(2), {x:-80, y:0, s:1, e:'power3.out'});
+IN('#cl3', w21(5), {x:-80, y:0, s:1, e:'power3.out'});
+OUT('#cl1,#cl2,#cl3,#live6,#wife6,#spark6,#spark6b', 77.6, {st:0.02});
+IN('#fam6', 77.9, {y:60, s:1, d:0.6, e:'power3.out'});
+IN('#next6', 78.6, {y:30, s:1});
+IN('#btn6', 79.3, {s:0.4, y:0, e:'back.out(2.5)'});
+tl.to('#btn6', {scale:1.07, duration:0.4, yoyo:true, repeat:3, ease:'sine.inOut'}, 80.0);
 
 // public API ---------------------------------------------------------
-window.seek = (t) => { tl.seek(Math.min(t, DUR), false); };
+window.seek = t => { tl.seek(Math.min(t, DUR), false); };
 window.ready = document.fonts.ready.then(() => true);
-// live preview when opened normally (append ?render to disable)
 if (!location.search.includes('render')) {
   document.fonts.ready.then(() => {
-    const fit = () => { const s = Math.min(innerWidth/1080, innerHeight/1920);
-      const c = document.getElementById('canvas'); c.style.transformOrigin='0 0';
-      c.style.transform = `translate(${(innerWidth-1080*s)/2}px,0) scale(${s})`; };
-    fit(); addEventListener('resize', fit);
-    document.body.style.overflow='hidden';
+    const fit = () => { const s = Math.min(innerWidth/1080, innerHeight/1920); const c = document.getElementById('canvas');
+      c.style.transformOrigin='0 0'; c.style.transform = `translate(${(innerWidth-1080*s)/2}px,0) scale(${s})`; };
+    fit(); addEventListener('resize', fit); document.body.style.overflow='hidden';
     const t0 = performance.now();
-    const loop = () => { tl.seek(((performance.now()-t0)/1000) % DUR, false); requestAnimationFrame(loop); };
-    loop();
+    const loop = () => { tl.seek(((performance.now()-t0)/1000) % DUR, false); requestAnimationFrame(loop); }; loop();
   });
 }
 </script>

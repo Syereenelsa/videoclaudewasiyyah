@@ -12,8 +12,12 @@ Topik: *Apa Sebenarnya Berlaku Kepada Harta Kita Apabila Meninggal Dunia?*
 | 5 Realiti | 54.5–68.8 s | 3 soalan kepada penonton, "jangan bebankan keluarga" |
 | 6 CTA | 68.8–82 s | Bermula ketika masih hidup, 3 langkah, kad akhir Elsa Advisor + teaser Hari 02 |
 
+## Versi
+- **v2 (semasa) – `index.html`**: gaya "explainer monospace" — latar putih kelabu, fon JetBrains Mono, ayat keluar perkataan demi perkataan dengan kata kunci berwarna (emas/teal/merah), label `// 01 · BAHAGIAN`, odometer RM, karakter kartun flat dengan ekspresi muka, senarai bertanda ✓ dan bar bertindan.
+- **v1 – `v1-emerald.html`**: gaya kad emerald/burgundy dengan kapsyen bawah (`audio.py` kini ikut masa v2).
+
 ## Fail
-- `index.html` – keseluruhan animasi (HTML + GSAP). Buka terus dalam browser untuk preview berulang.
+- `index.html` – keseluruhan animasi (HTML + GSAP). Buka terus dalam browser untuk preview berulang. Teks skrip ada dalam senarai `LINES` (`{g:..}` emas, `{t:..}` teal, `{r:..}` merah).
 - `render.js` – render bingkai dengan Playwright → `renders/video_silent.mp4` (`node render.js 30 4`).
 - `audio.py` – muzik latar sintesis + SFX ikut babak → `renders/audio.wav`.
 - `snap.js` – ambil still pada saat tertentu untuk semakan (`node snap.js <dir> 5 12 30`).
@@ -22,7 +26,7 @@ Topik: *Apa Sebenarnya Berlaku Kepada Harta Kita Apabila Meninggal Dunia?*
 ```bash
 node render.js 30 4
 python3 audio.py
-ffmpeg -y -i renders/video_silent.mp4 -i renders/audio.wav -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart renders/FahamHarta_Hari01.mp4
+ffmpeg -y -i renders/video_silent.mp4 -i renders/audio.wav -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart renders/FahamHarta_Hari01_v2.mp4
 ```
-Tukar teks: edit `#cap1`–`#cap18` (kapsyen) dan elemen scene dalam `index.html`; masa setiap babak ada dalam blok `<script>`.
+Tukar teks: edit `LINES` dalam `index.html`; masa visual setiap babak ada dalam blok timeline di bawahnya.
 Voice-over belum dimasukkan — tiap kapsyen ikut skrip asal, jadi VO boleh dirakam ikut masa jadual di atas.

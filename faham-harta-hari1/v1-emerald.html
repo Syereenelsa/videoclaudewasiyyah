@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>Faham Harta Hari 1</title>
+<meta name="viewport" content="width=1080">
+<style>
+  :root{
+    --cream:#F6F0E3; --paper:#FFFBF3; --sand:#E9DFC9;
+    --emerald:#0F6B4F; --emerald2:#2E8B6A; --mint:#BFE3D3; --mintHi:#8FE3C0; --deep:#0A4A37;
+    --burgundy:#7A1F33; --rose:#B5576B; --gold:#D4A72C;
+    --char:#2B2B2B; --grey:#6E6A62;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#111;}
+  body{font-family:'Inter','Inter Display',system-ui,sans-serif;color:var(--char);}
+  #canvas{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--cream);}
+  .abs{position:absolute}
+  .h{opacity:0;visibility:hidden}
+  svg{display:block;overflow:visible}
+
+  /* background */
+  #bg-pattern{position:absolute;inset:-200px;opacity:.07;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%230F6B4F' stroke-width='3'%3E%3Crect x='35' y='35' width='50' height='50'/%3E%3Crect x='35' y='35' width='50' height='50' transform='rotate(45 60 60)'/%3E%3Ccircle cx='60' cy='60' r='9'/%3E%3C/g%3E%3C/svg%3E");}
+  .blob{position:absolute;border-radius:50%;filter:blur(90px);}
+  #blob1{width:700px;height:700px;background:#0F6B4F;opacity:.13;left:-260px;top:200px}
+  #blob2{width:640px;height:640px;background:#7A1F33;opacity:.09;right:-240px;top:1050px}
+
+  /* header */
+  #header{position:absolute;left:60px;right:60px;top:150px;height:90px;display:flex;align-items:center;gap:22px;z-index:3}
+  .pill-brand{background:var(--emerald);color:var(--cream);font-weight:800;font-size:34px;letter-spacing:2px;padding:14px 26px;border-radius:999px}
+  .head-sub{font-size:28px;font-weight:600;color:var(--grey);line-height:1.15}
+  .head-day{margin-left:auto;font-weight:800;font-size:30px;color:var(--burgundy);letter-spacing:1px}
+  #progress{position:absolute;left:60px;top:258px;width:960px;height:10px;border-radius:10px;background:#E5DCC8;z-index:3;overflow:hidden}
+  #progress-fill{width:100%;height:100%;background:linear-gradient(90deg,var(--emerald),var(--emerald2));transform-origin:left center;transform:scaleX(0);border-radius:10px}
+
+  #stage{position:absolute;left:0;top:300px;width:1080px;height:860px;z-index:2}
+  #dim{position:absolute;inset:0;background:#15201C;z-index:5}
+  #over{position:absolute;left:0;top:300px;width:1080px;height:860px;z-index:6}
+
+  /* captions */
+  #capcard{position:absolute;left:60px;top:1195px;width:960px;height:290px;background:var(--paper);border-radius:40px;
+    box-shadow:0 18px 50px rgba(43,43,43,.14);z-index:8;border:3px solid #EFE6D3}
+  #capcard::before{content:"";position:absolute;left:44px;top:-3px;width:120px;height:8px;border-radius:0 0 8px 8px;background:var(--emerald)}
+  .cap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px 54px;
+    font-size:52px;line-height:1.25;font-weight:600;color:var(--char);letter-spacing:-.3px}
+  .cap b{color:var(--emerald);font-weight:800}
+  .cap b.r{color:var(--burgundy)}
+  #footer{position:absolute;left:0;right:0;top:1515px;text-align:center;font-size:28px;font-weight:700;color:var(--grey);letter-spacing:3px;z-index:3}
+  #footer span{color:var(--emerald)}
+
+  /* generic cards */
+  .card{position:absolute;background:var(--paper);border-radius:36px;box-shadow:0 14px 36px rgba(43,43,43,.12);border:3px solid #EFE6D3}
+  .label{font-weight:800;font-size:40px;text-align:center;color:var(--char)}
+  .center{display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .note{position:absolute;left:0;right:0;text-align:center;font-size:26px;font-style:italic;color:var(--grey);font-weight:500}
+
+  /* S1 */
+  #s1-bay{left:0;right:0;top:330px;text-align:center;font-size:136px;font-weight:800;letter-spacing:-3px}
+  #s1-bay i{font-style:normal;color:var(--emerald)}
+  #s1-swash{left:300px;top:500px;width:480px;height:40px}
+  .acard{width:400px;height:350px;gap:18px}
+  #qmark{left:0;right:0;top:120px;text-align:center;font-size:520px;font-weight:800;color:var(--gold);line-height:1;text-shadow:0 20px 60px rgba(0,0,0,.4)}
+  #title{left:60px;right:60px;top:70px;text-align:center;color:var(--cream)}
+  .chip{display:inline-block;font-weight:800;font-size:34px;letter-spacing:4px;padding:12px 28px;border-radius:999px}
+  #title .chip{background:var(--gold);color:var(--char);margin-bottom:40px}
+  .tl{font-size:92px;font-weight:800;line-height:1.08;letter-spacing:-2px}
+  .tl.hi{color:var(--mintHi)}
+  .tl.sm{font-size:70px;color:#F3E9D2}
+
+  /* S2 */
+  #chest{left:290px;top:470px;width:500px;height:300px}
+  .chest-top{position:absolute;left:-18px;right:-18px;top:0;height:70px;background:var(--deep);border-radius:22px;border:5px solid var(--char)}
+  .chest-body{position:absolute;left:0;right:0;top:50px;bottom:0;background:linear-gradient(180deg,var(--emerald),#0C5A42);border-radius:0 0 28px 28px;border:5px solid var(--char);border-top:none}
+  .chest-plate{position:absolute;left:40px;right:40px;top:110px;height:110px;background:var(--paper);border:5px solid var(--char);border-radius:18px;
+    display:flex;align-items:center;justify-content:center;font-size:42px;font-weight:800;color:var(--emerald);letter-spacing:1px;white-space:nowrap}
+  .mini{width:180px;height:150px;top:70px}
+  .tick{display:flex;align-items:center;gap:18px;left:240px;width:600px;height:86px;padding:0 30px;font-size:40px;font-weight:700;border-radius:999px;background:var(--paper);box-shadow:0 10px 26px rgba(43,43,43,.1);border:3px solid #EFE6D3}
+  .tick .dot{width:52px;height:52px;border-radius:50%;background:var(--emerald);color:#fff;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:800;flex:none}
+  #family2{left:600px;top:420px;width:440px;height:350px}
+  #lock{left:470px;top:395px;width:140px;height:170px;z-index:3}
+  #s2-no{left:0;right:0;top:110px;text-align:center}
+  #s2-no .big{font-size:66px;font-weight:800;color:var(--burgundy);letter-spacing:-1px;line-height:1.1}
+  #s2-no .chip{background:var(--burgundy);color:var(--cream);font-size:28px;margin-bottom:22px}
+
+  /* S3 */
+  #s3-head{left:0;right:0;top:20px;text-align:center}
+  .kicker{font-size:32px;font-weight:800;letter-spacing:5px;color:var(--emerald)}
+  .htitle{font-size:66px;font-weight:800;letter-spacing:-1.5px;margin-top:8px}
+  .htitle em{font-style:normal;color:var(--burgundy)}
+  #s3-line{left:136px;top:262px;width:8px;height:495px;background:var(--emerald);border-radius:8px;transform-origin:top center;transform:scaleY(0)}
+  .row{left:60px;width:960px;height:145px;display:flex;align-items:center;gap:26px;padding:0 30px 0 28px;
+    background:var(--paper);border-radius:34px;border:4px solid var(--emerald);box-shadow:0 12px 30px rgba(43,43,43,.1)}
+  .num{width:100px;height:100px;border-radius:50%;background:var(--emerald);color:var(--cream);font-size:52px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none;border:6px solid var(--paper);box-shadow:0 0 0 4px var(--emerald)}
+  .row svg{width:110px;height:110px;flex:none}
+  .rt{font-size:44px;font-weight:800;line-height:1.1}
+  .rs{font-size:30px;font-weight:500;color:var(--grey);margin-top:6px}
+
+  /* S4 */
+  .node{width:230px;height:230px;border-radius:50%;background:var(--paper);border:5px solid var(--emerald);box-shadow:0 12px 30px rgba(43,43,43,.12);display:flex;align-items:flex-end;justify-content:center;overflow:hidden;gap:2px}
+  .nlabel{position:absolute;width:300px;text-align:center;font-size:36px;font-weight:800;color:var(--char)}
+  .nlabel span{background:var(--emerald);color:var(--cream);padding:8px 22px;border-radius:999px;font-size:32px}
+  #n-dead{left:425px;top:20px;border-color:#9A958B;filter:grayscale(1)}
+  #pie{left:310px;top:40px;width:460px;height:460px}
+  #pie-label{left:310px;top:40px;width:460px;height:460px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  #pie-label .a{font-size:30px;font-weight:700;color:var(--grey);letter-spacing:3px}
+  #pie-label .b{font-size:44px;font-weight:800;color:var(--emerald);line-height:1}
+  #faraid{left:0;right:0;top:560px;text-align:center}
+  #faraid .chip{background:var(--emerald);color:var(--cream);font-size:50px;letter-spacing:3px;padding:18px 44px}
+  #doc{left:340px;top:140px;width:400px;height:480px}
+  #stamp{left:560px;top:420px;width:250px;height:250px}
+  #s4c-head{left:0;right:0;top:20px;text-align:center}
+  #s4c-sub{left:0;right:0;top:665px;text-align:center;font-size:40px;font-weight:700;color:var(--char)}
+  #s4c-sub b{color:var(--emerald)}
+
+  /* S5 */
+  #family5{left:330px;top:20px;width:420px;height:290px}
+  #q5{left:720px;top:-30px;font-size:210px;font-weight:800;color:var(--burgundy);line-height:1}
+  .qcard{left:60px;width:960px;height:138px;display:flex;align-items:center;gap:28px;padding:0 36px;background:var(--paper);border-radius:34px;border:3px solid #EFE6D3;box-shadow:0 12px 30px rgba(43,43,43,.1)}
+  .qicon{width:92px;height:92px;border-radius:26px;background:var(--burgundy);display:flex;align-items:center;justify-content:center;flex:none}
+  .qicon svg{width:58px;height:58px}
+  .qt{font-size:42px;font-weight:700;line-height:1.15}
+  #s5-big{left:40px;right:40px;top:380px;text-align:center}
+  #s5-big .k{font-size:40px;font-weight:800;letter-spacing:8px;color:var(--burgundy)}
+  #s5-big .m{font-size:54px;font-weight:700;margin:18px 0 14px;line-height:1.15}
+  #s5-big .z{font-size:92px;font-weight:800;color:var(--burgundy);letter-spacing:-2px;line-height:1.02}
+
+  /* S6 */
+  #hour{left:450px;top:20px;width:180px;height:240px}
+  .kt{left:0;right:0;text-align:center}
+  .kt .a{font-size:64px;font-weight:700;line-height:1.15}
+  .kt .b{font-size:108px;font-weight:800;letter-spacing:-3px;line-height:1.05}
+  #k1{top:320px} #k1 .b{color:var(--burgundy)}
+  #k2{top:340px} #k2 .b{color:var(--emerald);font-size:124px}
+  #k2-swash{left:260px;top:610px;width:560px;height:44px}
+  .chk{left:150px;width:780px;height:120px;display:flex;align-items:center;gap:30px;padding:0 40px;background:var(--emerald);color:var(--cream);border-radius:999px;font-size:50px;font-weight:800;box-shadow:0 16px 36px rgba(15,107,79,.3)}
+  .chk .c{width:70px;height:70px;border-radius:50%;background:var(--gold);color:var(--char);display:flex;align-items:center;justify-content:center;font-size:44px;flex:none}
+
+  /* end card */
+  #end{position:absolute;inset:0;z-index:9;background:radial-gradient(120% 70% at 50% 30%,#13805F 0%,#0B4F3B 55%,#083829 100%);color:var(--cream)}
+  #end-pattern{position:absolute;inset:0;opacity:.08;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23F6F0E3' stroke-width='3'%3E%3Crect x='35' y='35' width='50' height='50'/%3E%3Crect x='35' y='35' width='50' height='50' transform='rotate(45 60 60)'/%3E%3Ccircle cx='60' cy='60' r='9'/%3E%3C/g%3E%3C/svg%3E")}
+  #e-mark{left:420px;top:330px;width:240px;height:240px;border-radius:50%;border:6px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:104px;font-weight:800;color:var(--gold);letter-spacing:-4px}
+  #e-name{left:0;right:0;top:620px;text-align:center;font-size:104px;font-weight:800;letter-spacing:-3px}
+  #e-line{left:390px;top:760px;width:300px;height:6px;background:var(--gold);border-radius:6px;transform-origin:center;transform:scaleX(0)}
+  #e-tag{left:0;right:0;top:800px;text-align:center;font-size:46px;font-weight:800;letter-spacing:6px;color:var(--gold)}
+  #e-sub{left:120px;right:120px;top:900px;text-align:center;font-size:40px;font-weight:500;line-height:1.3;color:#E8F2EC}
+  #e-follow{left:330px;top:1040px;width:420px;height:116px;border-radius:999px;background:var(--gold);color:var(--char);display:flex;align-items:center;justify-content:center;font-size:48px;font-weight:800;letter-spacing:3px;box-shadow:0 16px 40px rgba(0,0,0,.3)}
+  #e-next{left:90px;top:1240px;width:900px;height:200px;border-radius:34px;background:rgba(246,240,227,.1);border:3px solid rgba(246,240,227,.25);padding:30px 40px}
+  #e-next .k{font-size:28px;font-weight:800;letter-spacing:5px;color:var(--gold)}
+  #e-next .t{font-size:42px;font-weight:700;line-height:1.2;margin-top:12px}
+</style>
+</head>
+<body>
+<!-- ============ SVG LIBRARY ============ -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="i-house" viewBox="0 0 200 180">
+      <rect x="132" y="28" width="20" height="40" fill="#2B2B2B"/>
+      <rect x="30" y="80" width="140" height="95" rx="6" fill="#FFF8EC" stroke="#2B2B2B" stroke-width="6"/>
+      <path d="M12 90 L100 16 L188 90 Z" fill="#7A1F33" stroke="#2B2B2B" stroke-width="6" stroke-linejoin="round"/>
+      <rect x="84" y="114" width="34" height="61" rx="4" fill="#0F6B4F" stroke="#2B2B2B" stroke-width="6"/>
+      <rect x="44" y="104" width="28" height="28" rx="3" fill="#BFE3D3" stroke="#2B2B2B" stroke-width="6"/>
+      <rect x="130" y="104" width="28" height="28" rx="3" fill="#BFE3D3" stroke="#2B2B2B" stroke-width="6"/>
+    </symbol>
+    <symbol id="i-car" viewBox="0 0 220 150">
+      <path d="M18 100 Q18 74 44 71 L64 42 Q71 32 84 32 L140 32 Q152 32 160 42 L182 69 Q206 73 206 100 L206 110 Q206 118 198 118 L26 118 Q18 118 18 110 Z" fill="#0F6B4F" stroke="#2B2B2B" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M76 69 L91 44 L114 44 L114 69 Z" fill="#BFE3D3" stroke="#2B2B2B" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M126 44 L147 44 L166 69 L126 69 Z" fill="#BFE3D3" stroke="#2B2B2B" stroke-width="5" stroke-linejoin="round"/>
+      <rect x="188" y="84" width="16" height="10" rx="3" fill="#D4A72C"/>
+      <circle cx="62" cy="118" r="21" fill="#2B2B2B"/><circle cx="62" cy="118" r="8" fill="#E9DFC9"/>
+      <circle cx="164" cy="118" r="21" fill="#2B2B2B"/><circle cx="164" cy="118" r="8" fill="#E9DFC9"/>
+    </symbol>
+    <symbol id="i-bank" viewBox="0 0 200 180">
+      <path d="M14 62 L100 14 L186 62 Z" fill="#0F6B4F" stroke="#2B2B2B" stroke-width="6" stroke-linejoin="round"/>
+      <circle cx="100" cy="45" r="12" fill="#D4A72C" stroke="#2B2B2B" stroke-width="4"/>
+      <rect x="24" y="62" width="152" height="16" fill="#E9DFC9" stroke="#2B2B2B" stroke-width="6"/>
+      <rect x="38" y="80" width="22" height="68" fill="#FFF8EC" stroke="#2B2B2B" stroke-width="5"/>
+      <rect x="72" y="80" width="22" height="68" fill="#FFF8EC" stroke="#2B2B2B" stroke-width="5"/>
+      <rect x="106" y="80" width="22" height="68" fill="#FFF8EC" stroke="#2B2B2B" stroke-width="5"/>
+      <rect x="140" y="80" width="22" height="68" fill="#FFF8EC" stroke="#2B2B2B" stroke-width="5"/>
+      <rect x="14" y="150" width="172" height="20" rx="3" fill="#E9DFC9" stroke="#2B2B2B" stroke-width="6"/>
+    </symbol>
+    <symbol id="i-invest" viewBox="0 0 200 180">
+      <rect x="26" y="112" width="34" height="58" rx="4" fill="#BFE3D3" stroke="#2B2B2B" stroke-width="6"/>
+      <rect x="74" y="86" width="34" height="84" rx="4" fill="#2E8B6A" stroke="#2B2B2B" stroke-width="6"/>
+      <rect x="122" y="56" width="34" height="114" rx="4" fill="#0F6B4F" stroke="#2B2B2B" stroke-width="6"/>
+      <path d="M22 92 L72 58 L104 70 L160 22" fill="none" stroke="#7A1F33" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M134 20 L164 18 L162 48" fill="none" stroke="#7A1F33" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="176" cy="140" r="20" fill="#D4A72C" stroke="#2B2B2B" stroke-width="5"/>
+      <text x="176" y="148" font-family="Inter" font-weight="800" font-size="20" text-anchor="middle" fill="#2B2B2B">RM</text>
+    </symbol>
+    <symbol id="i-lock" viewBox="0 0 140 170">
+      <path d="M38 80 L38 52 Q38 18 70 18 Q102 18 102 52 L102 80" fill="none" stroke="#2B2B2B" stroke-width="16" stroke-linecap="round"/>
+      <rect x="14" y="74" width="112" height="90" rx="18" fill="#D4A72C" stroke="#2B2B2B" stroke-width="6"/>
+      <circle cx="70" cy="110" r="13" fill="#2B2B2B"/><rect x="64" y="112" width="12" height="30" rx="5" fill="#2B2B2B"/>
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 160 160">
+      <rect x="22" y="18" width="96" height="124" rx="10" fill="#FFF8EC" stroke="#2B2B2B" stroke-width="6"/>
+      <rect x="48" y="10" width="44" height="18" rx="5" fill="#2B2B2B"/>
+      <path d="M40 52 H100 M40 74 H92 M40 96 H76" stroke="#6E6A62" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="108" cy="104" r="26" fill="#BFE3D3" stroke="#0F6B4F" stroke-width="9"/>
+      <path d="M127 123 L146 142" stroke="#0F6B4F" stroke-width="12" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-debt" viewBox="0 0 160 160">
+      <path d="M30 14 H100 L130 44 V146 H30 Z" fill="#FFF8EC" stroke="#2B2B2B" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M100 14 V44 H130" fill="#E9DFC9" stroke="#2B2B2B" stroke-width="6" stroke-linejoin="round"/>
+      <text x="80" y="92" font-family="Inter" font-weight="800" font-size="40" text-anchor="middle" fill="#7A1F33">RM</text>
+      <path d="M48 112 H112 M48 128 H96" stroke="#6E6A62" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="126" cy="128" r="22" fill="#7A1F33" stroke="#2B2B2B" stroke-width="5"/>
+      <path d="M126 116 V130 M126 138 V139" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-rings" viewBox="0 0 160 160">
+      <circle cx="60" cy="96" r="38" fill="none" stroke="#D4A72C" stroke-width="13"/>
+      <circle cx="102" cy="96" r="38" fill="none" stroke="#B88B16" stroke-width="13"/>
+      <path d="M48 40 L60 26 L72 40 L60 54 Z" fill="#BFE3D3" stroke="#2B2B2B" stroke-width="4" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-scroll" viewBox="0 0 160 160">
+      <rect x="28" y="14" width="96" height="130" rx="8" fill="#FFF8EC" stroke="#2B2B2B" stroke-width="6"/>
+      <path d="M46 44 H106 M46 64 H106 M46 84 H88" stroke="#6E6A62" stroke-width="6" stroke-linecap="round"/>
+      <path d="M100 116 L92 150 L108 140 L120 152 L118 116" fill="#7A1F33" stroke="#2B2B2B" stroke-width="4" stroke-linejoin="round"/>
+      <circle cx="108" cy="112" r="20" fill="#7A1F33" stroke="#2B2B2B" stroke-width="5"/>
+      <circle cx="108" cy="112" r="8" fill="#D4A72C"/>
+    </symbol>
+    <symbol id="i-doc" viewBox="0 0 400 480">
+      <path d="M30 20 H300 L370 90 V460 H30 Z" fill="#FFFBF3" stroke="#2B2B2B" stroke-width="8" stroke-linejoin="round"/>
+      <path d="M300 20 V90 H370" fill="#E9DFC9" stroke="#2B2B2B" stroke-width="8" stroke-linejoin="round"/>
+      <rect x="70" y="70" width="170" height="26" rx="8" fill="#0F6B4F"/>
+      <path d="M70 150 H330 M70 190 H330 M70 230 H300 M70 270 H330 M70 310 H240" stroke="#C9C0AE" stroke-width="12" stroke-linecap="round"/>
+      <path d="M70 400 Q100 370 120 400 T170 395" fill="none" stroke="#2B2B2B" stroke-width="6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-stamp" viewBox="0 0 250 250">
+      <circle cx="125" cy="125" r="112" fill="none" stroke="#7A1F33" stroke-width="12"/>
+      <circle cx="125" cy="125" r="88" fill="none" stroke="#7A1F33" stroke-width="5"/>
+      <text x="125" y="150" font-family="Inter" font-weight="800" font-size="76" text-anchor="middle" fill="#7A1F33" letter-spacing="4">SAH</text>
+      <text x="125" y="78" font-family="Inter" font-weight="800" font-size="20" text-anchor="middle" fill="#7A1F33" letter-spacing="3">PUSAKA</text>
+      <text x="125" y="192" font-family="Inter" font-weight="800" font-size="20" text-anchor="middle" fill="#7A1F33" letter-spacing="3">PENTADBIRAN</text>
+    </symbol>
+    <symbol id="i-list" viewBox="0 0 60 60"><path d="M10 14 H50 M10 30 H50 M10 46 H34" stroke="#fff" stroke-width="7" stroke-linecap="round"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 60 60"><path d="M6 16 Q6 10 12 10 H24 L30 16 H48 Q54 16 54 22 V46 Q54 52 48 52 H12 Q6 52 6 46 Z" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-who" viewBox="0 0 60 60"><circle cx="30" cy="20" r="11" fill="none" stroke="#fff" stroke-width="6"/><path d="M10 54 Q10 36 30 36 Q50 36 50 54" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/></symbol>
+    <symbol id="i-hour" viewBox="0 0 180 240">
+      <rect x="20" y="10" width="140" height="22" rx="8" fill="#7A1F33" stroke="#2B2B2B" stroke-width="5"/>
+      <rect x="20" y="208" width="140" height="22" rx="8" fill="#7A1F33" stroke="#2B2B2B" stroke-width="5"/>
+      <path d="M40 32 Q40 100 88 120 Q40 140 40 208 H140 Q140 140 92 120 Q140 100 140 32 Z" fill="#FFF8EC" stroke="#2B2B2B" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M58 60 Q90 70 122 60 Q115 98 90 112 Q65 98 58 60 Z" fill="#D4A72C"/>
+      <path d="M60 200 Q90 160 120 200 Z" fill="#D4A72C"/>
+    </symbol>
+    <!-- people (viewBox 100x200) -->
+    <symbol id="p-man" viewBox="0 0 100 200">
+      <path d="M16 200 L16 98 Q16 62 50 62 Q84 62 84 98 L84 200 Z" fill="#0F6B4F" stroke="#2B2B2B" stroke-width="5"/>
+      <path d="M50 62 L50 120" stroke="#0A4A37" stroke-width="5"/>
+      <circle cx="50" cy="34" r="22" fill="#E3B48C" stroke="#2B2B2B" stroke-width="5"/>
+      <path d="M28 28 Q30 8 50 9 Q70 8 72 28 Q62 18 50 20 Q38 18 28 28 Z" fill="#2B2B2B"/>
+    </symbol>
+    <symbol id="p-woman" viewBox="0 0 100 200">
+      <path d="M14 200 L16 100 Q18 64 50 64 Q82 64 84 100 L86 200 Z" fill="#B5576B" stroke="#2B2B2B" stroke-width="5"/>
+      <path d="M50 8 Q80 8 80 40 L84 92 Q50 108 16 92 L20 40 Q20 8 50 8 Z" fill="#7A1F33" stroke="#2B2B2B" stroke-width="5" stroke-linejoin="round"/>
+      <circle cx="50" cy="40" r="17" fill="#E3B48C" stroke="#2B2B2B" stroke-width="4"/>
+    </symbol>
+    <symbol id="p-boy" viewBox="0 0 100 200">
+      <path d="M18 200 L18 102 Q18 68 50 68 Q82 68 82 102 L82 200 Z" fill="#D4A72C" stroke="#2B2B2B" stroke-width="5"/>
+      <circle cx="50" cy="40" r="24" fill="#E3B48C" stroke="#2B2B2B" stroke-width="5"/>
+      <path d="M26 34 Q28 12 50 13 Q72 12 74 34 Q62 24 50 26 Q38 24 26 34 Z" fill="#2B2B2B"/>
+    </symbol>
+    <symbol id="p-girl" viewBox="0 0 100 200">
+      <path d="M16 200 L18 104 Q20 70 50 70 Q80 70 82 104 L84 200 Z" fill="#BFE3D3" stroke="#2B2B2B" stroke-width="5"/>
+      <path d="M50 12 Q80 12 80 44 L84 96 Q50 110 16 96 L20 44 Q20 12 50 12 Z" fill="#2E8B6A" stroke="#2B2B2B" stroke-width="5" stroke-linejoin="round"/>
+      <circle cx="50" cy="44" r="18" fill="#E3B48C" stroke="#2B2B2B" stroke-width="4"/>
+    </symbol>
+    <symbol id="p-elder" viewBox="0 0 100 200">
+      <path d="M16 200 L16 98 Q16 62 50 62 Q84 62 84 98 L84 200 Z" fill="#6E6A62" stroke="#2B2B2B" stroke-width="5"/>
+      <circle cx="50" cy="34" r="22" fill="#E3B48C" stroke="#2B2B2B" stroke-width="5"/>
+      <path d="M30 22 Q34 4 50 6 Q66 4 70 22 Z" fill="#FFFBF3" stroke="#2B2B2B" stroke-width="4"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div id="canvas">
+  <div id="bg-pattern"></div>
+  <div class="blob" id="blob1"></div>
+  <div class="blob" id="blob2"></div>
+
+  <div id="header">
+    <div class="pill-brand">FAHAM HARTA</div>
+    <div class="head-sub">1 Minit Ilmu<br>Aset &amp; Pusaka</div>
+    <div class="head-day">HARI 01 / 30</div>
+  </div>
+  <div id="progress"><div id="progress-fill"></div></div>
+
+  <!-- ================= STAGE ================= -->
+  <div id="stage">
+    <!-- S1 -->
+    <div id="s1-bay" class="abs h">Bayangkan<i>...</i></div>
+    <svg id="s1-swash" class="abs" viewBox="0 0 480 40"><path id="swash1" d="M10 28 Q120 6 240 20 T470 14" fill="none" stroke="#0F6B4F" stroke-width="12" stroke-linecap="round" stroke-dasharray="520" stroke-dashoffset="520"/></svg>
+
+    <div id="a1" class="card center acard h" style="left:100px;top:50px"><svg width="240" height="200"><use href="#i-house"/></svg><div class="label">Rumah</div></div>
+    <div id="a2" class="card center acard h" style="left:580px;top:50px"><svg width="250" height="180"><use href="#i-car"/></svg><div class="label">Kereta</div></div>
+    <div id="a3" class="card center acard h" style="left:100px;top:450px"><svg width="240" height="200"><use href="#i-bank"/></svg><div class="label">Simpanan Bank</div></div>
+    <div id="a4" class="card center acard h" style="left:580px;top:450px"><svg width="240" height="200"><use href="#i-invest"/></svg><div class="label">ASB &amp; Pelaburan</div></div>
+
+    <!-- S2 -->
+    <svg id="m1" class="abs mini h" style="left:80px"><use href="#i-house"/></svg>
+    <svg id="m2" class="abs mini h" style="left:320px"><use href="#i-car"/></svg>
+    <svg id="m3" class="abs mini h" style="left:580px"><use href="#i-bank"/></svg>
+    <svg id="m4" class="abs mini h" style="left:820px"><use href="#i-invest"/></svg>
+    <div id="chest" class="abs h">
+      <div class="chest-body"></div>
+      <div class="chest-top"></div>
+      <div class="chest-plate">HARTA PUSAKA</div>
+    </div>
+    <div id="s2-note" class="note h" style="top:805px">*tertakluk kepada hak pemilikan &amp; kepentingan pihak lain</div>
+    <div id="t1" class="abs tick h" style="top:60px"><div class="dot">✓</div>Rumah masih ada</div>
+    <div id="t2" class="abs tick h" style="top:170px"><div class="dot">✓</div>Kereta masih ada</div>
+    <div id="t3" class="abs tick h" style="top:280px"><div class="dot">✓</div>Duit simpanan masih ada</div>
+    <div id="family2" class="abs h" style="display:flex;align-items:flex-end;justify-content:center;gap:4px">
+      <svg width="120" height="240"><use href="#p-man"/></svg>
+      <svg width="116" height="232"><use href="#p-woman"/></svg>
+      <svg width="86" height="172"><use href="#p-boy"/></svg>
+      <svg width="82" height="164"><use href="#p-girl"/></svg>
+    </div>
+    <svg id="lock" class="abs h"><use href="#i-lock"/></svg>
+    <div id="s2-no" class="abs h"><div class="chip">BELUM BOLEH</div><div class="big">Tak boleh terus<br>ambil &amp; bahagi</div></div>
+
+    <!-- S3 -->
+    <div id="s3-head" class="abs h"><div class="kicker">SEBELUM PUSAKA DIAGIHKAN</div><div class="htitle"><em>4</em> Perkara Perlu Diselesaikan</div></div>
+    <div id="s3-line" class="abs"></div>
+    <div id="r1" class="abs row h" style="top:190px"><div class="num">1</div><svg><use href="#i-search"/></svg><div><div class="rt">Kenal pasti harta &amp; tanggungan</div><div class="rs">Senaraikan semua aset si mati</div></div></div>
+    <div id="r2" class="abs row h" style="top:355px"><div class="num">2</div><svg><use href="#i-debt"/></svg><div><div class="rt">Selesaikan hutang</div><div class="rs">Hutang &amp; tanggungan berkaitan</div></div></div>
+    <div id="r3" class="abs row h" style="top:520px"><div class="num">3</div><svg><use href="#i-rings"/></svg><div><div class="rt">Harta sepencarian</div><div class="rs">Uruskan tuntutan, jika berkenaan</div></div></div>
+    <div id="r4" class="abs row h" style="top:685px"><div class="num">4</div><svg><use href="#i-scroll"/></svg><div><div class="rt">Hibah &amp; wasiat yang sah</div><div class="rs">Dilaksanakan mengikut hukum syarak</div></div></div>
+
+    <!-- S4a tree -->
+    <svg id="tree-lines" class="abs" style="left:0;top:0" width="1080" height="860" viewBox="0 0 1080 860">
+      <path class="tline" d="M540 255 V360 H210 V445" fill="none" stroke="#0F6B4F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="600" stroke-dashoffset="600"/>
+      <path class="tline" d="M540 255 V445" fill="none" stroke="#0F6B4F" stroke-width="8" stroke-linecap="round" stroke-dasharray="600" stroke-dashoffset="600"/>
+      <path class="tline" d="M540 255 V360 H870 V445" fill="none" stroke="#0F6B4F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="600" stroke-dashoffset="600"/>
+    </svg>
+    <div id="n-dead" class="abs node h"><svg width="130" height="200" style="margin-bottom:-20px"><use href="#p-man"/></svg></div>
+    <div id="l-dead" class="abs nlabel h" style="left:390px;top:-34px"><span style="background:#6E6A62">Si Mati</span></div>
+    <div id="n1" class="abs node h" style="left:95px;top:440px"><svg width="120" height="200" style="margin-bottom:-24px"><use href="#p-woman"/></svg></div>
+    <div id="n2" class="abs node h" style="left:425px;top:440px"><svg width="90" height="160" style="margin-bottom:-14px"><use href="#p-boy"/></svg><svg width="86" height="150" style="margin-bottom:-14px"><use href="#p-girl"/></svg></div>
+    <div id="n3" class="abs node h" style="left:755px;top:440px"><svg width="96" height="170" style="margin-bottom:-18px"><use href="#p-elder"/></svg><svg width="94" height="166" style="margin-bottom:-18px"><use href="#p-woman"/></svg></div>
+    <div id="l1" class="abs nlabel h" style="left:60px;top:690px"><span>Pasangan</span></div>
+    <div id="l2" class="abs nlabel h" style="left:390px;top:690px"><span>Anak</span></div>
+    <div id="l3" class="abs nlabel h" style="left:720px;top:690px"><span>Ibu Bapa</span></div>
+    <div id="s4-note" class="note h" style="top:790px">*contoh sahaja — waris bergantung kepada keadaan keluarga</div>
+
+    <!-- S4b pie -->
+    <svg id="pie" class="abs h" viewBox="0 0 460 460">
+      <circle cx="230" cy="230" r="200" fill="#FFFBF3" stroke="#EFE6D3" stroke-width="6"/>
+      <g transform="rotate(-90 230 230)" fill="none" stroke-width="110">
+        <circle class="seg" cx="230" cy="230" r="150" stroke="#0F6B4F" pathLength="100" stroke-dasharray="0 100" stroke-dashoffset="0"/>
+        <circle class="seg" cx="230" cy="230" r="150" stroke="#2E8B6A" pathLength="100" stroke-dasharray="0 100" stroke-dashoffset="-30"/>
+        <circle class="seg" cx="230" cy="230" r="150" stroke="#6BB896" pathLength="100" stroke-dasharray="0 100" stroke-dashoffset="-52"/>
+        <circle class="seg" cx="230" cy="230" r="150" stroke="#D4A72C" pathLength="100" stroke-dasharray="0 100" stroke-dashoffset="-70"/>
+        <circle class="seg" cx="230" cy="230" r="150" stroke="#7A1F33" pathLength="100" stroke-dasharray="0 100" stroke-dashoffset="-86"/>
+      </g>
+      <circle cx="230" cy="230" r="95" fill="#FFFBF3" stroke="#EFE6D3" stroke-width="6"/>
+    </svg>
+    <div id="pie-label" class="abs h"><div class="a">BAKI</div><div class="b">HARTA</div></div>
+    <div id="faraid" class="abs h"><span class="chip">HUKUM FARAID</span></div>
+    <div id="s4b-note" class="note h" style="top:720px">*ilustrasi sahaja, bukan nisbah sebenar</div>
+
+    <!-- S4c admin -->
+    <div id="s4c-head" class="abs h"><div class="kicker">LANGKAH SETERUSNYA</div><div class="htitle">Pentadbiran <em>Pusaka</em></div></div>
+    <svg id="doc" class="abs h"><use href="#i-doc"/></svg>
+    <svg id="stamp" class="abs h"><use href="#i-stamp"/></svg>
+    <div id="s4c-sub" class="abs h">Melalui <b>saluran yang ditetapkan</b></div>
+
+    <!-- S5 -->
+    <div id="family5" class="abs h" style="display:flex;align-items:flex-end;justify-content:center;gap:4px">
+      <svg width="110" height="220"><use href="#p-man"/></svg>
+      <svg width="106" height="212"><use href="#p-woman"/></svg>
+      <svg width="78" height="156"><use href="#p-boy"/></svg>
+      <svg width="76" height="152"><use href="#p-girl"/></svg>
+    </div>
+    <div id="q5" class="abs h">?</div>
+    <div id="q1" class="abs qcard h" style="top:340px"><div class="qicon"><svg><use href="#i-list"/></svg></div><div class="qt">Keluarga tahu berapa banyak harta kita?</div></div>
+    <div id="q2" class="abs qcard h" style="top:500px"><div class="qicon"><svg><use href="#i-folder"/></svg></div><div class="qt">Di mana dokumen penting disimpan?</div></div>
+    <div id="q3" class="abs qcard h" style="top:660px"><div class="qicon"><svg><use href="#i-who"/></svg></div><div class="qt">Siapa yang akan menguruskannya?</div></div>
+    <div id="s5-big" class="abs h"><div class="k">JANGAN SAMPAI</div><div class="m">harta yang dikumpul bertahun-tahun</div><div class="z">MEMBEBANKAN<br>KELUARGA</div></div>
+
+    <!-- S6 -->
+    <svg id="hour" class="abs h"><use href="#i-hour"/></svg>
+    <div id="k1" class="abs kt h"><div class="a">Pengurusan harta</div><div class="b">BUKAN BERMULA</div><div class="a">selepas kematian.</div></div>
+    <div id="k2" class="abs kt h"><div class="a">Ia bermula ketika kita</div><div class="b">MASIH HIDUP</div></div>
+    <svg id="k2-swash" class="abs" viewBox="0 0 560 44"><path id="swash2" d="M10 30 Q140 6 280 22 T550 16" fill="none" stroke="#D4A72C" stroke-width="13" stroke-linecap="round" stroke-dasharray="600" stroke-dashoffset="600"/></svg>
+    <div id="c1" class="abs chk h" style="top:300px"><div class="c">✓</div>Kenali aset anda</div>
+    <div id="c2" class="abs chk h" style="top:450px"><div class="c">✓</div>Fahami hak waris</div>
+    <div id="c3" class="abs chk h" style="top:600px"><div class="c">✓</div>Rancang lebih awal</div>
+  </div>
+
+  <div id="footer">ELSA ADVISOR · <span>FAHAM ASET, RANCANG PUSAKA</span></div>
+
+  <div id="dim" class="h"></div>
+  <div id="over">
+    <div id="qmark" class="abs h">?</div>
+    <div id="title" class="abs h">
+      <div class="chip t0">HARI 01</div>
+      <div class="tl t1">APA SEBENARNYA</div>
+      <div class="tl t2">BERLAKU KEPADA</div>
+      <div class="tl hi t3">HARTA KITA</div>
+      <div class="tl sm t4">apabila meninggal dunia?</div>
+    </div>
+  </div>
+
+  <!-- captions -->
+  <div id="capcard" class="h">
+    <div id="cap1" class="cap h">Hari ini kita masih ada <b>rumah</b>, <b>kereta</b>, <b>simpanan bank</b>, <b>ASB</b> dan pelbagai aset lain.</div>
+    <div id="cap2" class="cap h">Tetapi, apa akan berlaku kepada semua harta ini apabila kita <b class="r">meninggal dunia</b>?</div>
+    <div id="cap3" class="cap h">Apabila seseorang meninggal dunia, harta yang ditinggalkan menjadi <b>harta pusaka</b>.</div>
+    <div id="cap4" class="cap h">Rumah masih ada. Kereta masih ada. Duit simpanan pun masih ada.</div>
+    <div id="cap5" class="cap h">Tetapi, waris <b class="r">tidak boleh</b> sewenang-wenangnya mengambil dan membahagikan harta tersebut.</div>
+    <div id="cap6" class="cap h">Sebelum harta pusaka boleh diagihkan, ada beberapa perkara yang perlu <b>diselesaikan</b>.</div>
+    <div id="cap7" class="cap h"><b>Pertama</b>, kenal pasti semua harta dan tanggungan si mati.</div>
+    <div id="cap8" class="cap h"><b>Kedua</b>, selesaikan hutang dan tanggungan yang berkaitan.</div>
+    <div id="cap9" class="cap h"><b>Ketiga</b>, uruskan tuntutan harta sepencarian, jika berkenaan.</div>
+    <div id="cap10" class="cap h"><b>Keempat</b>, laksanakan hibah atau wasiat yang sah mengikut hukum syarak.</div>
+    <div id="cap11" class="cap h">Selepas urusan ini diselesaikan, <b>waris yang berhak</b> perlu dikenal pasti.</div>
+    <div id="cap12" class="cap h">Bagi orang Islam, <b>baki harta pusaka</b> dibahagikan mengikut <b>hukum faraid</b>, tertakluk kepada hak setiap waris.</div>
+    <div id="cap13" class="cap h">Proses pentadbiran harta juga perlu melalui <b>saluran yang ditetapkan</b>.</div>
+    <div id="cap14" class="cap h">Persoalannya...</div>
+    <div id="cap15" class="cap h">Adakah keluarga kita tahu berapa banyak <b>harta yang kita ada</b>?</div>
+    <div id="cap16" class="cap h">Di mana <b>dokumen penting</b> kita disimpan?</div>
+    <div id="cap17" class="cap h">Siapa yang perlu <b>menguruskan</b> semua ini apabila kita sudah tiada?</div>
+    <div id="cap18" class="cap h">Kenali aset anda. Fahami hak waris. Rancang pengurusan harta <b>lebih awal</b>.</div>
+  </div>
+
+  <!-- end card -->
+  <div id="end" class="h">
+    <div id="end-pattern"></div>
+    <div class="abs" style="left:0;right:0;top:200px;text-align:center"><span id="e-kick" class="chip h" style="background:rgba(246,240,227,.14);color:#F6F0E3;font-size:30px">FAHAM HARTA · HARI 01</span></div>
+    <div id="e-mark" class="abs h">EA</div>
+    <div id="e-name" class="abs h">Elsa Advisor</div>
+    <div id="e-line" class="abs"></div>
+    <div id="e-tag" class="abs h">FAHAM ASET, RANCANG PUSAKA</div>
+    <div id="e-sub" class="abs h">Follow untuk ilmu pengurusan aset, hibah &amp; pusaka setiap hari.</div>
+    <div id="e-follow" class="abs h">+ FOLLOW</div>
+    <div id="e-next" class="abs h"><div class="k">ESOK · HARI 02</div><div class="t">5 Jenis Aset Yang Keluarga Perlu Urus Selepas Kematian</div></div>
+  </div>
+</div>
+
+<script src="vendor/gsap.min.js"></script>
+<script>
+const DUR = 82;
+const tl = gsap.timeline({paused:true, defaults:{ease:'power3.out'}});
+window.DUR = DUR;
+
+// wrap caption content so inline text flows as one block inside the flex box
+document.querySelectorAll('.cap').forEach(c => { c.innerHTML = '<span>' + c.innerHTML + '</span>'; });
+// helpers ------------------------------------------------------------
+const IN = (sel, at, o={}) => tl.fromTo(sel,
+  {autoAlpha:0, y:o.y ?? 40, x:o.x ?? 0, scale:o.s ?? 0.9, rotation:o.r ?? 0},
+  {autoAlpha:1, y:0, x:0, scale:1, rotation:0, duration:o.d ?? 0.55, ease:o.e ?? 'back.out(1.7)', stagger:o.st ?? 0}, at);
+const OUT = (sel, at, o={}) => tl.to(sel, {autoAlpha:0, y:o.y ?? -20, scale:o.s ?? 1, duration:o.d ?? 0.35, ease:'power2.in', stagger:o.st ?? 0}, at);
+const capOn = (at) => tl.to('#capcard', {autoAlpha:1, y:0, duration:0.4}, at);
+const capOff = (at) => tl.to('#capcard', {autoAlpha:0, y:30, duration:0.35, ease:'power2.in'}, at);
+function CAP(n, a, b){
+  tl.fromTo('#cap'+n, {autoAlpha:0, y:24}, {autoAlpha:1, y:0, duration:0.38, ease:'power2.out'}, a);
+  tl.to('#cap'+n, {autoAlpha:0, y:-18, duration:0.25, ease:'power2.in'}, b - 0.25);
+}
+const pulse = (sel, at, s=1.06) => tl.to(sel, {scale:s, duration:0.12, yoyo:true, repeat:1, ease:'power1.inOut'}, at);
+
+// global -------------------------------------------------------------
+gsap.set('#capcard', {y:30});
+tl.to('#progress-fill', {scaleX:1, duration:DUR, ease:'none'}, 0);
+tl.fromTo('#bg-pattern', {x:0, y:0}, {x:-120, y:-240, duration:DUR, ease:'none'}, 0);
+tl.fromTo('#blob1', {x:0, y:0}, {x:160, y:300, duration:DUR, ease:'sine.inOut'}, 0);
+tl.fromTo('#blob2', {x:0, y:0}, {x:-180, y:-380, duration:DUR, ease:'sine.inOut'}, 0);
+tl.fromTo('#header,#progress', {autoAlpha:0, y:-30}, {autoAlpha:1, y:0, duration:0.6}, 0.05);
+
+// ===== S1 HOOK (0 - 10.6) =====
+IN('#s1-bay', 0.15, {s:0.7, y:0, d:0.7});
+tl.to('#swash1', {strokeDashoffset:0, duration:0.7, ease:'power2.inOut'}, 0.7);
+OUT('#s1-bay', 1.85, {s:1.1});
+tl.to('#s1-swash', {autoAlpha:0, duration:0.3}, 1.85);
+
+capOn(2.0);
+CAP(1, 2.05, 6.0);
+['#a1','#a2','#a3','#a4'].forEach((s,i) => IN(s, 2.2 + i*0.8, {s:0.5, y:60}));
+// gentle float
+tl.to('#a1,#a4', {y:-10, duration:1.6, ease:'sine.inOut'}, 5.4);
+tl.to('#a2,#a3', {y:10, duration:1.6, ease:'sine.inOut'}, 5.4);
+
+// darken
+CAP(2, 6.05, 8.45);
+tl.fromTo('#dim', {autoAlpha:0}, {autoAlpha:0.86, duration:0.9, ease:'power2.inOut'}, 6.0);
+tl.to('#a1,#a2,#a3,#a4', {filter:'grayscale(1)', duration:0.9}, 6.0);
+IN('#qmark', 6.6, {s:0.2, y:0, r:-25, d:0.7, e:'back.out(2.2)'});
+tl.to('#qmark', {rotation:6, duration:0.9, yoyo:true, repeat:1, ease:'sine.inOut'}, 7.3);
+capOff(8.4);
+OUT('#qmark', 8.45, {s:2.2, y:0, d:0.4});
+tl.to('#title', {autoAlpha:1, duration:0.01}, 8.6);
+IN('#title .t0', 8.6, {y:20});
+IN('#title .t1', 8.8, {y:50, s:1});
+IN('#title .t2', 8.95, {y:50, s:1});
+IN('#title .t3', 9.1, {y:50, s:1.4, e:'back.out(2.5)'});
+IN('#title .t4', 9.35, {y:30, s:1});
+OUT('#title', 10.35, {y:-40});
+tl.to('#dim', {autoAlpha:0, duration:0.5, ease:'power2.inOut'}, 10.4);
+OUT('#a1,#a2,#a3,#a4', 10.3, {s:0.8, st:0.04});
+
+// ===== S2 HARTA PUSAKA (10.6 - 21.4) =====
+capOn(10.75);
+CAP(3, 10.8, 14.0);
+IN('#chest', 10.9, {s:0.6, y:80, d:0.6});
+['#m1','#m2','#m3','#m4'].forEach((s,i) => IN(s, 11.05 + i*0.12, {s:0.4, y:30}));
+const flyX = [450-80, 450-320, 450-580, 450-820];
+['#m1','#m2','#m3','#m4'].forEach((s,i) => {
+  const at = 12.3 + i*0.3;
+  tl.to(s, {keyframes:{x:[0, flyX[i]*0.5, flyX[i]], y:[0, -60, 400], scale:[1, 0.9, 0.3], easeEach:'none'}, duration:0.55, ease:'power1.in'}, at);
+  tl.to(s, {autoAlpha:0, duration:0.08}, at + 0.5);
+  pulse('#chest', at + 0.52, 1.05);
+});
+IN('#s2-note', 12.0, {y:10, s:1});
+
+CAP(4, 14.05, 17.45);
+IN('#t1', 14.15, {x:-60, y:0, s:1});
+IN('#t2', 15.05, {x:-60, y:0, s:1});
+IN('#t3', 15.95, {x:-60, y:0, s:1});
+OUT('#t1,#t2,#t3', 17.3, {st:0.06});
+
+CAP(5, 17.5, 21.3);
+tl.to('#chest', {x:-210, duration:0.6, ease:'power3.inOut'}, 17.55);
+tl.fromTo('#family2', {autoAlpha:0, x:300}, {autoAlpha:1, x:0, duration:0.7, ease:'power3.out'}, 17.7);
+tl.fromTo('#lock', {autoAlpha:0, x:-210, y:-420, rotation:-20}, {autoAlpha:1, x:-210, y:0, rotation:0, duration:0.45, ease:'bounce.out'}, 18.55);
+IN('#s2-no', 18.95, {s:0.8, y:20});
+tl.to('#lock', {rotation:8, duration:0.08, yoyo:true, repeat:5, ease:'none'}, 19.6);
+OUT('#chest,#lock,#family2,#s2-no,#s2-note', 21.1, {st:0.03});
+
+// ===== S3 4 PERKARA (21.4 - 40.5) =====
+CAP(6, 21.5, 24.15);
+IN('#s3-head', 21.55, {y:30, s:1});
+tl.to('#s3-line', {scaleY:0.0, duration:0.01}, 21.5);
+const rows = ['#r1','#r2','#r3','#r4'];
+rows.forEach((r,i) => {
+  const at = 24.2 + i*4;
+  IN(r, at, {x:120, y:0, s:1, d:0.6, e:'power3.out'});
+  tl.fromTo(r+' .num', {scale:0.3}, {scale:1, duration:0.5, ease:'back.out(3)'}, at + 0.1);
+  tl.to('#s3-line', {scaleY:Math.min(1, i/3), duration:0.6, ease:'power2.out'}, at);
+  if(i>0) tl.to(rows[i-1], {borderColor:'rgba(15,107,79,0)', opacity:0.62, duration:0.4}, at);
+  CAP(7+i, at, i<3 ? at+3.95 : 40.4);
+});
+tl.to('#r4', {borderColor:'rgba(15,107,79,0)', opacity:0.9, duration:0.3}, 39.4);
+tl.to(rows, {opacity:1, duration:0.3}, 39.4);
+pulse(rows, 39.5, 1.03);
+OUT('#s3-head,#r1,#r2,#r3,#r4', 40.25, {st:0.04});
+tl.to('#s3-line', {autoAlpha:0, duration:0.3}, 40.25);
+
+// ===== S4 WARIS & FARAID (40.5 - 54.5) =====
+CAP(11, 40.6, 45.35);
+IN('#n-dead', 40.7, {s:0.5, y:0});
+IN('#l-dead', 40.9, {y:10, s:1});
+tl.to('.tline', {strokeDashoffset:0, duration:0.8, ease:'power2.inOut', stagger:0.1}, 41.4);
+IN('#n1', 42.1, {s:0.4, y:0}); IN('#l1', 42.3, {y:10, s:1});
+IN('#n2', 42.5, {s:0.4, y:0}); IN('#l2', 42.7, {y:10, s:1});
+IN('#n3', 42.9, {s:0.4, y:0}); IN('#l3', 43.1, {y:10, s:1});
+IN('#s4-note', 43.4, {y:10, s:1});
+OUT('#n-dead,#l-dead,#n1,#n2,#n3,#l1,#l2,#l3,#s4-note', 45.2, {s:0.85, st:0.02});
+tl.to('#tree-lines', {autoAlpha:0, duration:0.3}, 45.2);
+
+CAP(12, 45.4, 50.35);
+IN('#pie', 45.5, {s:0.5, y:0, r:-60, d:0.7});
+IN('#pie-label', 45.8, {s:0.6, y:0});
+const segs = [30, 22, 18, 16, 14];
+document.querySelectorAll('.seg').forEach((el,i) => {
+  tl.to(el, {attr:{'stroke-dasharray': segs[i]-0.6 + ' 100'}, duration:0.45, ease:'power2.out'}, 46.0 + i*0.35);
+});
+IN('#faraid', 47.9, {s:0.6, y:20});
+IN('#s4b-note', 48.3, {y:10, s:1});
+tl.to('#pie', {rotation:10, duration:2, ease:'sine.inOut'}, 48.0);
+OUT('#pie,#pie-label,#faraid,#s4b-note', 50.25, {s:0.85, st:0.03});
+
+CAP(13, 50.4, 54.45);
+IN('#s4c-head', 50.45, {y:30, s:1});
+IN('#doc', 50.55, {y:120, s:0.9, r:-4, d:0.6, e:'power3.out'});
+tl.fromTo('#stamp', {autoAlpha:0, scale:2.6, rotation:-30}, {autoAlpha:1, scale:1, rotation:-12, duration:0.3, ease:'power4.in'}, 51.4);
+tl.to('#doc', {y:8, duration:0.08, yoyo:true, repeat:1}, 51.7);
+IN('#s4c-sub', 52.0, {y:20, s:1});
+OUT('#s4c-head,#doc,#stamp,#s4c-sub', 54.3, {st:0.03});
+
+// ===== S5 REALITI (54.5 - 68.8) =====
+CAP(14, 54.7, 56.95);
+IN('#family5', 54.75, {y:60, s:0.9});
+IN('#q5', 55.3, {s:0.2, r:-30, y:0, e:'back.out(2.5)'});
+tl.to('#q5', {y:-16, rotation:8, duration:1.2, yoyo:true, repeat:9, ease:'sine.inOut'}, 55.9);
+CAP(15, 57.0, 60.0);
+IN('#q1', 57.05, {x:-100, y:0, s:1, e:'power3.out'});
+CAP(16, 60.0, 63.0);
+IN('#q2', 60.05, {x:-100, y:0, s:1, e:'power3.out'});
+CAP(17, 63.0, 66.0);
+IN('#q3', 63.05, {x:-100, y:0, s:1, e:'power3.out'});
+capOff(65.9);
+OUT('#q1,#q2,#q3', 65.9, {st:0.05});
+tl.to('#q5', {autoAlpha:0, y:120, rotation:40, duration:0.4, ease:'power2.in'}, 65.95);
+tl.to('#family5', {y:30, scale:0.92, duration:0.6}, 66.1);
+IN('#s5-big .k', 66.25, {y:20, s:1});
+IN('#s5-big .m', 66.5, {y:30, s:1});
+IN('#s5-big .z', 66.85, {s:1.5, y:0, e:'back.out(2)'});
+tl.to('#s5-big', {autoAlpha:1, duration:0.01}, 66.2);
+pulse('#s5-big .z', 67.8, 1.04);
+OUT('#family5,#s5-big', 68.6, {st:0.04});
+
+// ===== S6 CTA (68.8 - 82) =====
+IN('#hour', 68.9, {s:0.5, y:0});
+tl.to('#hour', {rotation:180, duration:0.8, ease:'power3.inOut'}, 69.6);
+IN('#k1 .a:first-child', 69.0, {y:30, s:1});
+IN('#k1 .b', 69.3, {s:1.4, y:0, e:'back.out(2)'});
+IN('#k1 .a:last-child', 69.65, {y:30, s:1});
+tl.to('#k1', {autoAlpha:1, duration:0.01}, 69.0);
+OUT('#k1', 71.35, {y:-30});
+tl.to('#k2', {autoAlpha:1, duration:0.01}, 71.5);
+IN('#k2 .a', 71.5, {y:30, s:1});
+IN('#k2 .b', 71.75, {s:0.6, y:0, e:'back.out(2.2)'});
+tl.to('#swash2', {strokeDashoffset:0, duration:0.6, ease:'power2.inOut'}, 72.3);
+tl.to('#hour', {rotation:360, duration:0.8, ease:'power3.inOut'}, 72.0);
+OUT('#k2,#hour', 73.75, {y:-30});
+tl.to('#k2-swash', {autoAlpha:0, duration:0.3}, 73.75);
+capOn(73.9);
+CAP(18, 73.95, 77.1);
+['#c1','#c2','#c3'].forEach((s,i) => IN(s, 74.0 + i*0.8, {x:-120, y:0, s:1, e:'back.out(1.4)'}));
+capOff(77.0);
+
+// end card
+tl.fromTo('#end', {autoAlpha:1, yPercent:100}, {autoAlpha:1, yPercent:0, duration:0.75, ease:'power4.inOut'}, 77.1);
+IN('#e-kick', 77.7, {y:20, s:1});
+IN('#e-mark', 77.8, {s:0.3, r:-90, y:0, d:0.7, e:'back.out(1.8)'});
+IN('#e-name', 78.1, {y:40, s:1});
+tl.to('#e-line', {scaleX:1, duration:0.5, ease:'power2.out'}, 78.35);
+IN('#e-tag', 78.5, {y:20, s:1});
+IN('#e-sub', 78.8, {y:20, s:1});
+IN('#e-follow', 79.2, {s:0.4, y:0, e:'back.out(2.5)'});
+tl.to('#e-follow', {scale:1.07, duration:0.4, yoyo:true, repeat:3, ease:'sine.inOut'}, 79.9);
+IN('#e-next', 79.6, {y:60, s:1});
+tl.set({}, {}, DUR);
+
+// public API ---------------------------------------------------------
+window.seek = (t) => { tl.seek(Math.min(t, DUR), false); };
+window.ready = document.fonts.ready.then(() => true);
+// live preview when opened normally (append ?render to disable)
+if (!location.search.includes('render')) {
+  document.fonts.ready.then(() => {
+    const fit = () => { const s = Math.min(innerWidth/1080, innerHeight/1920);
+      const c = document.getElementById('canvas'); c.style.transformOrigin='0 0';
+      c.style.transform = `translate(${(innerWidth-1080*s)/2}px,0) scale(${s})`; };
+    fit(); addEventListener('resize', fit);
+    document.body.style.overflow='hidden';
+    const t0 = performance.now();
+    const loop = () => { tl.seek(((performance.now()-t0)/1000) % DUR, false); requestAnimationFrame(loop); };
+    loop();
+  });
+}
+</script>
+</body>
+</html>
