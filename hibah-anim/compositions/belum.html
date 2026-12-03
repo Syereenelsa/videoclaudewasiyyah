@@ -1,0 +1,50 @@
+<template>
+  <style>
+#belum{position:absolute;inset:0;pointer-events:none;font-family:'JetBrains Mono',monospace;color:#22304F}
+#belum .lbl{position:absolute;left:120px;width:768px;top:292px;text-align:center;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:28px;letter-spacing:.14em;color:#646E89}
+#belum .stg{position:absolute;left:120px;top:640px;width:768px;height:600px}
+#belum .ab{position:absolute}
+#belum .fig .flab{margin:8px auto 0;width:max-content;font-weight:800;font-size:28px;letter-spacing:.08em;color:#22304F;background:#fff;border-radius:999px;padding:3px 14px;box-shadow:0 4px 12px rgba(40,50,90,.12)}
+#belum .doc{background:#fff;border-radius:18px;box-shadow:0 18px 40px rgba(40,50,90,.16),0 2px 0 rgba(40,50,90,.06);overflow:hidden}
+#belum .doc .dh{color:#fff;font-weight:800;letter-spacing:.1em;text-align:center;padding:10px 0}
+#belum .doc .db{display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 14px 0}
+#belum .doc .db i{display:block;height:8px;border-radius:4px;background:#E3E6F0}
+#belum .doc .sig{width:84%;display:flex;justify-content:space-between;align-items:center;margin-top:4px}
+#belum .doc .seal{display:block;border-radius:50%;background:#F2B233;box-shadow:inset 0 0 0 4px #F8D27A}
+#belum .pill{border-radius:999px;padding:8px 22px;font-weight:800;letter-spacing:.06em;white-space:nowrap;box-shadow:0 8px 18px rgba(40,50,90,.14)}
+#belum .stamp{font-family:'JetBrains Mono',monospace;font-weight:800;letter-spacing:.06em;border:6px solid;border-radius:14px;padding:6px 22px;background:rgba(255,255,255,.88);white-space:nowrap;text-transform:uppercase}
+#belum .card{position:absolute;background:#fff;border-radius:22px;box-shadow:0 14px 34px rgba(40,50,90,.12);display:flex;align-items:center;gap:22px;padding:0 28px}
+#belum .card .tx{font-weight:800;font-size:36px;line-height:1.2;color:#22304F}
+#belum .big{font-family:'JetBrains Mono',monospace;font-weight:800;line-height:1}
+#belum .bar{position:absolute;background:#E9EBF3;border-radius:16px;overflow:hidden}
+#belum .bar i{position:absolute;top:0;bottom:0;left:0;transform-origin:0 50%}
+#belum .row{position:absolute;background:#fff;border-radius:16px;box-shadow:0 8px 20px rgba(40,50,90,.10);display:flex;align-items:center;gap:16px;padding:0 20px;font-weight:700;font-size:30px}
+
+  #belum .ghost{opacity:.28;filter:grayscale(1)}</style>
+  <div id="belum" data-composition-id="belum" data-width="1080" data-height="1920">
+    <div class="sc">
+      <div class="lbl">// 00 · MITOS</div>
+      <div class="stg"><div class="ab house" id="b-house" style="left:214px;top:40px;width:340px"><svg viewBox="0 0 200 170" width="100%" style="display:block;overflow:visible"><rect x="140" y="22" width="18" height="38" rx="3" fill="#C9473A"/><path d="M14 82 L100 14 L186 82 Z" fill="#E45B48" stroke="#E45B48" stroke-width="10" stroke-linejoin="round"/><circle cx="100" cy="56" r="8" fill="#FFF3D6"/><rect x="30" y="80" width="140" height="84" rx="4" fill="#FFF4DA"/><rect x="44" y="96" width="34" height="28" rx="3" fill="#FFE08A"/><rect x="122" y="96" width="34" height="28" rx="3" fill="#FFE08A"/><rect x="86" y="112" width="28" height="52" rx="3" fill="#2F9E77"/><circle cx="108" cy="140" r="2.2" fill="#FFF4DA"/></svg></div><div class="ab fig " id="b-anak" style="left:560px;top:342px;width:85px"><svg viewBox="0 0 60 120" width="100%" style="display:block;overflow:visible"><rect x="20" y="86" width="8" height="30" rx="3" fill="#2B3A55"/><rect x="32" y="86" width="8" height="30" rx="3" fill="#2B3A55"/><rect x="4" y="52" width="9" height="30" rx="4.5" fill="#36A9D6" opacity=".85"/><rect x="47" y="52" width="9" height="30" rx="4.5" fill="#36A9D6" opacity=".85"/><circle cx="8.5" cy="83" r="4" fill="#F3CBA5"/><circle cx="51.5" cy="83" r="4" fill="#F3CBA5"/><rect x="12" y="48" width="36" height="44" rx="11" fill="#36A9D6"/><circle cx="30" cy="30" r="16" fill="#F3CBA5"/><path d="M13.5 28 Q14 11 30 11 Q46 11 46.5 28 Q42 19 30 19.5 Q19 19 13.5 28 Z" fill="#2A2A35"/><circle cx="24" cy="31" r="1.8" fill="#26263A"/><circle cx="36" cy="31" r="1.8" fill="#26263A"/><circle cx="20.5" cy="36" r="2.2" fill="#F59BA8" opacity=".55"/><circle cx="39.5" cy="36" r="2.2" fill="#F59BA8" opacity=".55"/><path d="M26 39 H34" fill="none" stroke="#26263A" stroke-width="1.8" stroke-linecap="round"/></svg><div class="flab" style="">ANAK</div></div><div class="ab stamp" id="b-st" style="left:150px;top:250px;font-size:74px;color:#D94848;border-color:#D94848;transform:rotate(-6deg)">Belum tentu</div></div>
+    </div>
+  </div>
+  <script>
+
+const tl = gsap.timeline({ paused: true });
+const IN=(s,t,o={})=>tl.fromTo(s,{opacity:0,y:o.y??28,x:o.x??0,scale:o.s??1},{opacity:1,y:0,x:0,scale:1,duration:o.d??0.42,ease:o.e??'power3.out',stagger:o.st??0,immediateRender:true},t);
+const POP=(s,t,o={})=>tl.fromTo(s,{opacity:0,scale:o.s??0.3,y:o.y??0},{opacity:1,scale:1,y:0,duration:o.d??0.5,ease:'back.out(2.2)',stagger:o.st??0,immediateRender:true},t);
+const SLAM=(s,t,o={})=>tl.fromTo(s,{opacity:0,scale:o.s??2},{opacity:1,scale:1,duration:o.d??0.24,ease:'power4.in',immediateRender:true},t);
+const GROW=(s,t,o={})=>tl.fromTo(s,{scaleX:0},{scaleX:1,duration:o.d??0.6,ease:o.e??'power2.out',immediateRender:true},t);
+const FADE=(s,t,d=0.3)=>tl.to(s,{opacity:0,duration:d,ease:'power2.in'},t);
+const DIM=(s,t,v=0.3)=>tl.to(s,{opacity:v,duration:0.35,ease:'power2.out'},t);
+const MOVE=(s,t,v,d=0.7)=>tl.to(s,Object.assign({duration:d,ease:'power3.inOut'},v),t);
+const BOB=(s,t,n=1)=>tl.fromTo(s,{y:0},{y:-14,duration:0.18,ease:'power2.out',yoyo:true,repeat:n*2-1,immediateRender:false},t);
+
+  IN('#belum .lbl',0.0,{y:-10,d:0.3});
+
+  IN('#b-house',0,{y:0,s:0.96}); IN('#b-anak',0.05,{y:0});
+  SLAM('#b-st',1.180);
+
+  tl.to('#belum .sc',{opacity:0,duration:0.22,ease:'power2.in'},2.667);
+    window.__timelines["belum"] = tl;
+  </script>
+</template>

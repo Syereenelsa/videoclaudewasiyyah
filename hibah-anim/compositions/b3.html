@@ -1,0 +1,53 @@
+<template>
+  <style>
+#b3{position:absolute;inset:0;pointer-events:none;font-family:'JetBrains Mono',monospace;color:#22304F}
+#b3 .lbl{position:absolute;left:120px;width:768px;top:292px;text-align:center;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:28px;letter-spacing:.14em;color:#646E89}
+#b3 .stg{position:absolute;left:120px;top:640px;width:768px;height:600px}
+#b3 .ab{position:absolute}
+#b3 .fig .flab{margin:8px auto 0;width:max-content;font-weight:800;font-size:28px;letter-spacing:.08em;color:#22304F;background:#fff;border-radius:999px;padding:3px 14px;box-shadow:0 4px 12px rgba(40,50,90,.12)}
+#b3 .doc{background:#fff;border-radius:18px;box-shadow:0 18px 40px rgba(40,50,90,.16),0 2px 0 rgba(40,50,90,.06);overflow:hidden}
+#b3 .doc .dh{color:#fff;font-weight:800;letter-spacing:.1em;text-align:center;padding:10px 0}
+#b3 .doc .db{display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 14px 0}
+#b3 .doc .db i{display:block;height:8px;border-radius:4px;background:#E3E6F0}
+#b3 .doc .sig{width:84%;display:flex;justify-content:space-between;align-items:center;margin-top:4px}
+#b3 .doc .seal{display:block;border-radius:50%;background:#F2B233;box-shadow:inset 0 0 0 4px #F8D27A}
+#b3 .pill{border-radius:999px;padding:8px 22px;font-weight:800;letter-spacing:.06em;white-space:nowrap;box-shadow:0 8px 18px rgba(40,50,90,.14)}
+#b3 .stamp{font-family:'JetBrains Mono',monospace;font-weight:800;letter-spacing:.06em;border:6px solid;border-radius:14px;padding:6px 22px;background:rgba(255,255,255,.88);white-space:nowrap;text-transform:uppercase}
+#b3 .card{position:absolute;background:#fff;border-radius:22px;box-shadow:0 14px 34px rgba(40,50,90,.12);display:flex;align-items:center;gap:22px;padding:0 28px}
+#b3 .card .tx{font-weight:800;font-size:36px;line-height:1.2;color:#22304F}
+#b3 .big{font-family:'JetBrains Mono',monospace;font-weight:800;line-height:1}
+#b3 .bar{position:absolute;background:#E9EBF3;border-radius:16px;overflow:hidden}
+#b3 .bar i{position:absolute;top:0;bottom:0;left:0;transform-origin:0 50%}
+#b3 .row{position:absolute;background:#fff;border-radius:16px;box-shadow:0 8px 20px rgba(40,50,90,.10);display:flex;align-items:center;gap:16px;padding:0 20px;font-weight:700;font-size:30px}
+
+  #b3 .ghost{opacity:.28;filter:grayscale(1)}</style>
+  <div id="b3" data-composition-id="b3" data-width="1080" data-height="1920">
+    <div class="sc">
+      <div class="lbl">// 03 · BERAPA BANYAK</div>
+      <div class="stg"><div class="ab" id="s3-lw" style="left:0;top:0;display:flex;align-items:center;gap:14px;font-weight:800;font-size:30px"><svg viewBox="0 0 40 40" width="54"><rect x="7" y="3" width="26" height="34" rx="4" fill="#fff" stroke="#4F5BD5" stroke-width="3"/><rect x="7" y="3" width="26" height="9" rx="3" fill="#4F5BD5"/><path d="M13 20h14M13 26h14M13 31h9" stroke="#4F5BD5" stroke-width="2.6" stroke-linecap="round"/></svg><span>WASIAT</span></div><div class="bar" id="s3-bw" style="left:0;top:96px;width:768px;height:80px"><i id="s3-fw" style="width:33.3%;background:#4F5BD5"></i><span style="position:absolute;left:33.3%;top:0;bottom:0;width:4px;background:#fff"></span><span style="position:absolute;left:66.6%;top:0;bottom:0;width:4px;background:#fff"></span></div><div class="ab pill" id="s3-pw" style="left:40px;top:200px;background:#4F5BD5;color:#fff;font-size:28px">MAKS 1/3</div><div class="row" id="s3-r1" style="left:300px;top:196px;width:468px;height:60px">− hutang</div><div class="row" id="s3-r2" style="left:300px;top:268px;width:468px;height:60px">− tanggungan</div><div class="ab" id="s3-lh" style="left:0;top:350px;display:flex;align-items:center;gap:14px;font-weight:800;font-size:30px"><div style="position:relative;width:60px" id="y" style="left:0px;top:0px;width:60px"><svg viewBox="0 0 60 60" width="100%" style="display:block;overflow:visible"><ellipse cx="22" cy="14" rx="9" ry="6" fill="#E45B48" transform="rotate(-25 22 14)"/><ellipse cx="38" cy="14" rx="9" ry="6" fill="#E45B48" transform="rotate(25 38 14)"/><rect x="6" y="18" width="48" height="12" rx="3" fill="#F2B233"/><rect x="10" y="29" width="40" height="27" rx="3" fill="#F6C445"/><rect x="26" y="18" width="8" height="38" fill="#E45B48"/></svg></div><span>HIBAH</span></div><div class="bar" id="s3-bh" style="left:0;top:440px;width:768px;height:80px"><i id="s3-fh" style="width:100%;background:#17885F"></i></div><div class="ab pill" id="s3-ph" style="left:240px;top:538px;background:#17885F;color:#fff;font-size:28px">TIADA HAD 1/3</div></div>
+    </div>
+  </div>
+  <script>
+
+const tl = gsap.timeline({ paused: true });
+const IN=(s,t,o={})=>tl.fromTo(s,{opacity:0,y:o.y??28,x:o.x??0,scale:o.s??1},{opacity:1,y:0,x:0,scale:1,duration:o.d??0.42,ease:o.e??'power3.out',stagger:o.st??0,immediateRender:true},t);
+const POP=(s,t,o={})=>tl.fromTo(s,{opacity:0,scale:o.s??0.3,y:o.y??0},{opacity:1,scale:1,y:0,duration:o.d??0.5,ease:'back.out(2.2)',stagger:o.st??0,immediateRender:true},t);
+const SLAM=(s,t,o={})=>tl.fromTo(s,{opacity:0,scale:o.s??2},{opacity:1,scale:1,duration:o.d??0.24,ease:'power4.in',immediateRender:true},t);
+const GROW=(s,t,o={})=>tl.fromTo(s,{scaleX:0},{scaleX:1,duration:o.d??0.6,ease:o.e??'power2.out',immediateRender:true},t);
+const FADE=(s,t,d=0.3)=>tl.to(s,{opacity:0,duration:d,ease:'power2.in'},t);
+const DIM=(s,t,v=0.3)=>tl.to(s,{opacity:v,duration:0.35,ease:'power2.out'},t);
+const MOVE=(s,t,v,d=0.7)=>tl.to(s,Object.assign({duration:d,ease:'power3.inOut'},v),t);
+const BOB=(s,t,n=1)=>tl.fromTo(s,{y:0},{y:-14,duration:0.18,ease:'power2.out',yoyo:true,repeat:n*2-1,immediateRender:false},t);
+
+  IN('#b3 .lbl',0.0,{y:-10,d:0.3});
+
+  IN('#s3-lw',3.320,{x:-30,y:0}); IN('#s3-bw',3.320+0.1,{y:16});
+  GROW('#s3-fw',5.840,{d:0.6}); POP('#s3-pw',6.500);
+  IN('#s3-r1',11.680,{x:30,y:0}); IN('#s3-r2',12.480,{x:30,y:0});
+  IN('#s3-lh',13.560,{x:-30,y:0}); IN('#s3-bh',13.560+0.1,{y:16});
+  GROW('#s3-fh',14.960,{d:1.0}); POP('#s3-ph',15.380);
+
+  tl.to('#b3 .sc',{opacity:0,duration:0.22,ease:'power2.in'},17.020);
+    window.__timelines["b3"] = tl;
+  </script>
+</template>

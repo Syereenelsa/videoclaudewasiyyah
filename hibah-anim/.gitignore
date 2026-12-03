@@ -1,0 +1,5 @@
+# Large media kept out of git; voice.wav comes from ../hibah-reel/tools/cut.py
+assets/voice.wav
+renders/
+.hyperframes/
+node_modules/

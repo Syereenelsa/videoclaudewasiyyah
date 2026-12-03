@@ -1,0 +1,51 @@
+<template>
+  <style>
+#lengkap{position:absolute;inset:0;pointer-events:none;font-family:'JetBrains Mono',monospace;color:#22304F}
+#lengkap .lbl{position:absolute;left:120px;width:768px;top:292px;text-align:center;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:28px;letter-spacing:.14em;color:#646E89}
+#lengkap .stg{position:absolute;left:120px;top:640px;width:768px;height:600px}
+#lengkap .ab{position:absolute}
+#lengkap .fig .flab{margin:8px auto 0;width:max-content;font-weight:800;font-size:28px;letter-spacing:.08em;color:#22304F;background:#fff;border-radius:999px;padding:3px 14px;box-shadow:0 4px 12px rgba(40,50,90,.12)}
+#lengkap .doc{background:#fff;border-radius:18px;box-shadow:0 18px 40px rgba(40,50,90,.16),0 2px 0 rgba(40,50,90,.06);overflow:hidden}
+#lengkap .doc .dh{color:#fff;font-weight:800;letter-spacing:.1em;text-align:center;padding:10px 0}
+#lengkap .doc .db{display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 14px 0}
+#lengkap .doc .db i{display:block;height:8px;border-radius:4px;background:#E3E6F0}
+#lengkap .doc .sig{width:84%;display:flex;justify-content:space-between;align-items:center;margin-top:4px}
+#lengkap .doc .seal{display:block;border-radius:50%;background:#F2B233;box-shadow:inset 0 0 0 4px #F8D27A}
+#lengkap .pill{border-radius:999px;padding:8px 22px;font-weight:800;letter-spacing:.06em;white-space:nowrap;box-shadow:0 8px 18px rgba(40,50,90,.14)}
+#lengkap .stamp{font-family:'JetBrains Mono',monospace;font-weight:800;letter-spacing:.06em;border:6px solid;border-radius:14px;padding:6px 22px;background:rgba(255,255,255,.88);white-space:nowrap;text-transform:uppercase}
+#lengkap .card{position:absolute;background:#fff;border-radius:22px;box-shadow:0 14px 34px rgba(40,50,90,.12);display:flex;align-items:center;gap:22px;padding:0 28px}
+#lengkap .card .tx{font-weight:800;font-size:36px;line-height:1.2;color:#22304F}
+#lengkap .big{font-family:'JetBrains Mono',monospace;font-weight:800;line-height:1}
+#lengkap .bar{position:absolute;background:#E9EBF3;border-radius:16px;overflow:hidden}
+#lengkap .bar i{position:absolute;top:0;bottom:0;left:0;transform-origin:0 50%}
+#lengkap .row{position:absolute;background:#fff;border-radius:16px;box-shadow:0 8px 20px rgba(40,50,90,.10);display:flex;align-items:center;gap:16px;padding:0 20px;font-weight:700;font-size:30px}
+
+  #lengkap .ghost{opacity:.28;filter:grayscale(1)}</style>
+  <div id="lengkap" data-composition-id="lengkap" data-width="1080" data-height="1920">
+    <div class="sc">
+      <div class="lbl">// 08 · KESIMPULAN</div>
+      <div class="stg"><div class="ab doc" id="l-w" style="left:90px;top:60px;width:230px;height:280px"><div class="dh" data-layout-ignore style="background:#4F5BD5;font-size:20px">SURAT WASIAT</div><div class="db"><svg viewBox="0 0 40 34" width="34%"><path d="M8 6h18l6 6v18H8z" fill="#EEF0FB" stroke="#4F5BD5" stroke-width="2.4" stroke-linejoin="round"/><path d="M13 16h14M13 21h14M13 26h9" stroke="#4F5BD5" stroke-width="2.4" stroke-linecap="round"/></svg><i style="width:78%"></i><i style="width:62%"></i><div class="sig"><svg viewBox="0 0 50 14" width="46%"><path d="M2 10 Q8 2 13 9 T25 8 T38 9 T48 6" fill="none" stroke="#5B6478" stroke-width="2" stroke-linecap="round"/></svg><span class="seal" style="width:34px;height:34px"></span></div></div></div><div class="ab big" id="l-p" style="left:350px;top:170px;font-size:110px;color:#22304F">+</div><div class="ab doc" id="l-h" style="left:448px;top:60px;width:230px;height:280px"><div class="dh" data-layout-ignore style="background:#17885F;font-size:20px">SURAT HIBAH</div><div class="db"><svg viewBox="0 0 40 34" width="38%"><path d="M4 16 L20 4 L36 16" fill="none" stroke="#E45B48" stroke-width="4" stroke-linejoin="round"/><rect x="9" y="15" width="22" height="16" rx="2" fill="#FFF0C8"/><rect x="17" y="21" width="6" height="10" fill="#2F9E77"/></svg><i style="width:78%"></i><i style="width:62%"></i><div class="sig"><svg viewBox="0 0 50 14" width="46%"><path d="M2 10 Q8 2 13 9 T25 8 T38 9 T48 6" fill="none" stroke="#5B6478" stroke-width="2" stroke-linecap="round"/></svg><span class="seal" style="width:34px;height:34px"></span></div></div></div><div class="ab pill" id="l-pp" style="left:170px;top:420px;background:#17885F;color:#fff;font-size:34px">SALING MELENGKAPI ✓</div><div class="ab big" id="l-x" style="left:0;width:768px;top:500px;text-align:center;font-size:30px;color:#8C95AD">tak perlu pilih</div></div>
+    </div>
+  </div>
+  <script>
+
+const tl = gsap.timeline({ paused: true });
+const IN=(s,t,o={})=>tl.fromTo(s,{opacity:0,y:o.y??28,x:o.x??0,scale:o.s??1},{opacity:1,y:0,x:0,scale:1,duration:o.d??0.42,ease:o.e??'power3.out',stagger:o.st??0,immediateRender:true},t);
+const POP=(s,t,o={})=>tl.fromTo(s,{opacity:0,scale:o.s??0.3,y:o.y??0},{opacity:1,scale:1,y:0,duration:o.d??0.5,ease:'back.out(2.2)',stagger:o.st??0,immediateRender:true},t);
+const SLAM=(s,t,o={})=>tl.fromTo(s,{opacity:0,scale:o.s??2},{opacity:1,scale:1,duration:o.d??0.24,ease:'power4.in',immediateRender:true},t);
+const GROW=(s,t,o={})=>tl.fromTo(s,{scaleX:0},{scaleX:1,duration:o.d??0.6,ease:o.e??'power2.out',immediateRender:true},t);
+const FADE=(s,t,d=0.3)=>tl.to(s,{opacity:0,duration:d,ease:'power2.in'},t);
+const DIM=(s,t,v=0.3)=>tl.to(s,{opacity:v,duration:0.35,ease:'power2.out'},t);
+const MOVE=(s,t,v,d=0.7)=>tl.to(s,Object.assign({duration:d,ease:'power3.inOut'},v),t);
+const BOB=(s,t,n=1)=>tl.fromTo(s,{y:0},{y:-14,duration:0.18,ease:'power2.out',yoyo:true,repeat:n*2-1,immediateRender:false},t);
+
+  IN('#lengkap .lbl',0.0,{y:-10,d:0.3});
+
+  POP('#l-w',2.446); POP('#l-p',2.926,{s:0}); POP('#l-h',3.146);
+  MOVE('#l-w',4.286,{x:30},0.45); MOVE('#l-h',4.286,{x:-30},0.45); SLAM('#l-pp',4.286+0.2,{s:1.6});
+  IN('#l-x',1.153,{y:10});
+
+  tl.to('#lengkap .sc',{opacity:0,duration:0.22,ease:'power2.in'},4.966);
+    window.__timelines["lengkap"] = tl;
+  </script>
+</template>

@@ -1,0 +1,49 @@
+<template>
+  <style>
+#empat{position:absolute;inset:0;pointer-events:none;font-family:'JetBrains Mono',monospace;color:#22304F}
+#empat .lbl{position:absolute;left:120px;width:768px;top:292px;text-align:center;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:28px;letter-spacing:.14em;color:#646E89}
+#empat .stg{position:absolute;left:120px;top:640px;width:768px;height:600px}
+#empat .ab{position:absolute}
+#empat .fig .flab{margin:8px auto 0;width:max-content;font-weight:800;font-size:28px;letter-spacing:.08em;color:#22304F;background:#fff;border-radius:999px;padding:3px 14px;box-shadow:0 4px 12px rgba(40,50,90,.12)}
+#empat .doc{background:#fff;border-radius:18px;box-shadow:0 18px 40px rgba(40,50,90,.16),0 2px 0 rgba(40,50,90,.06);overflow:hidden}
+#empat .doc .dh{color:#fff;font-weight:800;letter-spacing:.1em;text-align:center;padding:10px 0}
+#empat .doc .db{display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 14px 0}
+#empat .doc .db i{display:block;height:8px;border-radius:4px;background:#E3E6F0}
+#empat .doc .sig{width:84%;display:flex;justify-content:space-between;align-items:center;margin-top:4px}
+#empat .doc .seal{display:block;border-radius:50%;background:#F2B233;box-shadow:inset 0 0 0 4px #F8D27A}
+#empat .pill{border-radius:999px;padding:8px 22px;font-weight:800;letter-spacing:.06em;white-space:nowrap;box-shadow:0 8px 18px rgba(40,50,90,.14)}
+#empat .stamp{font-family:'JetBrains Mono',monospace;font-weight:800;letter-spacing:.06em;border:6px solid;border-radius:14px;padding:6px 22px;background:rgba(255,255,255,.88);white-space:nowrap;text-transform:uppercase}
+#empat .card{position:absolute;background:#fff;border-radius:22px;box-shadow:0 14px 34px rgba(40,50,90,.12);display:flex;align-items:center;gap:22px;padding:0 28px}
+#empat .card .tx{font-weight:800;font-size:36px;line-height:1.2;color:#22304F}
+#empat .big{font-family:'JetBrains Mono',monospace;font-weight:800;line-height:1}
+#empat .bar{position:absolute;background:#E9EBF3;border-radius:16px;overflow:hidden}
+#empat .bar i{position:absolute;top:0;bottom:0;left:0;transform-origin:0 50%}
+#empat .row{position:absolute;background:#fff;border-radius:16px;box-shadow:0 8px 20px rgba(40,50,90,.10);display:flex;align-items:center;gap:16px;padding:0 20px;font-weight:700;font-size:30px}
+
+  #empat .ghost{opacity:.28;filter:grayscale(1)}</style>
+  <div id="empat" data-composition-id="empat" data-width="1080" data-height="1920">
+    <div class="sc">
+      <div class="lbl">// 00 · 4 PERBEZAAN</div>
+      <div class="stg"><div class="ab big" id="e-4" style="left:0;width:768px;top:0;text-align:center;font-size:250px;color:#A97A0B">4</div><div class="card e-t" id="e-t0" style="left:0px;top:330px;width:180px;height:190px;flex-direction:column;justify-content:center;gap:10px;padding:0"><span class="big" style="font-size:52px;color:#4F5BD5">01</span><span style="font-weight:800;font-size:28px;color:#22304F">BILA</span></div><div class="card e-t" id="e-t1" style="left:196px;top:330px;width:180px;height:190px;flex-direction:column;justify-content:center;gap:10px;padding:0"><span class="big" style="font-size:52px;color:#17885F">02</span><span style="font-weight:800;font-size:28px;color:#22304F">SIAPA</span></div><div class="card e-t" id="e-t2" style="left:392px;top:330px;width:180px;height:190px;flex-direction:column;justify-content:center;gap:10px;padding:0"><span class="big" style="font-size:52px;color:#A97A0B">03</span><span style="font-weight:800;font-size:28px;color:#22304F">BERAPA</span></div><div class="card e-t" id="e-t3" style="left:588px;top:330px;width:180px;height:190px;flex-direction:column;justify-content:center;gap:10px;padding:0"><span class="big" style="font-size:52px;color:#D94848">04</span><span style="font-weight:800;font-size:28px;color:#22304F">PROSES</span></div></div>
+    </div>
+  </div>
+  <script>
+
+const tl = gsap.timeline({ paused: true });
+const IN=(s,t,o={})=>tl.fromTo(s,{opacity:0,y:o.y??28,x:o.x??0,scale:o.s??1},{opacity:1,y:0,x:0,scale:1,duration:o.d??0.42,ease:o.e??'power3.out',stagger:o.st??0,immediateRender:true},t);
+const POP=(s,t,o={})=>tl.fromTo(s,{opacity:0,scale:o.s??0.3,y:o.y??0},{opacity:1,scale:1,y:0,duration:o.d??0.5,ease:'back.out(2.2)',stagger:o.st??0,immediateRender:true},t);
+const SLAM=(s,t,o={})=>tl.fromTo(s,{opacity:0,scale:o.s??2},{opacity:1,scale:1,duration:o.d??0.24,ease:'power4.in',immediateRender:true},t);
+const GROW=(s,t,o={})=>tl.fromTo(s,{scaleX:0},{scaleX:1,duration:o.d??0.6,ease:o.e??'power2.out',immediateRender:true},t);
+const FADE=(s,t,d=0.3)=>tl.to(s,{opacity:0,duration:d,ease:'power2.in'},t);
+const DIM=(s,t,v=0.3)=>tl.to(s,{opacity:v,duration:0.35,ease:'power2.out'},t);
+const MOVE=(s,t,v,d=0.7)=>tl.to(s,Object.assign({duration:d,ease:'power3.inOut'},v),t);
+const BOB=(s,t,n=1)=>tl.fromTo(s,{y:0},{y:-14,duration:0.18,ease:'power2.out',yoyo:true,repeat:n*2-1,immediateRender:false},t);
+
+  IN('#empat .lbl',0.0,{y:-10,d:0.3});
+
+  SLAM('#e-4',1.160,{s:1.8}); POP('#empat .e-t',1.660,{st:0.14,y:30});
+
+  tl.to('#empat .sc',{opacity:0,duration:0.22,ease:'power2.in'},4.393);
+    window.__timelines["empat"] = tl;
+  </script>
+</template>

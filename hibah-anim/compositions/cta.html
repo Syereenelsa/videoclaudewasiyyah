@@ -1,0 +1,52 @@
+<template>
+  <style>
+#cta{position:absolute;inset:0;pointer-events:none;font-family:'JetBrains Mono',monospace;color:#22304F}
+#cta .lbl{position:absolute;left:120px;width:768px;top:292px;text-align:center;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:28px;letter-spacing:.14em;color:#646E89}
+#cta .stg{position:absolute;left:120px;top:640px;width:768px;height:600px}
+#cta .ab{position:absolute}
+#cta .fig .flab{margin:8px auto 0;width:max-content;font-weight:800;font-size:28px;letter-spacing:.08em;color:#22304F;background:#fff;border-radius:999px;padding:3px 14px;box-shadow:0 4px 12px rgba(40,50,90,.12)}
+#cta .doc{background:#fff;border-radius:18px;box-shadow:0 18px 40px rgba(40,50,90,.16),0 2px 0 rgba(40,50,90,.06);overflow:hidden}
+#cta .doc .dh{color:#fff;font-weight:800;letter-spacing:.1em;text-align:center;padding:10px 0}
+#cta .doc .db{display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 14px 0}
+#cta .doc .db i{display:block;height:8px;border-radius:4px;background:#E3E6F0}
+#cta .doc .sig{width:84%;display:flex;justify-content:space-between;align-items:center;margin-top:4px}
+#cta .doc .seal{display:block;border-radius:50%;background:#F2B233;box-shadow:inset 0 0 0 4px #F8D27A}
+#cta .pill{border-radius:999px;padding:8px 22px;font-weight:800;letter-spacing:.06em;white-space:nowrap;box-shadow:0 8px 18px rgba(40,50,90,.14)}
+#cta .stamp{font-family:'JetBrains Mono',monospace;font-weight:800;letter-spacing:.06em;border:6px solid;border-radius:14px;padding:6px 22px;background:rgba(255,255,255,.88);white-space:nowrap;text-transform:uppercase}
+#cta .card{position:absolute;background:#fff;border-radius:22px;box-shadow:0 14px 34px rgba(40,50,90,.12);display:flex;align-items:center;gap:22px;padding:0 28px}
+#cta .card .tx{font-weight:800;font-size:36px;line-height:1.2;color:#22304F}
+#cta .big{font-family:'JetBrains Mono',monospace;font-weight:800;line-height:1}
+#cta .bar{position:absolute;background:#E9EBF3;border-radius:16px;overflow:hidden}
+#cta .bar i{position:absolute;top:0;bottom:0;left:0;transform-origin:0 50%}
+#cta .row{position:absolute;background:#fff;border-radius:16px;box-shadow:0 8px 20px rgba(40,50,90,.10);display:flex;align-items:center;gap:16px;padding:0 20px;font-weight:700;font-size:30px}
+
+  #cta .ghost{opacity:.28;filter:grayscale(1)}</style>
+  <div id="cta" data-composition-id="cta" data-width="1080" data-height="1920">
+    <div class="sc">
+      <div class="lbl">// 10 · KOMEN</div>
+      <div class="stg"><div class="ab" id="k-bub" style="left:184px;top:10px;width:400px;height:150px;background:#F6C445;border-radius:28px;display:flex;align-items:center;justify-content:center;box-shadow:0 16px 34px rgba(201,154,30,.35)"><span class="big" style="font-size:84px;color:#22304F;letter-spacing:.06em">HIBAH</span><span style="position:absolute;left:170px;bottom:-26px;width:0;height:0;border-left:26px solid transparent;border-right:26px solid transparent;border-top:30px solid #F6C445"></span></div><div class="row" id="k-in" style="left:84px;top:230px;width:600px;height:96px;border-radius:999px;font-size:40px;gap:18px"><span style="width:44px;height:44px;border-radius:50%;background:#E3E6F0"></span><span style="flex:1;color:#A97A0B;font-weight:800;letter-spacing:.06em"><span class="k-ch" id="k-ch0">H</span><span class="k-ch" id="k-ch1">I</span><span class="k-ch" id="k-ch2">B</span><span class="k-ch" id="k-ch3">A</span><span class="k-ch" id="k-ch4">H</span><span id="k-cur" style="color:#22304F">|</span></span><span id="k-send" style="width:60px;height:60px;border-radius:50%;background:#17885F;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="30"><path d="M5 12h12M12 6l6 6-6 6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><div class="ab pill" id="k-f" style="left:184px;top:400px;background:#22304F;color:#fff;font-size:36px">FOLLOW · PART 2 →</div><div class="ab" id="k-l" style="left:0;width:768px;top:500px;text-align:center;font-weight:700;font-size:30px;color:#8C95AD">jenis-jenis hibah &amp; mana yang sesuai</div></div>
+    </div>
+  </div>
+  <script>
+
+const tl = gsap.timeline({ paused: true });
+const IN=(s,t,o={})=>tl.fromTo(s,{opacity:0,y:o.y??28,x:o.x??0,scale:o.s??1},{opacity:1,y:0,x:0,scale:1,duration:o.d??0.42,ease:o.e??'power3.out',stagger:o.st??0,immediateRender:true},t);
+const POP=(s,t,o={})=>tl.fromTo(s,{opacity:0,scale:o.s??0.3,y:o.y??0},{opacity:1,scale:1,y:0,duration:o.d??0.5,ease:'back.out(2.2)',stagger:o.st??0,immediateRender:true},t);
+const SLAM=(s,t,o={})=>tl.fromTo(s,{opacity:0,scale:o.s??2},{opacity:1,scale:1,duration:o.d??0.24,ease:'power4.in',immediateRender:true},t);
+const GROW=(s,t,o={})=>tl.fromTo(s,{scaleX:0},{scaleX:1,duration:o.d??0.6,ease:o.e??'power2.out',immediateRender:true},t);
+const FADE=(s,t,d=0.3)=>tl.to(s,{opacity:0,duration:d,ease:'power2.in'},t);
+const DIM=(s,t,v=0.3)=>tl.to(s,{opacity:v,duration:0.35,ease:'power2.out'},t);
+const MOVE=(s,t,v,d=0.7)=>tl.to(s,Object.assign({duration:d,ease:'power3.inOut'},v),t);
+const BOB=(s,t,n=1)=>tl.fromTo(s,{y:0},{y:-14,duration:0.18,ease:'power2.out',yoyo:true,repeat:n*2-1,immediateRender:false},t);
+
+  IN('#cta .lbl',0.0,{y:-10,d:0.3});
+
+  POP('#k-bub',2.547); IN('#k-in',2.547+0.2,{y:20});
+  document.querySelectorAll('#cta .k-ch').forEach((c,k)=>tl.fromTo(c,{opacity:0},{opacity:1,duration:0.01,immediateRender:true},2.780+0.08*k));
+  tl.fromTo('#k-send',{scale:1},{scale:0.82,duration:0.1,yoyo:true,repeat:1},2.780+0.6);
+  IN('#k-f',3.800,{y:20}); IN('#k-l',6.740,{y:10});
+
+  tl.to('#cta .sc',{opacity:0,duration:0.22,ease:'power2.in'},9.260);
+    window.__timelines["cta"] = tl;
+  </script>
+</template>

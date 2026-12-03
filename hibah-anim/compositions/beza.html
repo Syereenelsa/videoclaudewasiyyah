@@ -1,0 +1,49 @@
+<template>
+  <style>
+#beza{position:absolute;inset:0;pointer-events:none;font-family:'JetBrains Mono',monospace;color:#22304F}
+#beza .lbl{position:absolute;left:120px;width:768px;top:292px;text-align:center;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:28px;letter-spacing:.14em;color:#646E89}
+#beza .stg{position:absolute;left:120px;top:640px;width:768px;height:600px}
+#beza .ab{position:absolute}
+#beza .fig .flab{margin:8px auto 0;width:max-content;font-weight:800;font-size:28px;letter-spacing:.08em;color:#22304F;background:#fff;border-radius:999px;padding:3px 14px;box-shadow:0 4px 12px rgba(40,50,90,.12)}
+#beza .doc{background:#fff;border-radius:18px;box-shadow:0 18px 40px rgba(40,50,90,.16),0 2px 0 rgba(40,50,90,.06);overflow:hidden}
+#beza .doc .dh{color:#fff;font-weight:800;letter-spacing:.1em;text-align:center;padding:10px 0}
+#beza .doc .db{display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 14px 0}
+#beza .doc .db i{display:block;height:8px;border-radius:4px;background:#E3E6F0}
+#beza .doc .sig{width:84%;display:flex;justify-content:space-between;align-items:center;margin-top:4px}
+#beza .doc .seal{display:block;border-radius:50%;background:#F2B233;box-shadow:inset 0 0 0 4px #F8D27A}
+#beza .pill{border-radius:999px;padding:8px 22px;font-weight:800;letter-spacing:.06em;white-space:nowrap;box-shadow:0 8px 18px rgba(40,50,90,.14)}
+#beza .stamp{font-family:'JetBrains Mono',monospace;font-weight:800;letter-spacing:.06em;border:6px solid;border-radius:14px;padding:6px 22px;background:rgba(255,255,255,.88);white-space:nowrap;text-transform:uppercase}
+#beza .card{position:absolute;background:#fff;border-radius:22px;box-shadow:0 14px 34px rgba(40,50,90,.12);display:flex;align-items:center;gap:22px;padding:0 28px}
+#beza .card .tx{font-weight:800;font-size:36px;line-height:1.2;color:#22304F}
+#beza .big{font-family:'JetBrains Mono',monospace;font-weight:800;line-height:1}
+#beza .bar{position:absolute;background:#E9EBF3;border-radius:16px;overflow:hidden}
+#beza .bar i{position:absolute;top:0;bottom:0;left:0;transform-origin:0 50%}
+#beza .row{position:absolute;background:#fff;border-radius:16px;box-shadow:0 8px 20px rgba(40,50,90,.10);display:flex;align-items:center;gap:16px;padding:0 20px;font-weight:700;font-size:30px}
+
+  #beza .ghost{opacity:.28;filter:grayscale(1)}</style>
+  <div id="beza" data-composition-id="beza" data-width="1080" data-height="1920">
+    <div class="sc">
+      <div class="lbl">// 00 · DUA PERKARA BERBEZA</div>
+      <div class="stg"><div class="ab doc" id="z-w" style="left:30px;top:90px;width:260px;height:317px"><div class="dh" data-layout-ignore style="background:#4F5BD5;font-size:22px">SURAT WASIAT</div><div class="db"><svg viewBox="0 0 40 34" width="34%"><path d="M8 6h18l6 6v18H8z" fill="#EEF0FB" stroke="#4F5BD5" stroke-width="2.4" stroke-linejoin="round"/><path d="M13 16h14M13 21h14M13 26h9" stroke="#4F5BD5" stroke-width="2.4" stroke-linecap="round"/></svg><i style="width:78%"></i><i style="width:62%"></i><div class="sig"><svg viewBox="0 0 50 14" width="46%"><path d="M2 10 Q8 2 13 9 T25 8 T38 9 T48 6" fill="none" stroke="#5B6478" stroke-width="2" stroke-linecap="round"/></svg><span class="seal" style="width:39px;height:39px"></span></div></div></div><div class="ab doc" id="z-h" style="left:478px;top:90px;width:260px;height:317px"><div class="dh" data-layout-ignore style="background:#17885F;font-size:22px">SURAT HIBAH</div><div class="db"><svg viewBox="0 0 40 34" width="38%"><path d="M4 16 L20 4 L36 16" fill="none" stroke="#E45B48" stroke-width="4" stroke-linejoin="round"/><rect x="9" y="15" width="22" height="16" rx="2" fill="#FFF0C8"/><rect x="17" y="21" width="6" height="10" fill="#2F9E77"/></svg><i style="width:78%"></i><i style="width:62%"></i><div class="sig"><svg viewBox="0 0 50 14" width="46%"><path d="M2 10 Q8 2 13 9 T25 8 T38 9 T48 6" fill="none" stroke="#5B6478" stroke-width="2" stroke-linecap="round"/></svg><span class="seal" style="width:39px;height:39px"></span></div></div></div><div class="ab big" id="z-ne" style="left:318px;top:190px;font-size:140px;color:#D94848">≠</div></div>
+    </div>
+  </div>
+  <script>
+
+const tl = gsap.timeline({ paused: true });
+const IN=(s,t,o={})=>tl.fromTo(s,{opacity:0,y:o.y??28,x:o.x??0,scale:o.s??1},{opacity:1,y:0,x:0,scale:1,duration:o.d??0.42,ease:o.e??'power3.out',stagger:o.st??0,immediateRender:true},t);
+const POP=(s,t,o={})=>tl.fromTo(s,{opacity:0,scale:o.s??0.3,y:o.y??0},{opacity:1,scale:1,y:0,duration:o.d??0.5,ease:'back.out(2.2)',stagger:o.st??0,immediateRender:true},t);
+const SLAM=(s,t,o={})=>tl.fromTo(s,{opacity:0,scale:o.s??2},{opacity:1,scale:1,duration:o.d??0.24,ease:'power4.in',immediateRender:true},t);
+const GROW=(s,t,o={})=>tl.fromTo(s,{scaleX:0},{scaleX:1,duration:o.d??0.6,ease:o.e??'power2.out',immediateRender:true},t);
+const FADE=(s,t,d=0.3)=>tl.to(s,{opacity:0,duration:d,ease:'power2.in'},t);
+const DIM=(s,t,v=0.3)=>tl.to(s,{opacity:v,duration:0.35,ease:'power2.out'},t);
+const MOVE=(s,t,v,d=0.7)=>tl.to(s,Object.assign({duration:d,ease:'power3.inOut'},v),t);
+const BOB=(s,t,n=1)=>tl.fromTo(s,{y:0},{y:-14,duration:0.18,ease:'power2.out',yoyo:true,repeat:n*2-1,immediateRender:false},t);
+
+  IN('#beza .lbl',0.0,{y:-10,d:0.3});
+
+  POP('#z-w',0.860); POP('#z-h',1.900); SLAM('#z-ne',2.380,{s:3});
+
+  tl.to('#beza .sc',{opacity:0,duration:0.22,ease:'power2.in'},3.300);
+    window.__timelines["beza"] = tl;
+  </script>
+</template>
