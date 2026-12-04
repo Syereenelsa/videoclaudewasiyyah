@@ -7,7 +7,7 @@ Siri video infografik harian 9:16. Sumber: chat perancangan pengguna (bank idea 
 |---|---|---|
 | 1 | Apa sebenarnya berlaku kepada harta kita apabila meninggal dunia? | ✅ `faham-harta-hari1/` |
 | 2 | 5 jenis aset yang keluarga perlu urus selepas kematian | ✅ `faham-harta-hari2/` |
-| 3 | Kenapa akaun bank si mati tidak boleh terus digunakan? | 🟡 draf `faham-harta-hari3/` (tunggu VO) |
+| 3 | Kenapa akaun bank si mati tidak boleh terus digunakan? | ✅ `faham-harta-hari3/` |
 | 4 | Rumah masih ada loan, apa berlaku apabila pemilik meninggal? | |
 | 5 | Adakah semua harta si mati terus dibahagikan kepada waris? | |
 | 6 | Apa beza harta pusaka, harta sepencarian dan harta hibah? | |
