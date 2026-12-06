@@ -11,7 +11,7 @@ Siri video infografik harian 9:16. Sumber: chat perancangan pengguna (bank idea 
 | 4 | Rumah masih ada loan, apa berlaku apabila pemilik meninggal? | 🟡 draf, tunggu VO · `faham-harta-hari4/` |
 | 5 | Adakah semua harta si mati terus dibahagikan kepada waris? | 🟡 draf, tunggu VO · `faham-harta-hari5/` |
 | 6 | Apa beza harta pusaka, harta sepencarian dan harta hibah? | 🟡 draf, tunggu VO · `faham-harta-hari6/` |
-| 7 | 3 kesilapan orang ramai dalam merancang harta | |
+| 7 | 3 kesilapan orang ramai dalam merancang harta | 🟡 draf, tunggu VO · `faham-harta-hari7/` |
 | 8 | Faraid: Kenapa bahagian waris tidak semestinya sama? | |
 | 9 | Adakah isteri hanya dapat 1/8 daripada harta suami? | |
 | 10 | Anak perempuan sahaja: Bagaimana pembahagian pusaka? | |
