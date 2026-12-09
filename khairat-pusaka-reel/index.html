@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+@font-face{font-family:'KP';src:url('assets/fonts/InterDisplay-SemiBold.otf') format('opentype');font-weight:600}
+@font-face{font-family:'KP';src:url('assets/fonts/InterDisplay-Bold.otf') format('opentype');font-weight:700}
+@font-face{font-family:'KP';src:url('assets/fonts/InterDisplay-ExtraBold.otf') format('opentype');font-weight:800}
+@font-face{font-family:'KP';src:url('assets/fonts/InterDisplay-Black.otf') format('opentype');font-weight:900}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#08162C}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:'KP',sans-serif;color:#fff}
+:root{--navy:#10274A;--navy2:#08162C;--teal:#11786D;--mint:#5EE6C9;--orange:#FF6A1F;--cream:#F6F2EA}
+
+#shake{position:absolute;inset:0}
+.scene{position:absolute;inset:0;overflow:hidden;visibility:hidden}
+#s1{visibility:visible}
+.inner{position:absolute;inset:0;transform-origin:50% 45%}
+.bg-navy{background:radial-gradient(ellipse 120% 70% at 50% 32%,#1D4478 0%,#10274A 52%,#07142A 100%)}
+.bg-cream .or{color:#D9500C}
+.bg-cream{background:radial-gradient(ellipse 110% 70% at 50% 35%,#FFFDF8 0%,#F4EFE5 60%,#E8E1D3 100%)}
+.bg-teal{background:radial-gradient(ellipse 120% 70% at 50% 35%,#1FA595 0%,#11786D 55%,#0A4F48 100%)}
+.glow{position:absolute;border-radius:50%;pointer-events:none}
+
+.c{position:absolute;left:60px;right:60px;text-align:center}
+.h{font-weight:900;letter-spacing:-.025em;line-height:1.02}
+.lbl{font-weight:600;color:rgba(255,255,255,.82)}
+.or{color:var(--orange)}
+.mi{color:var(--mint)}
+.w{display:inline-block;will-change:transform}
+
+/* header */
+#hdr{position:absolute;left:90px;right:90px;top:150px;z-index:20;display:flex;justify-content:space-between;align-items:center;color:#fff}
+#hdr .b{font-weight:800;font-size:26px;letter-spacing:.14em}
+#hdr .p{font-weight:600;font-size:24px;opacity:.8}
+#prog{position:absolute;left:90px;right:90px;top:200px;height:6px;border-radius:6px;background:rgba(255,255,255,.18);z-index:20;overflow:hidden}
+#prog i{position:absolute;inset:0;background:var(--mint);transform-origin:0 50%;transform:scaleX(0);border-radius:6px}
+
+/* shared bits */
+.pill{display:inline-flex;align-items:center;gap:14px;padding:16px 32px;border-radius:999px;font-weight:800}
+.card{display:flex;align-items:center;gap:24px;padding:24px 30px;border-radius:28px;font-weight:700;font-size:39px;line-height:1.18;text-align:left}
+.num{flex:none;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:30px}
+.stack{position:absolute;left:90px;right:90px;display:flex;flex-direction:column;gap:20px}
+.xic{flex:none;width:62px;height:62px;border-radius:50%;background:var(--orange);display:grid;place-items:center}
+.chk{flex:none;width:50px;height:50px;border-radius:50%;background:var(--teal);display:grid;place-items:center}
+
+/* S1 */
+#s1-c{font-size:168px;white-space:nowrap;color:var(--orange);text-shadow:0 14px 0 rgba(0,0,0,.25),0 0 80px rgba(255,106,31,.45)}
+/* S2 */
+#s2-num{font-size:214px;color:var(--orange);font-variant-numeric:tabular-nums;text-shadow:0 0 90px rgba(255,106,31,.5)}
+.ice{background:linear-gradient(180deg,#FFFFFF 0%,#BFEAFF 50%,#62C3FF 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(140,210,255,.7))}
+#frost{position:absolute;inset:0;z-index:6;opacity:0;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 50%,rgba(170,225,255,0) 40%,rgba(170,225,255,.18) 75%,rgba(225,245,255,.5) 100%);
+  box-shadow:inset 0 0 120px rgba(200,240,255,.55)}
+/* S3 */
+#s3 .card{background:#fff;color:var(--navy);box-shadow:0 12px 30px rgba(16,39,74,.10)}
+#s3 .num{background:#EEE8DC;color:var(--navy)}
+#s3 .hot{background:#FFE7DA;color:#B23C00}
+#s3 .hot .num{background:var(--orange);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.chip{font-size:28px;font-weight:700;padding:8px 16px;border-radius:12px;background:#F2EDE3;border:2px solid #E4DCCB;color:#3A4A63}
+#s3-stamp{position:absolute;left:110px;right:110px;top:770px;padding:34px 20px 40px;border-radius:34px;background:var(--orange);
+  color:#fff;text-align:center;transform:rotate(-7deg);box-shadow:0 30px 60px rgba(178,60,0,.45);border:8px solid #fff}
+#s3-stamp .k{font-weight:800;font-size:46px;letter-spacing:.16em}
+#s3-stamp .v{font-weight:900;font-size:150px;letter-spacing:-.03em;line-height:1}
+#s3-timer{position:absolute;left:0;right:0;top:1300px;display:flex;justify-content:center}
+#s3-timer .pill{background:var(--navy);color:#fff;font-size:44px}
+/* S4 */
+#s4 .card{background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.16);color:#fff;font-size:44px}
+/* S5 */
+#rays{position:absolute;left:-560px;top:-140px;width:2200px;height:2200px;border-radius:50%;opacity:0;
+  background:repeating-conic-gradient(rgba(255,255,255,.13) 0deg 9deg,rgba(255,255,255,0) 9deg 18deg);
+  -webkit-mask-image:radial-gradient(circle,#000 0%,#000 25%,transparent 62%);mask-image:radial-gradient(circle,#000 0%,#000 25%,transparent 62%)}
+#s5-ring{position:absolute;left:190px;top:610px;width:700px;height:700px;border-radius:50%;border:6px solid rgba(255,255,255,.55);opacity:0}
+.brand{font-size:196px}
+#s5-by{background:#fff;color:var(--teal);font-size:42px}
+/* S6 */
+#s6 .card{background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.14);color:#fff;font-size:42px}
+#s6 .num{background:var(--mint);color:var(--navy)}
+#s6 .hl{background:linear-gradient(90deg,#1FB5A3,#13897C);border-color:rgba(255,255,255,.35);font-weight:800}
+#s6 .hl .num{background:#fff;color:var(--teal)}
+.arrow{height:44px;display:flex;justify-content:center}
+#s6-doc{position:absolute;left:150px;right:150px;top:975px;background:#fff;color:var(--navy);border-radius:28px;padding:22px 34px 26px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+#s6-doc .t{font-size:30px;font-weight:700;color:#6B7A92;text-align:center;margin-bottom:12px}
+#s6-doc .r{display:flex;align-items:center;gap:18px;font-size:38px;font-weight:800;margin-top:10px}
+/* S7 */
+#s7 .card{background:#fff;color:var(--navy);font-size:46px;box-shadow:0 12px 30px rgba(16,39,74,.10);position:relative}
+#s7 .card .tx{position:relative}
+#s7 .card .st{position:absolute;left:-6px;right:-6px;top:52%;height:7px;border-radius:6px;background:var(--orange);transform-origin:0 50%;transform:scaleX(0)}
+/* S8 */
+.price{display:flex;align-items:center;gap:30px;padding:26px 36px;border-radius:30px;height:190px;
+  background:rgba(255,255,255,.09);border:2px solid rgba(255,255,255,.16)}
+.price .amt{flex:none;width:330px;font-weight:900;font-size:118px;letter-spacing:-.03em;color:var(--mint);font-variant-numeric:tabular-nums}
+.price .a{font-weight:800;font-size:40px}
+.price .u{font-weight:600;font-size:32px;opacity:.75;margin-top:6px}
+.price.first{background:#fff;color:var(--navy);border-color:#fff}
+.price.first .amt{color:var(--teal)}
+.bul{position:absolute;left:90px;right:90px;display:flex;align-items:center;gap:18px;font-weight:700;font-size:38px}
+.bul .chk{background:var(--mint)}
+/* S9 */
+#s9-mark{position:absolute;left:150px;right:150px;top:812px;height:150px;border-radius:24px;background:var(--navy);transform-origin:0 50%}
+#s9-phone{position:relative;background:#fff;color:var(--navy);font-size:76px;font-weight:900;padding:24px 56px;letter-spacing:-.01em;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.pring{position:absolute;inset:0;border-radius:999px;border:5px solid #fff;opacity:0}
+
+/* effects */
+#lines{position:absolute;inset:0;z-index:30;pointer-events:none;opacity:0;color:#fff}
+#confetti{position:absolute;inset:0;z-index:31;pointer-events:none}
+#confetti i{position:absolute;left:540px;top:960px;width:22px;height:34px;border-radius:5px;opacity:0}
+#flash{position:absolute;inset:0;z-index:40;background:#fff;opacity:0;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="50" data-width="1080" data-height="1920" data-fps="30">
+
+<div id="shake">
+
+<!-- S1: hook -->
+<section id="s1" class="scene bg-navy"><div class="inner">
+  <div class="glow" style="left:-260px;top:300px;width:900px;height:900px;background:radial-gradient(circle,rgba(255,106,31,.16),rgba(255,106,31,0) 65%)"></div>
+  <div class="c lbl" id="s1-a" style="top:560px;font-size:56px">Bila berlaku kematian...</div>
+  <div class="c h" id="s1-b" style="top:670px;font-size:124px">harta arwah</div>
+  <div class="c h" style="top:805px"><span class="w" id="s1-c">TAK BOLEH</span></div>
+  <div class="c h" id="s1-d" style="top:1010px;font-size:76px">terus diguna waris.</div>
+  <div class="c" style="top:1135px"><span class="pill" id="s1-e" style="background:rgba(94,230,201,.14);border:2px solid rgba(94,230,201,.5);color:var(--mint);font-size:42px">Kena tuntut ikut proses dulu.</span></div>
+</div></section>
+
+<!-- S2: stat -->
+<section id="s2" class="scene bg-navy"><div class="inner">
+  <div class="glow" id="s2-glow" style="left:40px;top:460px;width:1000px;height:1000px;background:radial-gradient(circle,rgba(255,106,31,.28),rgba(255,106,31,0) 62%);opacity:0"></div>
+  <div class="c" style="top:400px"><svg id="s2-lock" width="180" height="180" viewBox="0 0 24 24" fill="none" stroke="#FF6A1F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5" fill="#FF6A1F"/><path id="s2-shackle" d="M8 11V7.5a4 4 0 0 1 8 0V11"/><circle cx="12" cy="16" r="1.6" fill="#10274A" stroke="none"/></svg></div>
+  <div class="c lbl" id="s2-lbl" style="top:630px;font-size:46px">Statistik terkini</div>
+  <div class="c h" style="top:700px"><span class="w" id="s2-num">RM0.0</span></div>
+  <div class="c h" id="s2-bil" style="top:935px;font-size:136px;letter-spacing:.01em">BILION</div>
+  <div class="c h" id="s2-beku" style="top:1135px;font-size:68px">harta pusaka masih <span class="w ice" id="s2-ice" style="font-size:96px">BEKU</span></div>
+  <div class="c lbl" id="s2-sub" style="top:1270px;font-size:44px">tak dapat diuruskan oleh waris.</div>
+  <div id="frost"></div>
+</div></section>
+
+<!-- S3: normal process -->
+<section id="s3" class="scene bg-cream"><div class="inner">
+  <div class="c h" id="s3-t" style="top:300px;font-size:80px;color:var(--navy)">Proses biasa:<br>waris urus <span class="or">sendiri</span></div>
+  <div class="stack" id="s3-list" style="top:520px">
+    <div class="card"><span class="num">1</span><span>Sijil kematian &amp; dokumen arwah</span></div>
+    <div class="card"><span class="num">2</span><span>Kumpul <span class="or">semua</span> waris &amp; capai muafakat</span></div>
+    <div class="card"><span class="num">3</span><div>Pilih saluran ikut nilai harta<div class="chips"><span class="chip">Pejabat Tanah</span><span class="chip">Amanah Raya</span><span class="chip">Mahkamah Tinggi</span><span class="chip">Peguam</span></div></div></div>
+    <div class="card"><span class="num">4</span><span>Bicara, bon penjamin, letter admin...</span></div>
+    <div class="card hot"><span class="num">5</span><span>Baru dapat Surat Kuasa &amp; Perintah Pembahagian</span></div>
+  </div>
+  <div id="s3-timer"><span class="pill"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#5EE6C9" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/></svg><span id="s3-mon">Bulan 1</span></span></div>
+  <div id="s3-stamp" data-layout-allow-overlap><div class="k">BIASANYA</div><div class="v">1 TAHUN+</div></div>
+</div></section>
+
+<!-- S4: why stuck -->
+<section id="s4" class="scene bg-navy"><div class="inner">
+  <div class="c h" id="s4-t1" style="top:500px;font-size:96px">Kenapa ramai</div>
+  <div class="c h" style="top:610px"><span class="w or" id="s4-t2" style="font-size:120px">tersangkut?</span></div>
+  <div class="stack" style="top:840px;gap:28px">
+    <div class="card" id="s4-a"><span class="xic"><svg width="34" height="34" viewBox="0 0 24 24" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span>Tiada muafakat / tiada masa</div>
+    <div class="card" id="s4-b"><span class="xic"><svg width="34" height="34" viewBox="0 0 24 24" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span>Prosedur tuntutan yang rumit</div>
+    <div class="card" id="s4-c"><span class="xic"><svg width="34" height="34" viewBox="0 0 24 24" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span>Beban kos &amp; ulang-alik</div>
+  </div>
+</div></section>
+
+<!-- S5: brand reveal -->
+<section id="s5" class="scene bg-teal"><div class="inner">
+  <div id="rays"></div>
+  <div id="s5-ring"></div>
+  <div class="c h" id="s5-q" style="top:690px;font-size:96px">Ada cara yang<br>lebih mudah.</div>
+  <div class="c h brand" style="top:735px"><span class="w" id="s5-k">KHAIRAT</span></div>
+  <div class="c h brand" style="top:935px"><span class="w" id="s5-p" style="color:#9BFBE6">PUSAKA</span></div>
+  <div class="c" style="top:1185px"><span class="pill" id="s5-by">oleh Wasiyyah Berhad</span></div>
+</div></section>
+
+<!-- S6: with Khairat Pusaka -->
+<section id="s6" class="scene bg-navy"><div class="inner">
+  <div class="c h" id="s6-t" style="top:320px;font-size:68px">Dengan <span class="mi">Khairat Pusaka:</span></div>
+  <div class="stack" style="top:450px;gap:0">
+    <div class="card" id="s6-a"><span class="num">1</span>Berlaku kematian</div>
+    <div class="arrow" id="s6-ar1"><svg width="40" height="44" viewBox="0 0 24 26" fill="none" stroke="#5EE6C9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M5 15l7 7 7-7"/></svg></div>
+    <div class="card hl" id="s6-b"><span class="num">2</span><span style="flex:1">Waris call Wasiyyah</span><svg id="s6-ph" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></div>
+    <div class="arrow" id="s6-ar2"><svg width="40" height="44" viewBox="0 0 24 26" fill="none" stroke="#5EE6C9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M5 15l7 7 7-7"/></svg></div>
+    <div class="card" id="s6-c"><span class="num">3</span>Wasiyyah uruskan dari A sampai Z</div>
+  </div>
+  <div id="s6-doc">
+    <div class="t">Waris terima:</div>
+    <div class="r" id="s6-r1"><span class="chk"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Surat Kuasa Tadbir</div>
+    <div class="r" id="s6-r2"><span class="chk"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Perintah Pembahagian</div>
+  </div>
+  <div class="c h" id="s6-one" style="top:1270px;font-size:86px">Hanya <span class="w mi" id="s6-1" style="font-size:120px">1</span> panggilan.</div>
+</div></section>
+
+<!-- S7: no longer needed -->
+<section id="s7" class="scene bg-cream"><div class="inner">
+  <div class="c h" id="s7-t" style="top:480px;font-size:100px;color:var(--navy)">Waris <span class="w or" id="s7-tp">TAK PERLU</span><br>lagi:</div>
+  <div class="stack" style="top:790px;gap:28px">
+    <div class="card" id="s7-a"><span class="xic" id="s7-xa"><svg width="34" height="34" viewBox="0 0 24 24" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span class="tx">Pergi ke Amanah Raya<i class="st" id="s7-sa"></i></span></div>
+    <div class="card" id="s7-b"><span class="xic" id="s7-xb"><svg width="34" height="34" viewBox="0 0 24 24" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span class="tx">Cari peguam sendiri<i class="st" id="s7-sb"></i></span></div>
+    <div class="card" id="s7-c"><span class="xic" id="s7-xc"><svg width="34" height="34" viewBox="0 0 24 24" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span class="tx">Ke sana sini cari pihak lain<i class="st" id="s7-sc"></i></span></div>
+  </div>
+</div></section>
+
+<!-- S8: pricing -->
+<section id="s8" class="scene bg-navy"><div class="inner">
+  <div class="c h" id="s8-t" style="top:330px;font-size:100px">Caj <span class="mi">serendah</span></div>
+  <div class="stack" style="top:500px;gap:26px">
+    <div class="price first" id="s8-a"><span class="amt" id="s8-n1">RM30</span><div><div class="a">Aset bawah RM2 juta</div><div class="u">Umur bawah 60 tahun</div></div></div>
+    <div class="price" id="s8-b"><span class="amt" id="s8-n2">RM65</span><div><div class="a">Aset bawah RM5 juta</div><div class="u">Umur bawah 60 tahun</div></div></div>
+    <div class="price" id="s8-c"><span class="amt" id="s8-n3">RM85</span><div><div class="a">Aset bawah RM5 juta</div><div class="u">Umur 60 tahun ke atas</div></div></div>
+  </div>
+  <div class="bul" id="s8-x" style="top:1170px"><span class="chk"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#10274A" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Bayar maksimum <span class="mi">15 tahun</span> sahaja</span></div>
+  <div class="bul" id="s8-y" style="top:1250px"><span class="chk"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#10274A" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Meninggal awal? Baki bayaran <span class="mi">di-waive</span></span></div>
+</div></section>
+
+<!-- S9: CTA -->
+<section id="s9" class="scene bg-teal"><div class="inner">
+  <div class="c h" id="s9-q" style="top:470px;font-size:60px;font-weight:800;line-height:1.15">Berminat nak mudahkan<br>urusan waris?</div>
+  <div class="c h" id="s9-c" style="top:665px;font-size:104px">Contact</div>
+  <div id="s9-mark"></div>
+  <div class="c h" id="s9-e" style="top:815px;font-size:124px">Advisor Elsa</div>
+  <div class="c" style="top:1040px"><span class="pill" id="s9-phone"><i class="pring" id="pr1"></i><i class="pring" id="pr2"></i><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#11786D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>019-660 5789</span></div>
+  <div class="c" id="s9-s" style="top:1230px;font-size:42px;font-weight:700;opacity:.92">Kami bantu uruskan pusaka sampai selesai.</div>
+  <div class="c" id="s9-f" style="top:1330px;font-size:30px;font-weight:800;letter-spacing:.14em">WASIYYAH BERHAD · <span style="letter-spacing:.02em;font-weight:600">Khairat Pusaka</span></div>
+</div></section>
+
+</div><!-- /shake -->
+
+<div id="hdr" data-layout-ignore><span class="b">WASIYYAH BERHAD</span><span class="p">Khairat Pusaka</span></div>
+<div id="prog" data-layout-ignore><i id="prog-i"></i></div>
+<svg id="lines" data-layout-ignore viewBox="0 0 1080 1920" width="1080" height="1920"></svg>
+<div id="confetti" data-layout-ignore></div>
+<div id="flash" data-layout-ignore></div>
+
+<!-- audio -->
+<audio id="music" class="clip" src="assets/music.wav" data-start="0" data-duration="50" data-volume="0.8" data-track-index="1"></audio>
+<hf-audio-group id="sfx"></hf-audio-group>
+<audio id="a01" class="clip" src="assets/sfx/pop.wav" data-start="0.12" data-duration="0.12" data-volume="0.3" data-audio-group="sfx" data-track-index="4"></audio>
+<audio id="a02" class="clip" src="assets/sfx/whoosh.wav" data-start="0.95" data-duration="0.55" data-volume="0.35" data-audio-group="sfx" data-track-index="4"></audio>
+<audio id="a03" class="clip" src="assets/sfx/impact.wav" data-start="1.5" data-duration="1.4" data-volume="0.7" data-audio-group="sfx" data-track-index="4"></audio>
+<audio id="a04" class="clip" src="assets/sfx/stamp.wav" data-start="1.52" data-duration="0.35" data-volume="0.55" data-audio-group="sfx" data-track-index="5"></audio>
+<audio id="a05" class="clip" src="assets/sfx/swish.wav" data-start="2.5" data-duration="0.32" data-volume="0.3" data-audio-group="sfx" data-track-index="4"></audio>
+<audio id="a06" class="clip" src="assets/sfx/pop.wav" data-start="2.75" data-duration="0.12" data-volume="0.3" data-audio-group="sfx" data-track-index="4"></audio>
+<audio id="a07" class="clip" src="assets/sfx/whoosh.wav" data-start="3.82" data-duration="0.55" data-volume="0.4" data-audio-group="sfx" data-track-index="4"></audio>
+<audio id="a08" class="clip" src="assets/sfx/lock.wav" data-start="4.1" data-duration="0.5" data-volume="0.6" data-audio-group="sfx" data-track-index="4"></audio>
+<audio id="a09" class="clip" src="assets/sfx/riser.wav" data-start="4.6" data-duration="1.6" data-volume="0.35" data-audio-group="sfx" data-track-index="5"></audio>
+<audio id="a10" class="clip" src="assets/sfx/impact.wav" data-start="6.2" data-duration="1.4" data-volume="0.7" data-audio-group="sfx" data-track-index="4"></audio>
+<audio id="a11" class="clip" src="assets/sfx/stamp.wav" data-start="7.0" data-duration="0.35" data-volume="0.45" data-audio-group="sfx" data-track-index="5"></audio>
+<audio id="a12" class="clip" src="assets/sfx/pop.wav" data-start="8.0" data-duration="0.12" data-volume="0.25" data-audio-group="sfx" data-track-index="4"></audio>
+<audio id="a13" class="clip" src="assets/sfx/whoosh.wav" data-start="9.7" data-duration="0.55" data-volume="0.4" data-audio-group="sfx" data-track-index="4"></audio>
+<audio id="a14" class="clip" src="assets/sfx/pop.wav" data-start="10.8" data-duration="0.12" data-volume="0.35" data-audio-group="sfx" data-track-index="4"></audio>
+<audio id="a15" class="clip" src="assets/sfx/pop.wav" data-start="11.5" data-duration="0.12" data-volume="0.35" data-audio-group="sfx" data-track-index="5"></audio>
+<audio id="a16" class="clip" src="assets/sfx/pop.wav" data-start="12.2" data-duration="0.12" data-volume="0.35" data-audio-group="sfx" data-track-index="4"></audio>
+<audio id="a17" class="clip" src="assets/sfx/tick.wav" data-start="12.55" data-duration="0.05" data-volume="0.35" data-audio-group="sfx" data-track-index="5"></audio>
+<audio id="a18" class="clip" src="assets/sfx/tick.wav" data-start="12.67" data-duration="0.05" data-volume="0.35" data-audio-group="sfx" data-track-index="5"></audio>
+<audio id="a19" class="clip" src="assets/sfx/tick.wav" data-start="12.79" data-duration="0.05" data-volume="0.35" data-audio-group="sfx" data-track-index="5"></audio>
+<audio id="a20" class="clip" src="assets/sfx/tick.wav" data-start="12.91" data-duration="0.05" data-volume="0.35" data-audio-group="sfx" data-track-index="5"></audio>
+<audio id="a21" class="clip" src="assets/sfx/pop.wav" data-start="13.2" data-duration="0.12" data-volume="0.35" data-audio-group="sfx" data-track-index="4"></audio>
+<audio id="a22" class="clip" src="assets/sfx/pop.wav" data-start="13.9" data-duration="0.12" data-volume="0.35" data-audio-group="sfx" data-track-index="5"></audio>
+<audio id="a23" class="clip" src="assets/sfx/clock.wav" data-start="14.4" data-duration="1.6" data-volume="0.4" data-audio-group="sfx" data-track-index="4"></audio>
+<audio id="a24" class="clip" src="assets/sfx/impact.wav" data-start="16.0" data-duration="1.4" data-volume="0.75" data-audio-group="sfx" data-track-index="5"></audio>
+<audio id="a25" class="clip" src="assets/sfx/stamp.wav" data-start="16.02" data-duration="0.35" data-volume="0.6" data-audio-group="sfx" data-track-index="4"></audio>
+<audio id="a26" class="clip" src="assets/sfx/whoosh.wav" data-start="17.7" data-duration="0.55" data-volume="0.4" data-audio-group="sfx" data-track-index="4"></audio>
+<audio id="a27" class="clip" src="assets/sfx/stamp.wav" data-start="18.8" data-duration="0.35" data-volume="0.5" data-audio-group="sfx" data-track-index="4"></audio>
+<audio id="a28" class="clip" src="assets/sfx/stamp.wav" data-start="19.5" data-duration="0.35" data-volume="0.5" data-audio-group="sfx" data-track-index="4"></audio>
+<audio id="a29" class="clip" src="assets/sfx/stamp.wav" data-start="20.2" data-duration="0.35" data-volume="0.5" data-audio-group="sfx" data-track-index="4"></audio>
+<audio id="a30" class="clip" src="assets/sfx/whoosh.wav" data-start="21.8" data-duration="0.55" data-volume="0.4" data-audio-group="sfx" data-track-index="5"></audio>
+<audio id="a31" class="clip" src="assets/sfx/pop.wav" data-start="22.3" data-duration="0.12" data-volume="0.25" data-audio-group="sfx" data-track-index="4"></audio>
+<audio id="a32" class="clip" src="assets/sfx/impact.wav" data-start="24.0" data-duration="1.4" data-volume="0.65" data-audio-group="sfx" data-track-index="4"></audio>
+<audio id="a33" class="clip" src="assets/sfx/ding.wav" data-start="24.05" data-duration="1.2" data-volume="0.45" data-audio-group="sfx" data-track-index="5"></audio>
+<audio id="a34" class="clip" src="assets/sfx/pop.wav" data-start="24.8" data-duration="0.12" data-volume="0.3" data-audio-group="sfx" data-track-index="4"></audio>
+<audio id="a35" class="clip" src="assets/sfx/whoosh.wav" data-start="27.7" data-duration="0.55" data-volume="0.4" data-audio-group="sfx" data-track-index="4"></audio>
+<audio id="a36" class="clip" src="assets/sfx/pop.wav" data-start="28.5" data-duration="0.12" data-volume="0.3" data-audio-group="sfx" data-track-index="5"></audio>
+<audio id="a37" class="clip" src="assets/sfx/ring.wav" data-start="29.3" data-duration="1.0" data-volume="0.4" data-audio-group="sfx" data-track-index="4"></audio>
+<audio id="a38" class="clip" src="assets/sfx/pop.wav" data-start="30.3" data-duration="0.12" data-volume="0.3" data-audio-group="sfx" data-track-index="5"></audio>
+<audio id="a39" class="clip" src="assets/sfx/swish.wav" data-start="30.95" data-duration="0.32" data-volume="0.3" data-audio-group="sfx" data-track-index="4"></audio>
+<audio id="a40" class="clip" src="assets/sfx/ding.wav" data-start="31.35" data-duration="1.2" data-volume="0.35" data-audio-group="sfx" data-track-index="5"></audio>
+<audio id="a41" class="clip" src="assets/sfx/impact.wav" data-start="32.2" data-duration="1.4" data-volume="0.55" data-audio-group="sfx" data-track-index="4"></audio>
+<audio id="a42" class="clip" src="assets/sfx/whoosh.wav" data-start="33.7" data-duration="0.55" data-volume="0.4" data-audio-group="sfx" data-track-index="5"></audio>
+<audio id="a43" class="clip" src="assets/sfx/pop.wav" data-start="34.55" data-duration="0.12" data-volume="0.3" data-audio-group="sfx" data-track-index="4"></audio>
+<audio id="a44" class="clip" src="assets/sfx/stamp.wav" data-start="34.95" data-duration="0.35" data-volume="0.5" data-audio-group="sfx" data-track-index="5"></audio>
+<audio id="a45" class="clip" src="assets/sfx/pop.wav" data-start="35.2" data-duration="0.12" data-volume="0.3" data-audio-group="sfx" data-track-index="4"></audio>
+<audio id="a46" class="clip" src="assets/sfx/stamp.wav" data-start="35.6" data-duration="0.35" data-volume="0.5" data-audio-group="sfx" data-track-index="5"></audio>
+<audio id="a47" class="clip" src="assets/sfx/pop.wav" data-start="35.85" data-duration="0.12" data-volume="0.3" data-audio-group="sfx" data-track-index="4"></audio>
+<audio id="a48" class="clip" src="assets/sfx/stamp.wav" data-start="36.25" data-duration="0.35" data-volume="0.5" data-audio-group="sfx" data-track-index="5"></audio>
+<audio id="a49" class="clip" src="assets/sfx/whoosh.wav" data-start="37.7" data-duration="0.55" data-volume="0.4" data-audio-group="sfx" data-track-index="4"></audio>
+<audio id="a50" class="clip" src="assets/sfx/cash.wav" data-start="38.75" data-duration="0.6" data-volume="0.45" data-audio-group="sfx" data-track-index="4"></audio>
+<audio id="a51" class="clip" src="assets/sfx/cash.wav" data-start="39.45" data-duration="0.6" data-volume="0.45" data-audio-group="sfx" data-track-index="5"></audio>
+<audio id="a52" class="clip" src="assets/sfx/cash.wav" data-start="40.15" data-duration="0.6" data-volume="0.45" data-audio-group="sfx" data-track-index="4"></audio>
+<audio id="a53" class="clip" src="assets/sfx/ding.wav" data-start="41.3" data-duration="1.2" data-volume="0.3" data-audio-group="sfx" data-track-index="5"></audio>
+<audio id="a54" class="clip" src="assets/sfx/pop.wav" data-start="42.0" data-duration="0.12" data-volume="0.3" data-audio-group="sfx" data-track-index="4"></audio>
+<audio id="a55" class="clip" src="assets/sfx/whoosh.wav" data-start="43.7" data-duration="0.55" data-volume="0.4" data-audio-group="sfx" data-track-index="5"></audio>
+<audio id="a56" class="clip" src="assets/sfx/impact.wav" data-start="44.8" data-duration="1.4" data-volume="0.55" data-audio-group="sfx" data-track-index="4"></audio>
+<audio id="a57" class="clip" src="assets/sfx/ding.wav" data-start="45.6" data-duration="1.2" data-volume="0.4" data-audio-group="sfx" data-track-index="5"></audio>
+<audio id="a58" class="clip" src="assets/sfx/pop.wav" data-start="46.4" data-duration="0.12" data-volume="0.3" data-audio-group="sfx" data-track-index="4"></audio>
+<audio id="a59" class="clip" src="assets/sfx/pop.wav" data-start="47.0" data-duration="0.12" data-volume="0.3" data-audio-group="sfx" data-track-index="5"></audio>
+</div>
+
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+const $ = s => document.querySelector(s);
+
+// deterministic PRNG for decorative layouts
+let seed = 11;
+const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+
+// split elements marked data-split into word spans
+document.querySelectorAll('[data-split]').forEach(el => {
+  el.innerHTML = el.textContent.trim().split(/\s+/).map(w => `<span class="w">${w}</span>`).join(' ');
+});
+
+// speed lines
+const L = $('#lines');
+let lines = '';
+for (let i = 0; i < 56; i++) {
+  const a = (i / 56) * Math.PI * 2 + rnd() * 0.05;
+  const r0 = 430 + rnd() * 180, r1 = 1500;
+  const w = 3 + rnd() * 9;
+  const x0 = 540 + Math.cos(a) * r0, y0 = 960 + Math.sin(a) * r0;
+  const x1 = 540 + Math.cos(a) * r1, y1 = 960 + Math.sin(a) * r1;
+  lines += `<line x1="${x0.toFixed(1)}" y1="${y0.toFixed(1)}" x2="${x1.toFixed(1)}" y2="${y1.toFixed(1)}" stroke="currentColor" stroke-width="${w.toFixed(1)}" stroke-linecap="round" opacity="${(0.35 + rnd() * 0.5).toFixed(2)}"/>`;
+}
+L.innerHTML = lines;
+
+// confetti
+const C = $('#confetti');
+const cols = ['#FFFFFF', '#9BFBE6', '#FF6A1F', '#FFD166', '#5EE6C9'];
+const conf = [];
+for (let i = 0; i < 48; i++) {
+  const el = document.createElement('i');
+  el.style.background = cols[i % cols.length];
+  const sz = 0.6 + rnd() * 0.8;
+  el.style.width = (16 * sz).toFixed(0) + 'px';
+  el.style.height = (26 * sz).toFixed(0) + 'px';
+  C.appendChild(el);
+  const a = rnd() * Math.PI * 2;
+  const d = 380 + rnd() * 520;
+  conf.push({ el, dx: Math.cos(a) * d, dy: Math.sin(a) * d * 0.8 - 160, fall: 500 + rnd() * 500, rot: (rnd() - 0.5) * 900 });
+}
+
+// ---------- helpers ----------
+const IN = (s, t, o = {}) => tl.fromTo(s, { autoAlpha: 0, y: o.y ?? 50, x: o.x ?? 0, scale: o.s ?? 0.9 },
+  { autoAlpha: 1, y: 0, x: 0, scale: 1, duration: o.d ?? 0.4, ease: o.e ?? 'back.out(1.8)', stagger: o.st ?? 0, immediateRender: true }, t);
+const POP = (s, t, o = {}) => tl.fromTo(s, { autoAlpha: 0, scale: o.s ?? 0.2, rotation: o.r ?? 0 },
+  { autoAlpha: 1, scale: 1, rotation: o.r2 ?? 0, duration: o.d ?? 0.45, ease: o.e ?? 'back.out(2.6)', stagger: o.st ?? 0, immediateRender: true }, t);
+const SLAM = (s, t, o = {}) => tl.fromTo(s, { autoAlpha: 0, scale: o.s ?? 3.2, rotation: o.r ?? 0 },
+  { autoAlpha: 1, scale: 1, rotation: o.r2 ?? 0, duration: o.d ?? 0.22, ease: 'power4.in', immediateRender: true }, t);
+const SIDE = (s, t, dir, o = {}) => tl.fromTo(s, { autoAlpha: 0, x: dir * 1100, rotation: dir * 6 },
+  { autoAlpha: 1, x: 0, rotation: 0, duration: o.d ?? 0.32, ease: 'expo.out', immediateRender: true }, t);
+const OUT = (s, t, d = 0.25) => tl.to(s, { autoAlpha: 0, y: -40, duration: d, ease: 'power2.in' }, t);
+const BUMP = (s, t, k = 1.08, d = 0.22) => tl.fromTo(s, { scale: k }, { scale: 1, duration: d, ease: 'power2.out', immediateRender: false }, t);
+const COUNT = (s, a, b, t, d, f, e = 'power3.out') => {
+  const el = $(s); const o = { v: a };
+  tl.fromTo(o, { v: a }, { v: b, duration: d, ease: e, immediateRender: false, onUpdate: () => { el.textContent = f(o.v); } }, t);
+};
+const SHAKE = (t, amp = 22, n = 7) => {
+  for (let i = 0; i < n; i++) {
+    const k = amp * (1 - i / n);
+    tl.to('#shake', { x: (i % 2 ? -1 : 1) * k * (0.6 + 0.4 * ((i * 7) % 3) / 2), y: (i % 3 - 1) * k * 0.8, rotation: (i % 2 ? -1 : 1) * k * 0.03, duration: 0.035, ease: 'none' }, t + i * 0.035);
+  }
+  tl.to('#shake', { x: 0, y: 0, rotation: 0, duration: 0.05, ease: 'none' }, t + n * 0.035);
+};
+const FLASH = (t, op = 0.85, d = 0.25) => tl.fromTo('#flash', { opacity: op }, { opacity: 0, duration: d, ease: 'power2.out', immediateRender: false }, t);
+const LINES = (t, color = '#ffffff', d = 0.55) => {
+  tl.set('#lines', { color }, t);
+  tl.fromTo('#lines', { opacity: 1, scale: 0.85, rotation: 0, transformOrigin: '50% 50%' },
+    { opacity: 0, scale: 1.2, rotation: 4, duration: d, ease: 'power2.out', immediateRender: false }, t);
+};
+const CONFETTI = (t) => {
+  conf.forEach((c, i) => {
+    tl.fromTo(c.el, { opacity: 1, x: 0, y: 0, rotation: 0 },
+      { x: c.dx, y: c.dy, rotation: c.rot * 0.5, duration: 0.7, ease: 'power3.out', immediateRender: false }, t);
+    tl.to(c.el, { y: c.dy + c.fall, rotation: c.rot, opacity: 0, duration: 1.6, ease: 'power1.in' }, t + 0.7);
+  });
+};
+const HDR = (t, col) => tl.to('#hdr', { color: col, duration: 0.2 }, t);
+const PROG_BG = (t, col) => tl.to('#prog', { backgroundColor: col, duration: 0.2 }, t);
+const PUSH = (id, t0, t1, k = 1.05) => tl.fromTo(`#${id} .inner`, { scale: 1 }, { scale: k, duration: t1 - t0, ease: 'none', immediateRender: false }, t0);
+
+// transitions
+const show = (id, t) => tl.set('#' + id, { autoAlpha: 1, xPercent: 0, scale: 1, clipPath: 'none' }, t);
+const hide = (id, t) => tl.set('#' + id, { autoAlpha: 0 }, t);
+const whip = (a, b, t, dir = 1) => {
+  show(b, t);
+  tl.fromTo('#' + b, { xPercent: 100 * dir }, { xPercent: 0, duration: 0.42, ease: 'expo.out', immediateRender: false }, t);
+  tl.to('#' + a, { xPercent: -45 * dir, duration: 0.42, ease: 'expo.out' }, t);
+  tl.fromTo('#shake', { filter: 'blur(10px)' }, { filter: 'blur(0px)', duration: 0.3, ease: 'power2.out', immediateRender: false }, t);
+  hide(a, t + 0.42);
+};
+const iris = (a, b, t, at = '50% 50%') => {
+  show(b, t);
+  tl.fromTo('#' + b, { clipPath: `circle(0% at ${at})` }, { clipPath: `circle(150% at ${at})`, duration: 0.55, ease: 'power3.inOut', immediateRender: false }, t);
+  tl.to(`#${a} .inner`, { scale: 0.92, duration: 0.55, ease: 'power3.in' }, t);
+  hide(a, t + 0.55);
+  tl.set('#' + b, { clipPath: 'none' }, t + 0.56);
+};
+const zoomThrough = (a, b, t) => {
+  tl.to('#' + a, { scale: 2.4, autoAlpha: 0, duration: 0.32, ease: 'power2.in' }, t);
+  show(b, t + 0.2);
+  tl.fromTo('#' + b, { scale: 0.55, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.45, ease: 'expo.out', immediateRender: false }, t + 0.2);
+  hide(a, t + 0.33);
+  FLASH(t + 0.22, 0.35, 0.2);
+};
+
+// global
+tl.fromTo('#prog-i', { scaleX: 0 }, { scaleX: 1, duration: 50, ease: 'none' }, 0);
+
+// ---------- S1 hook (0-4) ----------
+PUSH('s1', 0, 4, 1.06);
+tl.fromTo('#s1-a', { y: 0 }, { y: -10, duration: 0.9, ease: 'none' }, 0);
+SLAM('#s1-b', 0.95, { s: 2.2, d: 0.25 });
+SLAM('#s1-c', 1.45, { s: 3.6, r: -14, r2: -3, d: 0.2 });
+SHAKE(1.65, 30); FLASH(1.65, 0.7); LINES(1.65, '#FF6A1F');
+tl.to('#s1-a', { autoAlpha: 0.45, duration: 0.3 }, 1.7);
+IN('#s1-d', 2.5, { y: 60 });
+POP('#s1-e', 2.75, { s: 0.4 });
+BUMP('#s1-c', 3.0, 1.06); BUMP('#s1-c', 3.5, 1.06);
+
+// ---------- S2 stat (4-10) ----------
+zoomThrough('s1', 's2', 3.82);
+PUSH('s2', 4.05, 10.2, 1.05);
+SLAM('#s2-lock', 4.1, { s: 2.6, r: 20, d: 0.22 });
+tl.fromTo('#s2-shackle', { y: -3 }, { y: 0, duration: 0.12, ease: 'power4.in', immediateRender: true }, 4.25);
+SHAKE(4.32, 14, 5);
+IN('#s2-lbl', 4.5, { y: 20, s: 1, e: 'power3.out' });
+POP('#s2-num', 4.6, { s: 0.5, d: 0.35 });
+COUNT('#s2-num', 0, 66.6, 4.6, 1.6, v => 'RM' + v.toFixed(1), 'power2.in');
+tl.set('#s2-num', { textContent: 'RM0.0' }, 0);
+SLAM('#s2-bil', 6.2, { s: 2.6, d: 0.18 });
+BUMP('#s2-num', 6.2, 1.16, 0.35);
+SHAKE(6.38, 26); FLASH(6.38, 0.55); LINES(6.38, '#FF6A1F');
+tl.fromTo('#s2-glow', { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.5, ease: 'power2.out', immediateRender: true }, 6.38);
+IN('#s2-beku', 6.8, { y: 40 });
+SLAM('#s2-ice', 7.0, { s: 2.4, r: 8, r2: 0, d: 0.2 });
+tl.fromTo('#frost', { opacity: 0, scale: 1.1 }, { opacity: 1, scale: 1, duration: 0.2, ease: 'power2.out', immediateRender: true }, 7.2);
+tl.to('#frost', { opacity: 0.35, duration: 1.2, ease: 'power2.inOut' }, 7.5);
+SHAKE(7.2, 10, 5);
+IN('#s2-sub', 8.0, { y: 30, s: 1, e: 'power3.out' });
+
+// ---------- S3 normal process (10-18) ----------
+HDR(9.7, '#10274A'); PROG_BG(9.7, 'rgba(16,39,74,.15)');
+iris('s2', 's3', 9.7);
+PUSH('s3', 10.2, 18.2, 1.04);
+IN('#s3-t', 10.0, { y: -60, s: 1, d: 0.5, e: 'expo.out' });
+const s3cards = document.querySelectorAll('#s3-list .card');
+[10.8, 11.5, 12.2, 13.2, 13.9].forEach((t, i) => SIDE(s3cards[i], t, i % 2 ? 1 : -1));
+POP('#s3-list .chip', 12.55, { st: 0.12, s: 0.3, d: 0.3 });
+POP('#s3-timer .pill', 14.35, { s: 0.4 });
+COUNT('#s3-mon', 1, 12, 14.45, 1.45, v => 'Bulan ' + Math.round(v), 'power1.in');
+tl.set('#s3-mon', { textContent: 'Bulan 1' }, 0);
+tl.set('#s3-mon', { textContent: 'Bulan 12+' }, 15.95);
+tl.to('#s3-list', { opacity: 0.35, filter: 'blur(3px)', duration: 0.25 }, 15.95);
+SLAM('#s3-stamp', 15.85, { s: 3.4, r: -25, r2: -7, d: 0.17 });
+SHAKE(16.02, 32); FLASH(16.02, 0.6); LINES(16.02, '#FF6A1F');
+BUMP('#s3-stamp', 16.5, 1.05); BUMP('#s3-stamp', 17.0, 1.05);
+
+// ---------- S4 why stuck (18-22) ----------
+HDR(17.7, '#ffffff'); PROG_BG(17.7, 'rgba(255,255,255,.18)');
+whip('s3', 's4', 17.7, 1);
+PUSH('s4', 17.8, 22.2, 1.05);
+IN('#s4-t1', 18.0, { y: 40 });
+SLAM('#s4-t2', 18.3, { s: 2.6, r: -8, r2: 0, d: 0.2 });
+tl.to('#s4-t2', { rotation: 3, duration: 0.12, yoyo: true, repeat: 5, ease: 'sine.inOut' }, 18.6);
+SIDE('#s4-a', 18.72, -1); SHAKE(18.8, 12, 4);
+SIDE('#s4-b', 19.42, 1); SHAKE(19.5, 12, 4);
+SIDE('#s4-c', 20.12, -1); SHAKE(20.2, 12, 4);
+POP('#s4 .xic', 18.8, { st: 0.7, s: 0.2, r: -90 });
+
+// ---------- S5 brand reveal (22-28) ----------
+iris('s4', 's5', 21.8);
+tl.set(['#s5-k', '#s5-p', '#s5-by'], { autoAlpha: 0 }, 0);
+const q = $('#s5-q');
+q.innerHTML = q.innerHTML.split('<br>').map(l => l.trim().split(/\s+/).map(w => `<span class="w">${w}</span>`).join(' ')).join('<br>');
+POP('#s5-q .w', 22.25, { st: 0.18, s: 0.3, d: 0.4 });
+tl.to('#s5-q', { scale: 1.08, duration: 0.78, ease: 'none' }, 23.0);
+tl.to('#s5-q', { scale: 0.2, autoAlpha: 0, duration: 0.22, ease: 'power3.in' }, 23.78);
+SLAM('#s5-k', 23.95, { s: 3.4, d: 0.12 });
+SLAM('#s5-p', 24.08, { s: 3.4, d: 0.12 });
+FLASH(24.0, 1, 0.4); SHAKE(24.1, 34, 8); LINES(24.05, '#ffffff', 0.7); CONFETTI(24.05);
+tl.fromTo('#rays', { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.5, ease: 'power2.out', immediateRender: true }, 24.0);
+tl.fromTo('#rays', { rotation: 0 }, { rotation: 70, duration: 4.2, ease: 'none', immediateRender: false }, 24.0);
+tl.fromTo('#s5-ring', { opacity: 0.9, scale: 0.4 }, { opacity: 0, scale: 1.5, duration: 0.8, ease: 'power2.out', immediateRender: false }, 24.05);
+POP('#s5-by', 24.8, { s: 0.3 });
+[25.0, 25.5, 26.0, 26.5, 27.0, 27.5].forEach(t => { BUMP('#s5-k', t, 1.045, 0.25); BUMP('#s5-p', t + 0.02, 1.045, 0.25); });
+
+// ---------- S6 with Khairat Pusaka (28-34) ----------
+whip('s5', 's6', 27.7, 1);
+PUSH('s6', 27.8, 34.2, 1.04);
+IN('#s6-t', 28.0, { y: -50, s: 1, d: 0.45, e: 'expo.out' });
+SIDE('#s6-a', 28.45, -1);
+IN('#s6-ar1', 28.95, { y: -30, s: 1, d: 0.25 });
+POP('#s6-b', 29.15, { s: 0.5 });
+for (let i = 0; i < 8; i++) tl.to('#s6-ph', { rotation: i % 2 ? -18 : 18, duration: 0.05, ease: 'none' }, 29.3 + i * 0.05);
+tl.to('#s6-ph', { rotation: 0, duration: 0.05 }, 29.7);
+for (let i = 0; i < 8; i++) tl.to('#s6-ph', { rotation: i % 2 ? -18 : 18, duration: 0.05, ease: 'none' }, 29.75 + i * 0.05);
+tl.to('#s6-ph', { rotation: 0, duration: 0.05 }, 30.15);
+IN('#s6-ar2', 30.05, { y: -30, s: 1, d: 0.25 });
+SIDE('#s6-c', 30.25, 1);
+tl.fromTo('#s6-doc', { autoAlpha: 0, y: 260, rotation: 6 }, { autoAlpha: 1, y: 0, rotation: 0, duration: 0.5, ease: 'back.out(1.6)', immediateRender: true }, 30.95);
+POP('#s6-r1 .chk', 31.35, { s: 0.2 }); POP('#s6-r2 .chk', 31.6, { s: 0.2 });
+IN('#s6-one', 32.0, { y: 40, d: 0.3 });
+SLAM('#s6-1', 32.15, { s: 3.6, d: 0.15 });
+SHAKE(32.3, 18, 6); LINES(32.3, '#5EE6C9', 0.5);
+BUMP('#s6-1', 32.75, 1.2, 0.3); BUMP('#s6-1', 33.25, 1.2, 0.3);
+
+// ---------- S7 no longer needed (34-38) ----------
+HDR(33.7, '#10274A'); PROG_BG(33.7, 'rgba(16,39,74,.15)');
+whip('s6', 's7', 33.7, -1);
+PUSH('s7', 33.8, 38.2, 1.04);
+IN('#s7-t', 34.0, { y: 40, d: 0.35 });
+SLAM('#s7-tp', 34.2, { s: 2.4, r: -6, r2: 0, d: 0.18 });
+[['a', 34.55], ['b', 35.2], ['c', 35.85]].forEach(([k, t], i) => {
+  SIDE('#s7-' + k, t, i % 2 ? 1 : -1, { d: 0.28 });
+  tl.set('#s7-x' + k, { autoAlpha: 0 }, 0);
+  tl.fromTo('#s7-s' + k, { scaleX: 0 }, { scaleX: 1, duration: 0.18, ease: 'power2.out', immediateRender: true }, t + 0.38);
+  POP('#s7-x' + k, t + 0.4, { s: 2.5, e: 'power4.in', d: 0.15 });
+  tl.to(`#s7-${k} .tx`, { color: '#7D879A', duration: 0.2 }, t + 0.45);
+  SHAKE(t + 0.42, 10, 4);
+});
+
+// ---------- S8 pricing (38-44) ----------
+HDR(37.7, '#ffffff'); PROG_BG(37.7, 'rgba(255,255,255,.18)');
+zoomThrough('s7', 's8', 37.7);
+PUSH('s8', 38.1, 44.2, 1.04);
+IN('#s8-t', 38.1, { y: -40, d: 0.35 });
+[['a', 38.7, 30], ['b', 39.4, 65], ['c', 40.1, 85]].forEach(([k, t, v], i) => {
+  tl.fromTo('#s8-' + k, { autoAlpha: 0, rotationX: -85, transformPerspective: 900, transformOrigin: '50% 0%' },
+    { autoAlpha: 1, rotationX: 0, duration: 0.45, ease: 'back.out(1.6)', immediateRender: true }, t);
+  COUNT('#s8-n' + (i + 1), 0, v, t + 0.05, 0.5, x => 'RM' + Math.round(x));
+  tl.set('#s8-n' + (i + 1), { textContent: 'RM0' }, 0);
+  BUMP('#s8-n' + (i + 1), t + 0.55, 1.15, 0.25);
+});
+IN('#s8-x', 41.3, { x: -60, y: 0, s: 1, e: 'expo.out' });
+POP('#s8-x .chk', 41.3, { s: 0.2 });
+IN('#s8-y', 42.0, { x: -60, y: 0, s: 1, e: 'expo.out' });
+POP('#s8-y .chk', 42.0, { s: 0.2 });
+BUMP('#s8-a', 42.6, 1.04, 0.3); BUMP('#s8-a', 43.1, 1.04, 0.3);
+
+// ---------- S9 CTA (44-50) ----------
+iris('s8', 's9', 43.7);
+IN('#s9-q', 44.15, { y: 40, d: 0.4 });
+SLAM('#s9-c', 44.65, { s: 2.6, d: 0.16 });
+tl.fromTo('#s9-mark', { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: 'expo.out', immediateRender: true }, 44.85);
+SLAM('#s9-e', 44.8, { s: 2.8, d: 0.16 });
+SHAKE(44.97, 22, 6); FLASH(44.97, 0.45); LINES(44.97, '#ffffff');
+POP('#s9-phone', 45.55, { s: 0.3, d: 0.5 });
+for (let t = 46.0; t < 49.6; t += 0.5) {
+  BUMP('#s9-phone', t, 1.05, 0.25);
+  tl.fromTo(t % 1 === 0 ? '#pr1' : '#pr2', { opacity: 0.8, scale: 1 }, { opacity: 0, scale: 1.35, duration: 0.5, ease: 'power2.out', immediateRender: false }, t);
+}
+IN('#s9-s', 46.4, { y: 30, s: 1, e: 'power3.out' });
+IN('#s9-f', 47.0, { y: 20, s: 1, e: 'power3.out' });
+PUSH('s9', 44.2, 50, 1.03);
+
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = tl;
+})();
+</script>
+</body>
+</html>
