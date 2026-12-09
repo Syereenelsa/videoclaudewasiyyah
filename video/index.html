@@ -432,12 +432,9 @@
   <!-- S13 CTA (ending hook) -->
   <section class="scene" id="s13">
     <div class="icon" id="ctaIcon" style="width:150px;height:150px"><svg class="ic" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M12 11.5l3 1.2v2.4c0 2-1.4 3.1-3 3.5-1.6-.4-3-1.5-3-3.5v-2.4z"/></svg></div>
-    <div class="p" id="ctaPre" style="font-size:40px">Lebih baik rancang awal daripada menyesal.</div>
+    <div class="p" id="ctaPre" style="font-size:44px">Rancang lebih awal<br>untuk <b style="color:var(--cream)">mudahkan waris</b>.</div>
     <div class="h2" id="ctaQ">Nak urusan pusaka keluarga<br><span class="gold">lebih mudah?</span><div style="font-size:44px;font-weight:700;color:var(--muted);margin-top:14px">Ambil tindakan sekarang.</div></div>
-    <div class="logo" id="ctaYa" style="display:flex;align-items:center;gap:26px;padding:30px 48px"><div style="text-align:left"><div style="font-size:38px;font-weight:800;letter-spacing:.24em">BALAS</div><div class="n" style="font-size:86px;white-space:nowrap">NAK WASITAH</div></div>
-      <svg viewBox="0 0 24 24" style="width:84px;height:84px;fill:#1b1406"><path d="M4 4l17 8-17 8 3-8z"/></svg></div>
-    <div id="ctaBantu" style="border:3px solid var(--gold);color:var(--gold2);font-size:46px;font-weight:800;letter-spacing:.2em;padding:20px 50px;border-radius:20px">UNTUK SAYA BANTU</div>
-    <div id="ctaC"><div style="font-size:38px;color:var(--muted);font-weight:600">Penasihat Elsa</div><div style="font-size:84px;font-weight:900;color:var(--cream);margin-top:6px">019-660 5789</div></div>
+    <div class="logo" id="ctaYa" style="padding:34px 60px;text-align:center"><div style="font-size:36px;font-weight:800;letter-spacing:.24em">HUBUNGI ELSA</div><div class="n" style="font-size:100px;white-space:nowrap;margin-top:6px">019-660 5789</div></div>
   </section>
 
   <div id="progress"><i id="bar"></i></div>
@@ -692,8 +689,7 @@ scene('s13', 14, (w,t0)=>{
   tl.fromTo('#ctaYa',{autoAlpha:0,scale:.6},{autoAlpha:1,scale:1,duration:.6,ease:'back.out(1.8)'},n(166.6));
   fx('reveal', n(166.6), {g:.8});
   tl.to('#ctaYa',{scale:1.05,duration:.35,repeat:5,yoyo:true,ease:'sine.inOut'},n(166.6)+.8);
-  up('#ctaBantu', n(168.48));
-  up('#ctaC', n(168.9));                           fx('chime', n(168.9));
+  fx('chime', n(168.9));
 });
 const DURATION = +T.toFixed(3);
 window.SFX = SFX; window.VO = VO.filter(v=>!v.silent).map(v=>({a:v.a/SPD, b:v.b/SPD, at:v.at, src:v.src||VO_SRC})); window.VO_SRC = VO_SRC; window.VO_TEMPO = SPD;
