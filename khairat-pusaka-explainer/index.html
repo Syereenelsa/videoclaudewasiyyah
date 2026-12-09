@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+@font-face{font-family:'KPM';src:url('assets/fonts/JetBrainsMono-Medium.ttf');font-weight:500}
+@font-face{font-family:'KPM';src:url('assets/fonts/JetBrainsMono-SemiBold.ttf');font-weight:600}
+@font-face{font-family:'KPM';src:url('assets/fonts/JetBrainsMono-Bold.ttf');font-weight:700}
+@font-face{font-family:'KPM';src:url('assets/fonts/JetBrainsMono-ExtraBold.ttf');font-weight:800}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#EEF2F8}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:'KPM',monospace;color:#1F2B45;
+  background:linear-gradient(180deg,#F8F9FC 0%,#EEF2F8 55%,#E5EBF4 100%)}
+#glow{position:absolute;left:90px;top:560px;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(170,195,235,.35),rgba(170,195,235,0) 65%)}
+#floor{position:absolute;left:220px;top:1330px;width:640px;height:70px;border-radius:50%;background:radial-gradient(ellipse,rgba(31,43,69,.13),rgba(31,43,69,0) 70%)}
+#stage{position:absolute;inset:0}
+.sec{position:absolute;left:0;right:0;top:300px;text-align:center;font-weight:600;font-size:28px;letter-spacing:.08em;color:#5B6B85;visibility:hidden}
+.cap{visibility:hidden;position:absolute;left:100px;right:100px;top:365px;text-align:center;font-weight:800;font-size:52px;line-height:1.32;letter-spacing:-.01em}
+.w{display:inline-block;visibility:hidden}
+.scn{position:absolute;inset:0;visibility:hidden;transform-origin:50% 55%}
+.ab{position:absolute}
+.ctr{position:absolute;left:0;right:0;display:flex;justify-content:center}
+.card{background:#fff;border-radius:28px;box-shadow:0 22px 44px rgba(31,43,69,.10),0 3px 0 rgba(31,43,69,.04)}
+.chd{color:#fff;font-weight:800;font-size:34px;letter-spacing:.06em;text-align:center;padding:18px 0;border-radius:28px 28px 0 0}
+.pill{display:inline-flex;align-items:center;gap:12px;padding:16px 34px;border-radius:999px;font-weight:800;font-size:36px;box-shadow:0 10px 24px rgba(31,43,69,.12)}
+.sp{pointer-events:none}
+.odo{display:flex;gap:12px}
+.ob{position:relative;overflow:hidden;border-radius:16px;background:#1F2B45;color:#fff;font-weight:800;text-align:center;box-shadow:0 14px 30px rgba(31,43,69,.25)}
+.ob.st{color:#FFE7A3}
+.os{display:flex;flex-direction:column}
+.os b{display:block}
+#b-frost{position:absolute;inset:-6px;border-radius:20px;opacity:0;background:linear-gradient(160deg,rgba(220,240,255,.55),rgba(140,200,242,.35));box-shadow:inset 0 0 40px rgba(255,255,255,.9);border:4px solid rgba(180,220,250,.9)}
+.row{display:flex;align-items:center;gap:22px;padding:20px 34px;font-weight:700;font-size:31px;border-bottom:3px dashed #E6EAF1}
+.row:last-child{border-bottom:none;padding-bottom:28px}
+.row i{font-style:normal}
+.nb{flex:none;width:52px;height:52px;border-radius:50%;background:#1F2B45;color:#fff;display:grid;place-items:center;font-size:26px}
+#p-stamp{font-weight:800;font-size:110px;color:#E0561B;border:10px solid #E0561B;border-radius:24px;padding:6px 34px;background:rgba(255,255,255,.92);letter-spacing:-.02em}
+#s-q{width:240px;height:240px;border-radius:50%;background:#E0561B;color:#fff;font-weight:800;font-size:170px;line-height:240px;text-align:center;box-shadow:0 20px 40px rgba(224,86,27,.35)}
+.tile{width:280px;height:340px;display:flex;flex-direction:column;align-items:center;padding-top:40px}
+.ti{height:170px;display:flex;align-items:center}
+.tl{font-weight:800;font-size:30px;text-align:center;line-height:1.2;margin-top:16px}
+.xb{position:absolute;right:-16px;top:-16px;width:64px;height:64px}
+.node{width:120px;height:120px;border-radius:50%;color:#fff;font-weight:800;font-size:64px;line-height:120px;text-align:center;box-shadow:0 14px 28px rgba(31,43,69,.2)}
+.azc{width:110px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.azc .cb{width:64px;height:64px}
+.azc span{font-weight:700;font-size:22px;color:#5B6B85;white-space:nowrap}
+.doc{width:380px;height:480px;padding:36px 34px}
+.dhd{font-weight:800;font-size:33px;line-height:1.2;color:#1F2B45;margin-bottom:34px}
+.dln{height:14px;border-radius:7px;background:#E3E8F0;margin-bottom:22px}
+.seal{position:absolute;right:26px;bottom:26px;width:130px;height:130px}
+.trow{display:flex;align-items:center;gap:26px;padding:22px 34px;border-bottom:3px dashed #E6EAF1}
+.trow:last-child{border-bottom:none;padding-bottom:30px}
+.tt{position:relative;flex:1;font-weight:700;font-size:34px}
+.sk{position:absolute;left:-6px;right:-6px;top:50%;height:7px;border-radius:4px;background:#E0561B;transform-origin:0 50%;transform:scaleX(0)}
+.xs{flex:none;width:56px;height:56px}
+.grow{display:flex;align-items:center;gap:30px;padding:20px 40px;border-bottom:3px dashed #E6EAF1;font-weight:700;font-size:30px;color:#5B6B85}
+.grow:last-child{border-bottom:none}
+.grow b{width:150px;font-size:44px;color:#1E8C7E}
+.grow span:nth-of-type(1){width:330px;color:#1F2B45}
+#y-bar{display:flex;gap:8px;padding:18px;background:#fff;border-radius:24px;box-shadow:0 18px 36px rgba(31,43,69,.10)}
+.sg{display:block;width:48px;height:80px;border-radius:10px;background:#DCE3EE}
+.pin{width:64px;height:64px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#E0561B;color:#fff;font-weight:800;font-size:36px;display:grid;place-items:center}
+#k-q{display:flex;gap:18px;padding:40px 54px;border-radius:40px 40px 40px 8px}
+.dot{width:30px;height:30px;border-radius:50%;background:#9AA6BA;display:block}
+#k-av{width:150px;height:150px;margin:0 auto;border-radius:50%;background:#1E8C7E;color:#fff;font-weight:800;font-size:80px;line-height:150px}
+#k-btn{position:relative;overflow:hidden;margin-top:38px;display:flex;align-items:center;justify-content:center;gap:18px;background:#1E8C7E;color:#fff;font-weight:800;font-size:54px;padding:26px 0;border-radius:999px}
+#k-rip{position:absolute;left:50%;top:50%;width:900px;height:900px;margin:-450px 0 0 -450px;border-radius:50%;background:#fff;opacity:0}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="78.48" data-width="1080" data-height="1920" data-fps="30">
+<div id="glow" data-layout-ignore></div><div id="floor" data-layout-ignore></div>
+<div id="stage">
+<section class="scn" id="sc-harta"><div class="ctr " style="top:650px"><div class="fl"><div class="card" id="h-card" style="width:700px;height:480px">
+  <div class="chd" style="background:#1F2B45">HARTA ARWAH</div>
+  <div class="ab" id="h-house" style="left:50px;top:112px"><svg width="210" height="180" viewBox="0 0 210 180"><rect x="140" y="22" width="20" height="40" fill="#B84A3E"/>
+<polygon points="12,86 105,12 198,86" fill="#D9564A"/><rect x="32" y="80" width="146" height="92" rx="6" fill="#FFF4DA"/>
+<rect x="48" y="100" width="34" height="28" rx="4" fill="#F6CF62"/><rect x="128" y="100" width="34" height="28" rx="4" fill="#F6CF62"/>
+<rect x="90" y="116" width="30" height="56" rx="4" fill="#1E8C7E"/><circle cx="113" cy="146" r="3" fill="#fff"/></svg></div>
+  <div class="ab" id="h-car" style="left:430px;top:160px"><svg width="220" height="140" viewBox="0 0 220 140"><rect x="52" y="14" width="112" height="56" rx="18" fill="#5B7FDB"/>
+<rect x="64" y="24" width="40" height="30" rx="6" fill="#DCE6FF"/><rect x="112" y="24" width="40" height="30" rx="6" fill="#DCE6FF"/>
+<rect x="10" y="54" width="200" height="56" rx="22" fill="#6A8CE6"/><circle cx="58" cy="112" r="22" fill="#1F2B45"/><circle cx="58" cy="112" r="8" fill="#C9D3E6"/>
+<circle cx="162" cy="112" r="22" fill="#1F2B45"/><circle cx="162" cy="112" r="8" fill="#C9D3E6"/><rect x="190" y="68" width="14" height="10" rx="4" fill="#FFE08A"/></svg></div>
+  <div class="ab" id="h-money" style="left:262px;top:330px"><svg width="180" height="110" viewBox="0 0 180 110"><rect x="16" y="4" width="158" height="84" rx="12" fill="#3FA06A"/>
+<rect x="4" y="18" width="158" height="84" rx="12" fill="#6BCB8B"/><circle cx="83" cy="60" r="26" fill="#3FA06A"/>
+<text x="83" y="69" text-anchor="middle" font-family="KPM" font-weight="800" font-size="24" fill="#E9FFF0">RM</text></svg></div></div></div></div><div class="ab sp" id="h-sp1" style="left:150px;top:610px;width:54px;height:54px"><svg width="100%" height="100%" viewBox="0 0 40 40"><path d="M20 0c2 12 8 18 20 20-12 2-18 8-20 20-2-12-8-18-20-20C12 18 18 12 20 0z" fill="#F2C14E"/></svg></div><div class="ab sp" id="h-sp2" style="left:880px;top:640px;width:38px;height:38px"><svg width="100%" height="100%" viewBox="0 0 40 40"><path d="M20 0c2 12 8 18 20 20-12 2-18 8-20 20-2-12-8-18-20-20C12 18 18 12 20 0z" fill="#F2C14E"/></svg></div><div class="ctr " style="top:760px"><div id="h-lock"><svg width="240" height="270" viewBox="0 0 240 270"><path d="M62 118V82a58 58 0 0 1 116 0v36" fill="none" stroke="#8C98AD" stroke-width="26" stroke-linecap="round"/>
+<rect x="22" y="110" width="196" height="150" rx="30" fill="#E0561B"/><rect x="22" y="110" width="196" height="30" rx="15" fill="#F07A44"/>
+<circle cx="120" cy="178" r="20" fill="#1F2B45"/><rect x="111" y="186" width="18" height="40" rx="8" fill="#1F2B45"/></svg></div></div><div class="ctr " style="top:1190px"><span class="pill" id="h-pill" style="background:#fff;color:#1E8C7E;border:4px solid #1E8C7E">proses tuntutan wajib</span></div></section>
+<section class="scn" id="sc-beku"><div class="ctr " style="top:740px"><div class="fl" style="position:relative"><div class="odo" id="b-odo"><div class="ob st" style="width:118px;height:164px;font-size:112px;line-height:164px">R</div><div class="ob st" style="width:118px;height:164px;font-size:112px;line-height:164px">M</div><div class="ob" style="width:118px;height:164px"><div class="os" data-layout-ignore id="b-odo-d2" style="font-size:112px"><b style="height:164px;line-height:164px">0</b><b style="height:164px;line-height:164px">1</b><b style="height:164px;line-height:164px">2</b><b style="height:164px;line-height:164px">3</b><b style="height:164px;line-height:164px">4</b><b style="height:164px;line-height:164px">5</b><b style="height:164px;line-height:164px">6</b><b style="height:164px;line-height:164px">7</b><b style="height:164px;line-height:164px">8</b><b style="height:164px;line-height:164px">9</b><b style="height:164px;line-height:164px">0</b><b style="height:164px;line-height:164px">1</b><b style="height:164px;line-height:164px">2</b><b style="height:164px;line-height:164px">3</b><b style="height:164px;line-height:164px">4</b><b style="height:164px;line-height:164px">5</b><b style="height:164px;line-height:164px">6</b><b style="height:164px;line-height:164px">7</b><b style="height:164px;line-height:164px">8</b><b style="height:164px;line-height:164px">9</b></div></div><div class="ob" style="width:118px;height:164px"><div class="os" data-layout-ignore id="b-odo-d3" style="font-size:112px"><b style="height:164px;line-height:164px">0</b><b style="height:164px;line-height:164px">1</b><b style="height:164px;line-height:164px">2</b><b style="height:164px;line-height:164px">3</b><b style="height:164px;line-height:164px">4</b><b style="height:164px;line-height:164px">5</b><b style="height:164px;line-height:164px">6</b><b style="height:164px;line-height:164px">7</b><b style="height:164px;line-height:164px">8</b><b style="height:164px;line-height:164px">9</b><b style="height:164px;line-height:164px">0</b><b style="height:164px;line-height:164px">1</b><b style="height:164px;line-height:164px">2</b><b style="height:164px;line-height:164px">3</b><b style="height:164px;line-height:164px">4</b><b style="height:164px;line-height:164px">5</b><b style="height:164px;line-height:164px">6</b><b style="height:164px;line-height:164px">7</b><b style="height:164px;line-height:164px">8</b><b style="height:164px;line-height:164px">9</b></div></div><div class="ob st" style="width:64px;height:164px;font-size:112px;line-height:164px">.</div><div class="ob" style="width:118px;height:164px"><div class="os" data-layout-ignore id="b-odo-d5" style="font-size:112px"><b style="height:164px;line-height:164px">0</b><b style="height:164px;line-height:164px">1</b><b style="height:164px;line-height:164px">2</b><b style="height:164px;line-height:164px">3</b><b style="height:164px;line-height:164px">4</b><b style="height:164px;line-height:164px">5</b><b style="height:164px;line-height:164px">6</b><b style="height:164px;line-height:164px">7</b><b style="height:164px;line-height:164px">8</b><b style="height:164px;line-height:164px">9</b><b style="height:164px;line-height:164px">0</b><b style="height:164px;line-height:164px">1</b><b style="height:164px;line-height:164px">2</b><b style="height:164px;line-height:164px">3</b><b style="height:164px;line-height:164px">4</b><b style="height:164px;line-height:164px">5</b><b style="height:164px;line-height:164px">6</b><b style="height:164px;line-height:164px">7</b><b style="height:164px;line-height:164px">8</b><b style="height:164px;line-height:164px">9</b></div></div></div><div id="b-frost"></div></div></div><div class="ctr " style="top:940px"><span class="pill" id="b-bil" style="background:#1F2B45;color:#fff;font-size:50px;letter-spacing:.12em">BILION</span></div><div class="ab" id="b-s0" style="left:70px;top:620px;width:110px;height:110px"><svg width="100%" height="100%" viewBox="0 0 100 100"><g stroke="#8CC8F2" stroke-width="8" stroke-linecap="round" fill="none">
+<path d="M50 8v84M14 29l72 42M14 71l72-42"/><path d="M38 14l12 10 12-10M38 86l12-10 12 10"/></g></svg></div><div class="ab" id="b-s1" style="left:890px;top:640px;width:90px;height:90px"><svg width="100%" height="100%" viewBox="0 0 100 100"><g stroke="#8CC8F2" stroke-width="8" stroke-linecap="round" fill="none">
+<path d="M50 8v84M14 29l72 42M14 71l72-42"/><path d="M38 14l12 10 12-10M38 86l12-10 12 10"/></g></svg></div><div class="ab" id="b-s2" style="left:110px;top:950px;width:80px;height:80px"><svg width="100%" height="100%" viewBox="0 0 100 100"><g stroke="#8CC8F2" stroke-width="8" stroke-linecap="round" fill="none">
+<path d="M50 8v84M14 29l72 42M14 71l72-42"/><path d="M38 14l12 10 12-10M38 86l12-10 12 10"/></g></svg></div><div class="ab" id="b-s3" style="left:880px;top:930px;width:110px;height:110px"><svg width="100%" height="100%" viewBox="0 0 100 100"><g stroke="#8CC8F2" stroke-width="8" stroke-linecap="round" fill="none">
+<path d="M50 8v84M14 29l72 42M14 71l72-42"/><path d="M38 14l12 10 12-10M38 86l12-10 12 10"/></g></svg></div><div class="ctr " style="top:1130px"><span class="pill" id="b-pill" style="background:#E0561B;color:#fff">tak dapat diurus waris</span></div></section>
+<section class="scn" id="sc-proses"><div class="ctr " style="top:640px"><div class="fl"><div class="card" id="p-card" style="width:780px"><div class="chd" style="background:#E0561B">PROSES BIASA</div><div class="row" id="p-r0"><span class="nb">1</span><span>sijil kematian &amp; dokumen</span></div><div class="row" id="p-r1"><span class="nb">2</span><span>kumpul <i style='color:#E0561B'>semua</i> waris</span></div><div class="row" id="p-r2"><span class="nb">3</span><span>pilih saluran ikut nilai harta</span></div><div class="row" id="p-r3"><span class="nb">4</span><span>bicara, bon, letter admin</span></div><div class="row" id="p-r4"><span class="nb">5</span><span>baru dapat surat kuasa</span></div></div></div></div><div class="ab" id="p-cal" style="left:800px;top:570px"><svg width="170" height="170" viewBox="0 0 170 170"><rect x="10" y="22" width="150" height="138" rx="18" fill="#fff" stroke="#E3E8F0" stroke-width="4"/>
+<rect x="10" y="22" width="150" height="44" rx="18" fill="#E0561B"/><rect x="10" y="48" width="150" height="18" fill="#E0561B"/>
+<rect x="42" y="8" width="12" height="32" rx="6" fill="#1F2B45"/><rect x="116" y="8" width="12" height="32" rx="6" fill="#1F2B45"/>
+<g fill="#C7D0DE"><circle cx="45" cy="92" r="8"/><circle cx="85" cy="92" r="8"/><circle cx="125" cy="92" r="8"/><circle cx="45" cy="128" r="8"/><circle cx="85" cy="128" r="8"/></g>
+<circle cx="125" cy="128" r="11" fill="#E0561B"/></svg></div><div class="ctr " style="top:840px"><div id="p-stamp" data-layout-allow-overlap>1 TAHUN+</div></div></section>
+<section class="scn" id="sc-sangkut"><div class="ctr " style="top:800px"><div id="s-q">?</div></div><div class="ab tile card" id="s-t0" style="left:90px;top:760px"><div class="ti"><svg width="170" height="150" viewBox="0 0 170 150"><circle cx="40" cy="48" r="22" fill="#F2C9A5"/><rect x="14" y="76" width="52" height="66" rx="22" fill="#5B7FDB"/>
+<circle cx="130" cy="48" r="22" fill="#F2C9A5"/><rect x="104" y="76" width="52" height="66" rx="22" fill="#E0A33B"/>
+<circle cx="85" cy="40" r="24" fill="#E9BB95"/><rect x="57" y="70" width="56" height="74" rx="24" fill="#1E8C7E"/>
+<path d="M62 18l14 10M108 18l-14 10" stroke="#E0561B" stroke-width="6" stroke-linecap="round"/></svg></div><div class="tl">tiada<br>muafakat</div><div class="xb" id="s-t0x"><svg width="100%" height="100%" viewBox="0 0 60 60"><circle cx="30" cy="30" r="28" fill="#E0561B"/><path d="M20 20l20 20M40 20L20 40" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg></div></div><div class="ab tile card" id="s-t1" style="left:400px;top:760px"><div class="ti"><svg width="150" height="160" viewBox="0 0 150 160"><rect x="18" y="8" width="114" height="144" rx="14" fill="#fff" stroke="#D7DEE9" stroke-width="5"/>
+<path d="M36 40h60M36 60h78" stroke="#C7D0DE" stroke-width="7" stroke-linecap="round"/>
+<path d="M36 96c20-26 40 26 58 0s-30-30-36 0 40 34 56 10" fill="none" stroke="#E0561B" stroke-width="6" stroke-linecap="round"/></svg></div><div class="tl">prosedur<br>rumit</div><div class="xb" id="s-t1x"><svg width="100%" height="100%" viewBox="0 0 60 60"><circle cx="30" cy="30" r="28" fill="#E0561B"/><path d="M20 20l20 20M40 20L20 40" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg></div></div><div class="ab tile card" id="s-t2" style="left:710px;top:760px"><div class="ti"><svg width="170" height="150" viewBox="0 0 170 150"><rect x="14" y="36" width="142" height="100" rx="18" fill="#A86B3C"/>
+<rect x="14" y="36" width="142" height="26" rx="13" fill="#C3864F"/><rect x="104" y="72" width="52" height="38" rx="12" fill="#8A5530"/>
+<circle cx="124" cy="91" r="7" fill="#F6CF62"/><circle cx="52" cy="26" r="20" fill="#F6CF62" stroke="#E0A33B" stroke-width="5"/>
+<path d="M30 112h46" stroke="#E0561B" stroke-width="7" stroke-linecap="round"/><path d="M64 100l14 12-14 12" fill="none" stroke="#E0561B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="tl">kos &amp;<br>ulang-alik</div><div class="xb" id="s-t2x"><svg width="100%" height="100%" viewBox="0 0 60 60"><circle cx="30" cy="30" r="28" fill="#E0561B"/><path d="M20 20l20 20M40 20L20 40" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg></div></div></section>
+<section class="scn" id="sc-brand"><div class="ctr " style="top:720px"><div id="br-bulb"><svg width="230" height="290" viewBox="0 0 230 290"><g stroke="#F2C14E" stroke-width="10" stroke-linecap="round">
+<path d="M115 6v26M24 44l18 18M206 44l-18 18M4 128h26M200 128h26"/></g>
+<path d="M115 52a74 74 0 0 0-44 134c10 8 14 18 14 30h60c0-12 4-22 14-30a74 74 0 0 0-44-134z" fill="#FFD35C"/>
+<path d="M92 124c10 16 36 16 46 0" fill="none" stroke="#E0A33B" stroke-width="7" stroke-linecap="round"/>
+<rect x="85" y="222" width="60" height="22" rx="8" fill="#8C98AD"/><rect x="92" y="248" width="46" height="20" rx="8" fill="#6B778D"/></svg></div></div><div class="ctr " style="top:720px"><div class="fl"><div class="card" id="br-card" style="width:680px;overflow:hidden">
+  <div style="background:#1F2B45;color:#fff;font-weight:800;font-size:64px;letter-spacing:.02em;padding:48px 0 40px;text-align:center">KHAIRAT<br>PUSAKA</div>
+  <div style="height:12px;background:#1E8C7E"></div>
+  <div style="padding:34px 0 38px;text-align:center;font-size:34px;font-weight:600;color:#6B778D">oleh Wasiyyah Berhad</div></div></div></div><div class="ab sp" id="br-sp0" style="left:160px;top:680px;width:64px;height:64px"><svg width="100%" height="100%" viewBox="0 0 40 40"><path d="M20 0c2 12 8 18 20 20-12 2-18 8-20 20-2-12-8-18-20-20C12 18 18 12 20 0z" fill="#F2C14E"/></svg></div><div class="ab sp" id="br-sp1" style="left:850px;top:660px;width:48px;height:48px"><svg width="100%" height="100%" viewBox="0 0 40 40"><path d="M20 0c2 12 8 18 20 20-12 2-18 8-20 20-2-12-8-18-20-20C12 18 18 12 20 0z" fill="#F2C14E"/></svg></div><div class="ab sp" id="br-sp2" style="left:880px;top:1090px;width:58px;height:58px"><svg width="100%" height="100%" viewBox="0 0 40 40"><path d="M20 0c2 12 8 18 20 20-12 2-18 8-20 20-2-12-8-18-20-20C12 18 18 12 20 0z" fill="#F2C14E"/></svg></div><div class="ab sp" id="br-sp3" style="left:130px;top:1060px;width:40px;height:40px"><svg width="100%" height="100%" viewBox="0 0 40 40"><path d="M20 0c2 12 8 18 20 20-12 2-18 8-20 20-2-12-8-18-20-20C12 18 18 12 20 0z" fill="#F2C14E"/></svg></div></section>
+<section class="scn" id="sc-call"><div class="ctr " style="top:640px"><div class="fl"><div id="c-phone"><svg width="300" height="540" viewBox="0 0 300 540"><rect x="10" y="10" width="280" height="520" rx="46" fill="#1F2B45"/>
+<rect x="28" y="56" width="244" height="430" rx="22" fill="#EEF4FB"/><rect x="118" y="26" width="64" height="12" rx="6" fill="#3A4660"/>
+<circle cx="150" cy="170" r="62" fill="#1E8C7E"/><text x="150" y="194" text-anchor="middle" font-family="KPM" font-weight="800" font-size="66" fill="#fff">W</text>
+<text x="150" y="282" text-anchor="middle" font-family="KPM" font-weight="800" font-size="31" fill="#1F2B45">Wasiyyah</text>
+<text x="150" y="318" text-anchor="middle" font-family="KPM" font-weight="600" font-size="21" fill="#7A879C">memanggil...</text>
+<circle cx="150" cy="420" r="40" fill="#2FB36B"/><path d="M134 410c4 14 14 24 28 28l8-8c2-2 5-2 7-1l9 5c2 1 3 4 1 6l-6 8c-24 2-56-30-54-54l8-6c2-2 5-1 6 1l5 9c1 2 1 5-1 7z" fill="#fff" transform="translate(-14 -18) scale(1.05)"/></svg></div></div></div><div class="ab" id="c-wl" style="left:240px;top:780px;visibility:hidden"><svg width="110" height="220" viewBox="0 0 110 220"><g fill="none" stroke="#1E8C7E" stroke-width="10" stroke-linecap="round">
+<path d="M80 70a50 50 0 0 0 0 80"/><path d="M50 40a90 90 0 0 0 0 140"/></g></svg></div><div class="ab" id="c-wr" style="left:730px;top:780px;visibility:hidden"><svg width="110" height="220" viewBox="0 0 110 220"><g transform="translate(110 0) scale(-1 1)" fill="none" stroke="#1E8C7E" stroke-width="10" stroke-linecap="round">
+<path d="M80 70a50 50 0 0 0 0 80"/><path d="M50 40a90 90 0 0 0 0 140"/></g></svg></div><div class="ctr " style="top:1215px"><span class="pill" id="c-pill" style="background:#1E8C7E;color:#fff">1 panggilan sahaja</span></div></section>
+<section class="scn" id="sc-az"><div class="ab" style="left:90px;top:800px;width:900px;height:320px">
+<svg class="ab" style="left:0;top:0" width="900" height="320" viewBox="0 0 900 320">
+  <path id="az-line" d="M90 130 C 250 30, 330 230, 450 130 S 650 30, 810 130" pathLength="1" fill="none" stroke="#C7D0DE" stroke-width="10" stroke-linecap="butt" stroke-dasharray="1" stroke-dashoffset="1"/></svg>
+<div class="ab node" id="az-a" style="left:30px;top:70px;background:#1F2B45">A</div>
+<div class="ab node" id="az-z" style="left:750px;top:70px;background:#1E8C7E">Z</div>
+<div class="ab azc" id="az-c0" style="left:236px;top:72px"><div class="cb"><svg width="100%" height="100%" viewBox="0 0 60 60"><circle cx="30" cy="30" r="28" fill="#1E8C7E"/><path d="M17 31l9 9 17-19" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>dokumen</span></div>
+<div class="ab azc" id="az-c1" style="left:410px;top:112px"><div class="cb"><svg width="100%" height="100%" viewBox="0 0 60 60"><circle cx="30" cy="30" r="28" fill="#1E8C7E"/><path d="M17 31l9 9 17-19" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>permohonan</span></div>
+<div class="ab azc" id="az-c2" style="left:590px;top:72px"><div class="cb"><svg width="100%" height="100%" viewBox="0 0 60 60"><circle cx="30" cy="30" r="28" fill="#1E8C7E"/><path d="M17 31l9 9 17-19" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>perbicaraan</span></div>
+</div><div class="ctr " style="top:1180px"><span class="pill" id="az-pill" style="background:#1F2B45;color:#fff">Wasiyyah uruskan semua</span></div></section>
+<section class="scn" id="sc-docs"><div class="ab doc card" id="d-1" style="left:120px;top:700px;transform:rotate(-4deg)"><div class="dhd">SURAT KUASA<br>TADBIR</div><div class="dln" style="width:82%"></div><div class="dln" style="width:64%"></div>
+<div class="dln" style="width:74%"></div><div class="dln" style="width:50%"></div><div class="seal" id="d-s1"><svg width="100%" height="100%" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#1E8C7E"/><circle cx="50" cy="50" r="36" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="4 6"/>
+<path d="M32 51l12 12 24-26" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div><div class="ab doc card" id="d-2" style="left:580px;top:690px;transform:rotate(4deg)"><div class="dhd">PERINTAH<br>PEMBAHAGIAN</div><div class="dln" style="width:82%"></div><div class="dln" style="width:64%"></div>
+<div class="dln" style="width:74%"></div><div class="dln" style="width:50%"></div><div class="seal" id="d-s2"><svg width="100%" height="100%" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#1E8C7E"/><circle cx="50" cy="50" r="36" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="4 6"/>
+<path d="M32 51l12 12 24-26" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div></section>
+<section class="scn" id="sc-taklagi"><div class="ctr " style="top:660px"><div class="fl"><div class="card" id="t-card" style="width:780px"><div class="chd" style="background:#E0561B">WARIS TAK PERLU LAGI</div><div class="trow" id="t-r0"><svg width="84" height="84" viewBox="0 0 84 84"><polygon points="6,30 42,8 78,30" fill="#5B6B85"/><rect x="10" y="30" width="64" height="8" fill="#7A879C"/>
+<g fill="#9AA6BA"><rect x="16" y="40" width="9" height="30"/><rect x="31" y="40" width="9" height="30"/><rect x="45" y="40" width="9" height="30"/><rect x="59" y="40" width="9" height="30"/></g>
+<rect x="8" y="70" width="68" height="8" rx="2" fill="#5B6B85"/></svg><span class="tt">pergi ke Amanah Raya<i class="sk" id="t-k0"></i></span><span class="xs" id="t-x0"><svg width="100%" height="100%" viewBox="0 0 60 60"><circle cx="30" cy="30" r="28" fill="#E0561B"/><path d="M20 20l20 20M40 20L20 40" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg></span></div><div class="trow" id="t-r1"><svg width="84" height="84" viewBox="0 0 84 84"><g stroke="#5B6B85" stroke-width="5" stroke-linecap="round" fill="none"><path d="M42 12v60M22 72h40M14 24h56"/>
+<path d="M14 24L4 50h20zM70 24l-10 26h20z" fill="#C7D0DE"/></g><circle cx="42" cy="12" r="6" fill="#5B6B85"/></svg><span class="tt">cari peguam sendiri<i class="sk" id="t-k1"></i></span><span class="xs" id="t-x1"><svg width="100%" height="100%" viewBox="0 0 60 60"><circle cx="30" cy="30" r="28" fill="#E0561B"/><path d="M20 20l20 20M40 20L20 40" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg></span></div><div class="trow" id="t-r2"><svg width="84" height="84" viewBox="0 0 84 84"><path d="M18 64c20 0 6-40 48-40" fill="none" stroke="#9AA6BA" stroke-width="5" stroke-dasharray="6 7" stroke-linecap="round"/>
+<path d="M18 46a12 12 0 0 1 12 12c0 9-12 20-12 20S6 67 6 58a12 12 0 0 1 12-12z" fill="#5B6B85"/><circle cx="18" cy="58" r="4" fill="#fff"/>
+<path d="M66 6a12 12 0 0 1 12 12c0 9-12 20-12 20S54 27 54 18A12 12 0 0 1 66 6z" fill="#E0561B"/><circle cx="66" cy="18" r="4" fill="#fff"/></svg><span class="tt">ke sana sini<i class="sk" id="t-k2"></i></span><span class="xs" id="t-x2"><svg width="100%" height="100%" viewBox="0 0 60 60"><circle cx="30" cy="30" r="28" fill="#E0561B"/><path d="M20 20l20 20M40 20L20 40" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg></span></div></div></div></div></section>
+<section class="scn" id="sc-harga"><div class="ctr " style="top:600px"><span class="pill" id="g-lbl" style="background:#FFE7A3;color:#1F2B45">serendah</span></div><div class="ctr " style="top:700px"><div class="odo" id="g-odo"><div class="ob st" style="width:130px;height:180px;font-size:124px;line-height:180px">R</div><div class="ob st" style="width:130px;height:180px;font-size:124px;line-height:180px">M</div><div class="ob" style="width:130px;height:180px"><div class="os" data-layout-ignore id="g-odo-d2" style="font-size:124px"><b style="height:180px;line-height:180px">0</b><b style="height:180px;line-height:180px">1</b><b style="height:180px;line-height:180px">2</b><b style="height:180px;line-height:180px">3</b><b style="height:180px;line-height:180px">4</b><b style="height:180px;line-height:180px">5</b><b style="height:180px;line-height:180px">6</b><b style="height:180px;line-height:180px">7</b><b style="height:180px;line-height:180px">8</b><b style="height:180px;line-height:180px">9</b><b style="height:180px;line-height:180px">0</b><b style="height:180px;line-height:180px">1</b><b style="height:180px;line-height:180px">2</b><b style="height:180px;line-height:180px">3</b><b style="height:180px;line-height:180px">4</b><b style="height:180px;line-height:180px">5</b><b style="height:180px;line-height:180px">6</b><b style="height:180px;line-height:180px">7</b><b style="height:180px;line-height:180px">8</b><b style="height:180px;line-height:180px">9</b></div></div><div class="ob" style="width:130px;height:180px"><div class="os" data-layout-ignore id="g-odo-d3" style="font-size:124px"><b style="height:180px;line-height:180px">0</b><b style="height:180px;line-height:180px">1</b><b style="height:180px;line-height:180px">2</b><b style="height:180px;line-height:180px">3</b><b style="height:180px;line-height:180px">4</b><b style="height:180px;line-height:180px">5</b><b style="height:180px;line-height:180px">6</b><b style="height:180px;line-height:180px">7</b><b style="height:180px;line-height:180px">8</b><b style="height:180px;line-height:180px">9</b><b style="height:180px;line-height:180px">0</b><b style="height:180px;line-height:180px">1</b><b style="height:180px;line-height:180px">2</b><b style="height:180px;line-height:180px">3</b><b style="height:180px;line-height:180px">4</b><b style="height:180px;line-height:180px">5</b><b style="height:180px;line-height:180px">6</b><b style="height:180px;line-height:180px">7</b><b style="height:180px;line-height:180px">8</b><b style="height:180px;line-height:180px">9</b></div></div></div></div><div class="ctr " style="top:950px"><div class="card" id="g-tab" style="width:820px;padding:10px 0"><div class="grow" id="g-r0"><b>RM30</b><span>aset &lt; RM2 juta</span><span>umur &lt; 60</span></div><div class="grow" id="g-r1"><b>RM65</b><span>aset &lt; RM5 juta</span><span>umur &lt; 60</span></div><div class="grow" id="g-r2"><b>RM85</b><span>aset &lt; RM5 juta</span><span>umur 60+</span></div></div></div></section>
+<section class="scn" id="sc-bayar"><div class="ctr " style="top:660px"><span class="pill" id="y-lbl" style="background:#fff;color:#1F2B45;border:4px solid #DCE3EE">tahun <b id="y-n" style="color:#1E8C7E">0</b> / 15</span></div><div class="ctr " style="top:800px"><div id="y-bar"><i class="sg" id="y-g0"></i><i class="sg" id="y-g1"></i><i class="sg" id="y-g2"></i><i class="sg" id="y-g3"></i><i class="sg" id="y-g4"></i><i class="sg" id="y-g5"></i><i class="sg" id="y-g6"></i><i class="sg" id="y-g7"></i><i class="sg" id="y-g8"></i><i class="sg" id="y-g9"></i><i class="sg" id="y-g10"></i><i class="sg" id="y-g11"></i><i class="sg" id="y-g12"></i><i class="sg" id="y-g13"></i><i class="sg" id="y-g14"></i></div></div><div class="ab" id="y-pin" style="left:396px;top:722px"><div class="pin"><span style="transform:rotate(45deg)">!</span></div></div><div class="ctr " style="top:930px"><div id="y-sh"><svg width="200" height="230" viewBox="0 0 200 230"><path d="M100 8l84 30v62c0 62-38 102-84 122C54 202 16 162 16 100V38z" fill="#1E8C7E"/>
+<path d="M100 8l84 30v62c0 62-38 102-84 122z" fill="#18766A"/><path d="M60 114l28 28 54-58" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div><div class="ctr " style="top:1190px"><span class="pill" id="y-pill" style="background:#1E8C7E;color:#fff">baki di-waive</span></div></section>
+<section class="scn" id="sc-cta"><div class="ctr " style="top:800px"><div id="k-q" class="card"><i class="dot" id="k-d0"></i><i class="dot" id="k-d1"></i><i class="dot" id="k-d2"></i></div></div><div class="ctr " style="top:640px"><div class="fl"><div class="card" id="k-card" style="width:760px;padding:46px 50px 50px;text-align:center">
+  <div id="k-av">E</div>
+  <div style="font-weight:800;font-size:58px;color:#1F2B45;margin-top:24px">Advisor Elsa</div>
+  <div style="font-weight:600;font-size:27px;color:#6B778D;margin-top:10px">Khairat Pusaka · Wasiyyah Berhad</div>
+  <div id="k-btn"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>019-660 5789</span><i id="k-rip"></i></div></div></div></div><div class="ab" id="k-hand" style="left:720px;top:1115px"><svg width="150" height="170" viewBox="0 0 150 170"><path d="M58 18c0-10 16-10 16 0v58l6-2c0-10 16-10 16 0v6c2-9 16-9 16 1v6c3-8 16-6 16 3v34c0 26-18 44-44 44-20 0-32-10-42-26L26 104c-6-10 6-20 14-12l18 18z" fill="#FFE0C4" stroke="#1F2B45" stroke-width="6" stroke-linejoin="round"/></svg></div><div class="ctr " style="top:1250px"><span class="pill" id="k-save" style="background:#FFE7A3;color:#1F2B45">save &amp; kongsi</span></div></section>
+</div>
+<div class="sec" id="sec0">// 01 · HOOK</div>
+<div class="sec" id="sec1">// 02 · FAKTA</div>
+<div class="sec" id="sec2">// 03 · PROSES BIASA</div>
+<div class="sec" id="sec3">// 04 · MASALAH</div>
+<div class="sec" id="sec4">// 05 · PENYELESAIAN</div>
+<div class="sec" id="sec5">// 06 · CARA IA BERFUNGSI</div>
+<div class="sec" id="sec6">// 07 · TAK PERLU LAGI</div>
+<div class="sec" id="sec7">// 08 · CAJ</div>
+<div class="sec" id="sec8">// 09 · HUBUNGI</div>
+<div class="cap" id="cap0"><span class="w">Bila</span> <span class="w">berlaku</span> <span class="w" style="color:#E0561B">kematian<span style="color:#1F2B45">,</span></span></div>
+<div class="cap" id="cap1"><span class="w">harta</span> <span class="w">arwah</span> <span class="w" style="color:#E0561B">tak<span style="color:#1F2B45"></span></span> <span class="w" style="color:#E0561B">boleh<span style="color:#1F2B45"></span></span><br><span class="w">terus</span> <span class="w">diguna</span> <span class="w">waris.</span></div>
+<div class="cap" id="cap2"><span class="w">Kena</span> <span class="w" style="color:#1E8C7E">tuntut<span style="color:#1F2B45"></span></span> <span class="w">ikut</span><br><span class="w">proses</span> <span class="w">dulu.</span></div>
+<div class="cap" id="cap3"><span class="w">Hari</span> <span class="w">ini,</span> <span class="w">lebih</span><br><span class="w" style="color:#E0561B">RM66.6<span style="color:#1F2B45"></span></span> <span class="w" style="color:#E0561B">bilion<span style="color:#1F2B45"></span></span></div>
+<div class="cap" id="cap4"><span class="w">harta</span> <span class="w">pusaka</span><br><span class="w">masih</span> <span class="w" style="color:#3B82C4">beku<span style="color:#1F2B45">.</span></span></div>
+<div class="cap" id="cap5"><span class="w">Tak</span> <span class="w">dapat</span> <span class="w">diuruskan</span><br><span class="w">oleh</span> <span class="w">waris.</span></div>
+<div class="cap" id="cap6"><span class="w">Kalau</span> <span class="w">waris</span> <span class="w">urus</span> <span class="w" style="color:#E0561B">sendiri<span style="color:#1F2B45">,</span></span><br><span class="w">prosesnya</span> <span class="w">panjang:</span></div>
+<div class="cap" id="cap7"><span class="w">Biasanya</span> <span class="w">makan</span> <span class="w">masa</span><br><span class="w" style="color:#E0561B">1<span style="color:#1F2B45"></span></span> <span class="w" style="color:#E0561B">tahun<span style="color:#1F2B45"></span></span> <span class="w">atau</span> <span class="w">lebih.</span></div>
+<div class="cap" id="cap8"><span class="w">Kenapa</span> <span class="w">ramai</span><br><span class="w" style="color:#E0561B">tersangkut?<span style="color:#1F2B45"></span></span></div>
+<div class="cap" id="cap9"><span class="w">Tiada</span> <span class="w" style="color:#E0561B">muafakat<span style="color:#1F2B45">,</span></span><br><span class="w">prosedur</span> <span class="w" style="color:#E0561B">rumit<span style="color:#1F2B45">,</span></span><br><span class="w">kos</span> <span class="w" style="color:#E0561B">ulang-alik<span style="color:#1F2B45">.</span></span></div>
+<div class="cap" id="cap10"><span class="w">Sebab</span> <span class="w">itu</span> <span class="w">ada</span> <span class="w">cara</span><br><span class="w">yang</span> <span class="w">lebih</span> <span class="w" style="color:#1E8C7E">mudah<span style="color:#1F2B45">:</span></span></div>
+<div class="cap" id="cap11"><span class="w" style="color:#1E8C7E">Khairat<span style="color:#1F2B45"></span></span> <span class="w" style="color:#1E8C7E">Pusaka<span style="color:#1F2B45"></span></span><br><span class="w">oleh</span> <span class="w">Wasiyyah</span> <span class="w">Berhad.</span></div>
+<div class="cap" id="cap12"><span class="w">Bila</span> <span class="w">berlaku</span> <span class="w">kematian,</span><br><span class="w">waris</span> <span class="w">cuma</span> <span class="w">buat</span></div>
+<div class="cap" id="cap13"><span class="w" style="color:#1E8C7E">satu<span style="color:#1F2B45"></span></span> <span class="w" style="color:#1E8C7E">panggilan<span style="color:#1F2B45"></span></span><br><span class="w">sahaja.</span></div>
+<div class="cap" id="cap14"><span class="w">Wasiyyah</span> <span class="w">uruskan</span><br><span class="w">dari</span> <span class="w" style="color:#1E8C7E">A<span style="color:#1F2B45"></span></span> <span class="w">sampai</span> <span class="w" style="color:#1E8C7E">Z<span style="color:#1F2B45">,</span></span></div>
+<div class="cap" id="cap15"><span class="w">sampai</span> <span class="w">waris</span> <span class="w">terima</span><br><span class="w" style="color:#1E8C7E">Surat<span style="color:#1F2B45"></span></span> <span class="w" style="color:#1E8C7E">Kuasa<span style="color:#1F2B45"></span></span> <span class="w" style="color:#1E8C7E">Tadbir<span style="color:#1F2B45"></span></span></div>
+<div class="cap" id="cap16"><span class="w">dan</span> <span class="w" style="color:#1E8C7E">Perintah<span style="color:#1F2B45"></span></span><br><span class="w" style="color:#1E8C7E">Pembahagian<span style="color:#1F2B45">.</span></span></div>
+<div class="cap" id="cap17"><span class="w">Waris</span> <span class="w" style="color:#E0561B">tak<span style="color:#1F2B45"></span></span> <span class="w" style="color:#E0561B">perlu<span style="color:#1F2B45"></span></span> <span class="w">lagi:</span></div>
+<div class="cap" id="cap18"><span class="w">pergi</span> <span class="w">ke</span> <span class="w">Amanah</span> <span class="w">Raya,</span><br><span class="w">cari</span> <span class="w">peguam,</span><br><span class="w">ke</span> <span class="w">sana</span> <span class="w">sini.</span></div>
+<div class="cap" id="cap19"><span class="w">Caj</span> <span class="w">serendah</span><br><span class="w" style="color:#1E8C7E">RM30<span style="color:#1F2B45"></span></span> <span class="w">sahaja.</span></div>
+<div class="cap" id="cap20"><span class="w">Ikut</span> <span class="w">nilai</span> <span class="w">aset</span><br><span class="w">dan</span> <span class="w">umur</span> <span class="w">anda.</span></div>
+<div class="cap" id="cap21"><span class="w">Bayar</span> <span class="w">maksimum</span><br><span class="w" style="color:#1E8C7E">15<span style="color:#1F2B45"></span></span> <span class="w" style="color:#1E8C7E">tahun<span style="color:#1F2B45"></span></span> <span class="w">sahaja.</span></div>
+<div class="cap" id="cap22"><span class="w">Meninggal</span> <span class="w">awal?</span><br><span class="w">Baki</span> <span class="w">bayaran</span> <span class="w" style="color:#1E8C7E">di-waive<span style="color:#1F2B45">.</span></span></div>
+<div class="cap" id="cap23"><span class="w">Berminat</span> <span class="w">nak</span> <span class="w">mudahkan</span><br><span class="w">urusan</span> <span class="w">waris?</span></div>
+<div class="cap" id="cap24"><span class="w">Contact</span> <span class="w" style="color:#1E8C7E">Advisor<span style="color:#1F2B45"></span></span> <span class="w" style="color:#1E8C7E">Elsa<span style="color:#1F2B45">.</span></span></div>
+<div class="cap" id="cap25"><span class="w" style="color:#1E8C7E">Save<span style="color:#1F2B45"></span></span> <span class="w">&amp;</span> <span class="w">kongsi</span><br><span class="w">dengan</span> <span class="w">keluarga.</span></div>
+<audio id="music" class="clip" src="assets/music.wav" data-start="0" data-duration="78.48" data-volume="0.7" data-track-index="1"></audio>
+<hf-audio-group id="sfx"></hf-audio-group>
+<audio id="s00" class="clip" src="assets/sfx/pop.wav" data-start="0.62" data-duration="0.12" data-volume="0.28" data-audio-group="sfx" data-track-index="4"></audio>
+<audio id="s01" class="clip" src="assets/sfx/stamp.wav" data-start="2.26" data-duration="0.35" data-volume="0.4" data-audio-group="sfx" data-track-index="5"></audio>
+<audio id="s02" class="clip" src="assets/sfx/pop.wav" data-start="5.24" data-duration="0.12" data-volume="0.28" data-audio-group="sfx" data-track-index="6"></audio>
+<audio id="s03" class="clip" src="assets/sfx/whoosh.wav" data-start="7.50" data-duration="0.55" data-volume="0.16" data-audio-group="sfx" data-track-index="4"></audio>
+<audio id="s04" class="clip" src="assets/sfx/pop.wav" data-start="7.75" data-duration="0.12" data-volume="0.28" data-audio-group="sfx" data-track-index="5"></audio>
+<audio id="s05" class="clip" src="assets/sfx/tick.wav" data-start="8.27" data-duration="0.05" data-volume="0.3" data-audio-group="sfx" data-track-index="6"></audio>
+<audio id="s06" class="clip" src="assets/sfx/pop.wav" data-start="8.91" data-duration="0.12" data-volume="0.28" data-audio-group="sfx" data-track-index="4"></audio>
+<audio id="s07" class="clip" src="assets/sfx/ding.wav" data-start="11.37" data-duration="1.2" data-volume="0.26" data-audio-group="sfx" data-track-index="5"></audio>
+<audio id="s08" class="clip" src="assets/sfx/pop.wav" data-start="13.42" data-duration="0.12" data-volume="0.28" data-audio-group="sfx" data-track-index="6"></audio>
+<audio id="s09" class="clip" src="assets/sfx/whoosh.wav" data-start="15.54" data-duration="0.55" data-volume="0.16" data-audio-group="sfx" data-track-index="4"></audio>
+<audio id="s10" class="clip" src="assets/sfx/pop.wav" data-start="15.79" data-duration="0.12" data-volume="0.28" data-audio-group="sfx" data-track-index="5"></audio>
+<audio id="s11" class="clip" src="assets/sfx/tick.wav" data-start="16.83" data-duration="0.05" data-volume="0.3" data-audio-group="sfx" data-track-index="6"></audio>
+<audio id="s12" class="clip" src="assets/sfx/tick.wav" data-start="17.21" data-duration="0.05" data-volume="0.3" data-audio-group="sfx" data-track-index="4"></audio>
+<audio id="s13" class="clip" src="assets/sfx/tick.wav" data-start="17.59" data-duration="0.05" data-volume="0.3" data-audio-group="sfx" data-track-index="5"></audio>
+<audio id="s14" class="clip" src="assets/sfx/tick.wav" data-start="17.97" data-duration="0.05" data-volume="0.3" data-audio-group="sfx" data-track-index="6"></audio>
+<audio id="s15" class="clip" src="assets/sfx/tick.wav" data-start="18.35" data-duration="0.05" data-volume="0.3" data-audio-group="sfx" data-track-index="4"></audio>
+<audio id="s16" class="clip" src="assets/sfx/pop.wav" data-start="20.10" data-duration="0.12" data-volume="0.28" data-audio-group="sfx" data-track-index="5"></audio>
+<audio id="s17" class="clip" src="assets/sfx/stamp.wav" data-start="20.52" data-duration="0.35" data-volume="0.4" data-audio-group="sfx" data-track-index="6"></audio>
+<audio id="s18" class="clip" src="assets/sfx/whoosh.wav" data-start="23.12" data-duration="0.55" data-volume="0.16" data-audio-group="sfx" data-track-index="4"></audio>
+<audio id="s19" class="clip" src="assets/sfx/pop.wav" data-start="23.47" data-duration="0.12" data-volume="0.28" data-audio-group="sfx" data-track-index="5"></audio>
+<audio id="s20" class="clip" src="assets/sfx/pop.wav" data-start="25.49" data-duration="0.12" data-volume="0.28" data-audio-group="sfx" data-track-index="6"></audio>
+<audio id="s21" class="clip" src="assets/sfx/pop.wav" data-start="25.77" data-duration="0.12" data-volume="0.28" data-audio-group="sfx" data-track-index="4"></audio>
+<audio id="s22" class="clip" src="assets/sfx/pop.wav" data-start="26.05" data-duration="0.12" data-volume="0.28" data-audio-group="sfx" data-track-index="5"></audio>
+<audio id="s23" class="clip" src="assets/sfx/whoosh.wav" data-start="28.06" data-duration="0.55" data-volume="0.16" data-audio-group="sfx" data-track-index="6"></audio>
+<audio id="s24" class="clip" src="assets/sfx/pop.wav" data-start="28.41" data-duration="0.12" data-volume="0.28" data-audio-group="sfx" data-track-index="4"></audio>
+<audio id="s25" class="clip" src="assets/sfx/ding.wav" data-start="31.53" data-duration="1.2" data-volume="0.26" data-audio-group="sfx" data-track-index="5"></audio>
+<audio id="s26" class="clip" src="assets/sfx/whoosh.wav" data-start="34.53" data-duration="0.55" data-volume="0.16" data-audio-group="sfx" data-track-index="6"></audio>
+<audio id="s27" class="clip" src="assets/sfx/pop.wav" data-start="34.78" data-duration="0.12" data-volume="0.28" data-audio-group="sfx" data-track-index="4"></audio>
+<audio id="s28" class="clip" src="assets/sfx/ring.wav" data-start="37.69" data-duration="1.0" data-volume="0.32" data-audio-group="sfx" data-track-index="5"></audio>
+<audio id="s29" class="clip" src="assets/sfx/pop.wav" data-start="38.13" data-duration="0.12" data-volume="0.28" data-audio-group="sfx" data-track-index="6"></audio>
+<audio id="s30" class="clip" src="assets/sfx/whoosh.wav" data-start="39.47" data-duration="0.55" data-volume="0.16" data-audio-group="sfx" data-track-index="4"></audio>
+<audio id="s31" class="clip" src="assets/sfx/pop.wav" data-start="39.72" data-duration="0.12" data-volume="0.28" data-audio-group="sfx" data-track-index="5"></audio>
+<audio id="s32" class="clip" src="assets/sfx/pop.wav" data-start="40.52" data-duration="0.12" data-volume="0.28" data-audio-group="sfx" data-track-index="6"></audio>
+<audio id="s33" class="clip" src="assets/sfx/ding.wav" data-start="40.54" data-duration="1.2" data-volume="0.26" data-audio-group="sfx" data-track-index="4"></audio>
+<audio id="s34" class="clip" src="assets/sfx/whoosh.wav" data-start="43.13" data-duration="0.55" data-volume="0.16" data-audio-group="sfx" data-track-index="5"></audio>
+<audio id="s35" class="clip" src="assets/sfx/pop.wav" data-start="43.38" data-duration="0.12" data-volume="0.28" data-audio-group="sfx" data-track-index="6"></audio>
+<audio id="s36" class="clip" src="assets/sfx/stamp.wav" data-start="44.10" data-duration="0.35" data-volume="0.4" data-audio-group="sfx" data-track-index="4"></audio>
+<audio id="s37" class="clip" src="assets/sfx/pop.wav" data-start="46.19" data-duration="0.12" data-volume="0.28" data-audio-group="sfx" data-track-index="5"></audio>
+<audio id="s38" class="clip" src="assets/sfx/stamp.wav" data-start="46.63" data-duration="0.35" data-volume="0.4" data-audio-group="sfx" data-track-index="6"></audio>
+<audio id="s39" class="clip" src="assets/sfx/whoosh.wav" data-start="48.07" data-duration="0.55" data-volume="0.16" data-audio-group="sfx" data-track-index="4"></audio>
+<audio id="s40" class="clip" src="assets/sfx/pop.wav" data-start="48.32" data-duration="0.12" data-volume="0.28" data-audio-group="sfx" data-track-index="5"></audio>
+<audio id="s41" class="clip" src="assets/sfx/tick.wav" data-start="48.98" data-duration="0.05" data-volume="0.3" data-audio-group="sfx" data-track-index="6"></audio>
+<audio id="s42" class="clip" src="assets/sfx/tick.wav" data-start="49.28" data-duration="0.05" data-volume="0.3" data-audio-group="sfx" data-track-index="4"></audio>
+<audio id="s43" class="clip" src="assets/sfx/tick.wav" data-start="49.58" data-duration="0.05" data-volume="0.3" data-audio-group="sfx" data-track-index="5"></audio>
+<audio id="s44" class="clip" src="assets/sfx/swish.wav" data-start="52.08" data-duration="0.32" data-volume="0.22" data-audio-group="sfx" data-track-index="6"></audio>
+<audio id="s45" class="clip" src="assets/sfx/swish.wav" data-start="52.36" data-duration="0.32" data-volume="0.22" data-audio-group="sfx" data-track-index="4"></audio>
+<audio id="s46" class="clip" src="assets/sfx/swish.wav" data-start="52.78" data-duration="0.32" data-volume="0.22" data-audio-group="sfx" data-track-index="5"></audio>
+<audio id="s47" class="clip" src="assets/sfx/whoosh.wav" data-start="55.15" data-duration="0.55" data-volume="0.16" data-audio-group="sfx" data-track-index="6"></audio>
+<audio id="s48" class="clip" src="assets/sfx/pop.wav" data-start="55.50" data-duration="0.12" data-volume="0.28" data-audio-group="sfx" data-track-index="4"></audio>
+<audio id="s49" class="clip" src="assets/sfx/cash.wav" data-start="55.78" data-duration="0.6" data-volume="0.32" data-audio-group="sfx" data-track-index="5"></audio>
+<audio id="s50" class="clip" src="assets/sfx/pop.wav" data-start="57.59" data-duration="0.12" data-volume="0.28" data-audio-group="sfx" data-track-index="6"></audio>
+<audio id="s51" class="clip" src="assets/sfx/whoosh.wav" data-start="61.20" data-duration="0.55" data-volume="0.16" data-audio-group="sfx" data-track-index="4"></audio>
+<audio id="s52" class="clip" src="assets/sfx/pop.wav" data-start="61.45" data-duration="0.12" data-volume="0.28" data-audio-group="sfx" data-track-index="5"></audio>
+<audio id="s53" class="clip" src="assets/sfx/tick.wav" data-start="61.83" data-duration="0.05" data-volume="0.3" data-audio-group="sfx" data-track-index="6"></audio>
+<audio id="s54" class="clip" src="assets/sfx/pop.wav" data-start="64.79" data-duration="0.12" data-volume="0.28" data-audio-group="sfx" data-track-index="4"></audio>
+<audio id="s55" class="clip" src="assets/sfx/ding.wav" data-start="65.21" data-duration="1.2" data-volume="0.26" data-audio-group="sfx" data-track-index="5"></audio>
+<audio id="s56" class="clip" src="assets/sfx/whoosh.wav" data-start="67.65" data-duration="0.55" data-volume="0.16" data-audio-group="sfx" data-track-index="6"></audio>
+<audio id="s57" class="clip" src="assets/sfx/pop.wav" data-start="67.90" data-duration="0.12" data-volume="0.28" data-audio-group="sfx" data-track-index="4"></audio>
+<audio id="s58" class="clip" src="assets/sfx/ding.wav" data-start="70.45" data-duration="1.2" data-volume="0.26" data-audio-group="sfx" data-track-index="5"></audio>
+<audio id="s59" class="clip" src="assets/sfx/pop.wav" data-start="71.12" data-duration="0.12" data-volume="0.28" data-audio-group="sfx" data-track-index="6"></audio>
+<audio id="s60" class="clip" src="assets/sfx/pop.wav" data-start="73.28" data-duration="0.12" data-volume="0.28" data-audio-group="sfx" data-track-index="4"></audio>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.set('#sc-harta',{autoAlpha:1},0.000);
+tl.set('#sec0',{autoAlpha:1},0);
+tl.set('#cap0',{autoAlpha:1},0.050);
+tl.fromTo('#cap0 .w',{autoAlpha:0,y:18},{autoAlpha:1,y:0,duration:.22,ease:'power2.out',stagger:0.14,immediateRender:true},0.100);
+tl.fromTo('#h-house',{scale:1,y:0},{scale:1.15,y:-18,duration:.16,yoyo:true,repeat:1,ease:'power2.out',immediateRender:false},0.380);
+tl.fromTo('#h-car',{scale:1,y:0},{scale:1.15,y:-18,duration:.16,yoyo:true,repeat:1,ease:'power2.out',immediateRender:false},0.500);
+tl.fromTo('#h-money',{scale:1,y:0},{scale:1.15,y:-18,duration:.16,yoyo:true,repeat:1,ease:'power2.out',immediateRender:false},0.620);
+tl.fromTo('#h-sp1,#h-sp2',{autoAlpha:0,scale:0,rotation:-90},{autoAlpha:1,scale:1,rotation:0,duration:.5,ease:'back.out(2.5)',stagger:.12,immediateRender:true},0.500);
+tl.to('#h-sp1,#h-sp2',{scale:.7,duration:.6,yoyo:true,repeat:5,ease:'sine.inOut',stagger:.15},1.100);
+tl.to('#cap0',{autoAlpha:0,y:-16,duration:.18,ease:'power2.in'},1.680);
+tl.set('#cap1',{autoAlpha:1},1.930);
+tl.fromTo('#cap1 .w',{autoAlpha:0,y:18},{autoAlpha:1,y:0,duration:.22,ease:'power2.out',stagger:0.14,immediateRender:true},1.980);
+tl.fromTo('#h-lock',{autoAlpha:0,scale:2.6,rotation:-12},{autoAlpha:1,scale:1,rotation:0,duration:.22,ease:'power4.in',immediateRender:true},2.260);
+tl.to('#h-house,#h-car,#h-money',{filter:'grayscale(1)',opacity:.45,duration:.3},2.360);
+tl.to('#stage',{x:14,y:-8,duration:.04,ease:'none'},2.440);
+tl.to('#stage',{x:-11,y:9,duration:.04,ease:'none'},2.480);
+tl.to('#stage',{x:8,y:-5,duration:.04,ease:'none'},2.520);
+tl.to('#stage',{x:-5,y:4,duration:.04,ease:'none'},2.560);
+tl.to('#stage',{x:2,y:-2,duration:.04,ease:'none'},2.600);
+tl.to('#stage',{x:0,y:0,duration:.04,ease:'none'},2.640);
+tl.to('#cap1',{autoAlpha:0,y:-16,duration:.18,ease:'power2.in'},4.800);
+tl.set('#cap2',{autoAlpha:1},5.050);
+tl.fromTo('#cap2 .w',{autoAlpha:0,y:18},{autoAlpha:1,y:0,duration:.22,ease:'power2.out',stagger:0.14,immediateRender:true},5.100);
+tl.fromTo('#h-pill',{autoAlpha:0,scale:.3},{autoAlpha:1,scale:1,duration:.5,ease:'back.out(2.2)',immediateRender:true},5.240);
+tl.to('#cap2',{autoAlpha:0,y:-16,duration:.18,ease:'power2.in'},7.300);
+tl.to('#sc-harta',{autoAlpha:0,scale:.94,y:-24,duration:.3,ease:'power2.in'},7.500);
+tl.set('#sc-beku',{autoAlpha:1},7.730);
+tl.to('#sec0',{autoAlpha:0,y:-12,duration:.2},7.700);
+tl.fromTo('#sec1',{autoAlpha:0,y:12},{autoAlpha:1,y:0,duration:.3,ease:'power2.out',immediateRender:true},7.750);
+tl.set('#cap3',{autoAlpha:1},7.800);
+tl.fromTo('#cap3 .w',{autoAlpha:0,y:18},{autoAlpha:1,y:0,duration:.22,ease:'power2.out',stagger:0.14,immediateRender:true},7.850);
+tl.fromTo('#b-odo',{autoAlpha:0,scale:.3},{autoAlpha:1,scale:1,duration:.5,ease:'back.out(2.2)',immediateRender:true},7.750);
+tl.fromTo('#b-odo-d2',{yPercent:0},{yPercent:-80,duration:1.24,ease:'power3.out',immediateRender:true},8.270);
+tl.fromTo('#b-odo-d3',{yPercent:0},{yPercent:-80,duration:1.36,ease:'power3.out',immediateRender:true},8.270);
+tl.fromTo('#b-odo-d5',{yPercent:0},{yPercent:-80,duration:1.60,ease:'power3.out',immediateRender:true},8.270);
+tl.fromTo('#b-bil',{autoAlpha:0,scale:.3},{autoAlpha:1,scale:1,duration:.5,ease:'back.out(2.2)',immediateRender:true},8.910);
+tl.to('#cap3',{autoAlpha:0,y:-16,duration:.18,ease:'power2.in'},10.650);
+tl.set('#cap4',{autoAlpha:1},10.900);
+tl.fromTo('#cap4 .w',{autoAlpha:0,y:18},{autoAlpha:1,y:0,duration:.22,ease:'power2.out',stagger:0.14,immediateRender:true},10.950);
+tl.fromTo('#b-s0,#b-s1,#b-s2,#b-s3',{autoAlpha:0,scale:0,rotation:-120},{autoAlpha:1,scale:1,rotation:0,duration:.6,ease:'back.out(2)',stagger:.1,immediateRender:true},11.370);
+tl.to('#b-s0,#b-s1,#b-s2,#b-s3',{rotation:60,duration:3,ease:'none'},11.970);
+tl.fromTo('#b-frost',{opacity:0},{opacity:1,duration:.4,ease:'power2.out',immediateRender:true},11.370);
+tl.to('#cap4',{autoAlpha:0,y:-16,duration:.18,ease:'power2.in'},12.840);
+tl.set('#cap5',{autoAlpha:1},13.090);
+tl.fromTo('#cap5 .w',{autoAlpha:0,y:18},{autoAlpha:1,y:0,duration:.22,ease:'power2.out',stagger:0.14,immediateRender:true},13.140);
+tl.fromTo('#b-pill',{autoAlpha:0,scale:.3},{autoAlpha:1,scale:1,duration:.5,ease:'back.out(2.2)',immediateRender:true},13.420);
+tl.to('#cap5',{autoAlpha:0,y:-16,duration:.18,ease:'power2.in'},15.340);
+tl.to('#sc-beku',{autoAlpha:0,scale:.94,y:-24,duration:.3,ease:'power2.in'},15.540);
+tl.set('#sc-proses',{autoAlpha:1},15.770);
+tl.to('#sec1',{autoAlpha:0,y:-12,duration:.2},15.740);
+tl.fromTo('#sec2',{autoAlpha:0,y:12},{autoAlpha:1,y:0,duration:.3,ease:'power2.out',immediateRender:true},15.790);
+tl.set('#cap6',{autoAlpha:1},15.840);
+tl.fromTo('#cap6 .w',{autoAlpha:0,y:18},{autoAlpha:1,y:0,duration:.22,ease:'power2.out',stagger:0.14,immediateRender:true},15.890);
+tl.fromTo('#p-card',{autoAlpha:0,scale:.3},{autoAlpha:1,scale:1,duration:.5,ease:'back.out(2.2)',immediateRender:true},15.790);
+tl.fromTo('#p-r0',{autoAlpha:0,x:-40},{autoAlpha:1,x:0,duration:.35,ease:'back.out(1.8)',immediateRender:true},16.830);
+tl.fromTo('#p-r1',{autoAlpha:0,x:-40},{autoAlpha:1,x:0,duration:.35,ease:'back.out(1.8)',immediateRender:true},17.210);
+tl.fromTo('#p-r2',{autoAlpha:0,x:-40},{autoAlpha:1,x:0,duration:.35,ease:'back.out(1.8)',immediateRender:true},17.590);
+tl.fromTo('#p-r3',{autoAlpha:0,x:-40},{autoAlpha:1,x:0,duration:.35,ease:'back.out(1.8)',immediateRender:true},17.970);
+tl.fromTo('#p-r4',{autoAlpha:0,x:-40},{autoAlpha:1,x:0,duration:.35,ease:'back.out(1.8)',immediateRender:true},18.350);
+tl.to('#cap6',{autoAlpha:0,y:-16,duration:.18,ease:'power2.in'},19.800);
+tl.set('#cap7',{autoAlpha:1},20.050);
+tl.fromTo('#cap7 .w',{autoAlpha:0,y:18},{autoAlpha:1,y:0,duration:.22,ease:'power2.out',stagger:0.14,immediateRender:true},20.100);
+tl.fromTo('#p-cal',{autoAlpha:0,scale:.3},{autoAlpha:1,scale:1,duration:.5,ease:'back.out(2.2)',immediateRender:true},20.100);
+tl.to('#p-card',{opacity:.35,filter:'blur(2px)',duration:.3},20.520);
+tl.fromTo('#p-stamp',{autoAlpha:0,scale:3,rotation:-30},{autoAlpha:1,scale:1,rotation:-8,duration:.22,ease:'power4.in',immediateRender:true},20.520);
+tl.to('#stage',{x:14,y:-8,duration:.04,ease:'none'},20.700);
+tl.to('#stage',{x:-11,y:9,duration:.04,ease:'none'},20.740);
+tl.to('#stage',{x:8,y:-5,duration:.04,ease:'none'},20.780);
+tl.to('#stage',{x:-5,y:4,duration:.04,ease:'none'},20.820);
+tl.to('#stage',{x:2,y:-2,duration:.04,ease:'none'},20.860);
+tl.to('#stage',{x:0,y:0,duration:.04,ease:'none'},20.900);
+tl.to('#cap7',{autoAlpha:0,y:-16,duration:.18,ease:'power2.in'},22.920);
+tl.to('#sc-proses',{autoAlpha:0,scale:.94,y:-24,duration:.3,ease:'power2.in'},23.120);
+tl.set('#sc-sangkut',{autoAlpha:1},23.350);
+tl.to('#sec2',{autoAlpha:0,y:-12,duration:.2},23.320);
+tl.fromTo('#sec3',{autoAlpha:0,y:12},{autoAlpha:1,y:0,duration:.3,ease:'power2.out',immediateRender:true},23.370);
+tl.set('#cap8',{autoAlpha:1},23.420);
+tl.fromTo('#cap8 .w',{autoAlpha:0,y:18},{autoAlpha:1,y:0,duration:.22,ease:'power2.out',stagger:0.14,immediateRender:true},23.470);
+tl.fromTo('#s-q',{autoAlpha:0,scale:.3},{autoAlpha:1,scale:1,duration:.5,ease:'back.out(2.2)',immediateRender:true},23.470);
+tl.to('#s-q',{rotation:12,duration:.07,ease:'none'},23.750);
+tl.to('#s-q',{rotation:-12,duration:.07,ease:'none'},23.820);
+tl.to('#s-q',{rotation:12,duration:.07,ease:'none'},23.890);
+tl.to('#s-q',{rotation:-12,duration:.07,ease:'none'},23.960);
+tl.to('#s-q',{rotation:12,duration:.07,ease:'none'},24.030);
+tl.to('#s-q',{rotation:-12,duration:.07,ease:'none'},24.100);
+tl.to('#s-q',{rotation:0,duration:.1},24.170);
+tl.to('#cap8',{autoAlpha:0,y:-16,duration:.18,ease:'power2.in'},25.050);
+tl.set('#cap9',{autoAlpha:1},25.300);
+tl.fromTo('#cap9 .w',{autoAlpha:0,y:18},{autoAlpha:1,y:0,duration:.22,ease:'power2.out',stagger:0.14,immediateRender:true},25.350);
+tl.to('#s-q',{autoAlpha:0,scale:.6,y:-40,duration:.25,ease:'power2.in'},25.250);
+tl.fromTo('#s-t0',{autoAlpha:0,scale:.5,y:60},{autoAlpha:1,scale:1,y:0,duration:.55,ease:'back.out(2)',immediateRender:true},25.490);
+tl.fromTo('#s-t0x',{autoAlpha:0,scale:2.4},{autoAlpha:1,scale:1,duration:.2,ease:'power4.in',immediateRender:true},25.740);
+tl.fromTo('#s-t1',{autoAlpha:0,scale:.5,y:60},{autoAlpha:1,scale:1,y:0,duration:.55,ease:'back.out(2)',immediateRender:true},25.770);
+tl.fromTo('#s-t1x',{autoAlpha:0,scale:2.4},{autoAlpha:1,scale:1,duration:.2,ease:'power4.in',immediateRender:true},26.020);
+tl.fromTo('#s-t2',{autoAlpha:0,scale:.5,y:60},{autoAlpha:1,scale:1,y:0,duration:.55,ease:'back.out(2)',immediateRender:true},26.050);
+tl.fromTo('#s-t2x',{autoAlpha:0,scale:2.4},{autoAlpha:1,scale:1,duration:.2,ease:'power4.in',immediateRender:true},26.300);
+tl.to('#cap9',{autoAlpha:0,y:-16,duration:.18,ease:'power2.in'},27.860);
+tl.to('#sc-sangkut',{autoAlpha:0,scale:.94,y:-24,duration:.3,ease:'power2.in'},28.060);
+tl.set('#sc-brand',{autoAlpha:1},28.290);
+tl.to('#sec3',{autoAlpha:0,y:-12,duration:.2},28.260);
+tl.fromTo('#sec4',{autoAlpha:0,y:12},{autoAlpha:1,y:0,duration:.3,ease:'power2.out',immediateRender:true},28.310);
+tl.set('#cap10',{autoAlpha:1},28.360);
+tl.fromTo('#cap10 .w',{autoAlpha:0,y:18},{autoAlpha:1,y:0,duration:.22,ease:'power2.out',stagger:0.14,immediateRender:true},28.410);
+tl.fromTo('#br-bulb',{autoAlpha:0,scale:.3},{autoAlpha:1,scale:1,duration:.5,ease:'back.out(2.2)',immediateRender:true},28.410);
+tl.fromTo('#br-bulb',{filter:'drop-shadow(0 0 0 rgba(255,211,92,0))'},{filter:'drop-shadow(0 0 40px rgba(255,200,60,.9))',duration:.4,yoyo:true,repeat:1,immediateRender:false},29.110);
+tl.fromTo('#br-bulb',{scale:1.15},{scale:1,duration:.4,ease:'back.out(3)',immediateRender:false},29.110);
+tl.to('#cap10',{autoAlpha:0,y:-16,duration:.18,ease:'power2.in'},31.230);
+tl.set('#cap11',{autoAlpha:1},31.480);
+tl.fromTo('#cap11 .w',{autoAlpha:0,y:18},{autoAlpha:1,y:0,duration:.22,ease:'power2.out',stagger:0.14,immediateRender:true},31.530);
+tl.to('#br-bulb',{autoAlpha:0,scale:.6,y:-40,duration:.25,ease:'power2.in'},31.430);
+tl.fromTo('#br-card',{autoAlpha:0,scale:.3},{autoAlpha:1,scale:1,duration:.5,ease:'back.out(2.2)',immediateRender:true},31.530);
+tl.fromTo('#br-sp0,#br-sp1,#br-sp2,#br-sp3',{autoAlpha:0,scale:0,rotation:-90},{autoAlpha:1,scale:1,rotation:0,duration:.5,ease:'back.out(2.5)',stagger:.12,immediateRender:true},31.670);
+tl.to('#br-sp0,#br-sp1,#br-sp2,#br-sp3',{scale:.7,duration:.6,yoyo:true,repeat:5,ease:'sine.inOut',stagger:.15},32.270);
+tl.to('#cap11',{autoAlpha:0,y:-16,duration:.18,ease:'power2.in'},34.330);
+tl.to('#sc-brand',{autoAlpha:0,scale:.94,y:-24,duration:.3,ease:'power2.in'},34.530);
+tl.set('#sc-call',{autoAlpha:1},34.760);
+tl.to('#sec4',{autoAlpha:0,y:-12,duration:.2},34.730);
+tl.fromTo('#sec5',{autoAlpha:0,y:12},{autoAlpha:1,y:0,duration:.3,ease:'power2.out',immediateRender:true},34.780);
+tl.set('#cap12',{autoAlpha:1},34.830);
+tl.fromTo('#cap12 .w',{autoAlpha:0,y:18},{autoAlpha:1,y:0,duration:.22,ease:'power2.out',stagger:0.14,immediateRender:true},34.880);
+tl.fromTo('#c-phone',{autoAlpha:0,scale:.5,y:60},{autoAlpha:1,scale:1,y:0,duration:.55,ease:'back.out(2)',immediateRender:true},34.780);
+tl.to('#cap12',{autoAlpha:0,y:-16,duration:.18,ease:'power2.in'},37.390);
+tl.set('#cap13',{autoAlpha:1},37.640);
+tl.fromTo('#cap13 .w',{autoAlpha:0,y:18},{autoAlpha:1,y:0,duration:.22,ease:'power2.out',stagger:0.14,immediateRender:true},37.690);
+tl.to('#c-phone',{rotation:6,duration:.05,ease:'none'},37.690);
+tl.to('#c-phone',{rotation:-6,duration:.05,ease:'none'},37.740);
+tl.to('#c-phone',{rotation:6,duration:.05,ease:'none'},37.790);
+tl.to('#c-phone',{rotation:-6,duration:.05,ease:'none'},37.840);
+tl.to('#c-phone',{rotation:6,duration:.05,ease:'none'},37.890);
+tl.to('#c-phone',{rotation:-6,duration:.05,ease:'none'},37.940);
+tl.to('#c-phone',{rotation:6,duration:.05,ease:'none'},37.990);
+tl.to('#c-phone',{rotation:0,duration:.05},38.040);
+tl.to('#c-phone',{rotation:6,duration:.05,ease:'none'},38.190);
+tl.to('#c-phone',{rotation:-6,duration:.05,ease:'none'},38.240);
+tl.to('#c-phone',{rotation:6,duration:.05,ease:'none'},38.290);
+tl.to('#c-phone',{rotation:-6,duration:.05,ease:'none'},38.340);
+tl.to('#c-phone',{rotation:6,duration:.05,ease:'none'},38.390);
+tl.to('#c-phone',{rotation:-6,duration:.05,ease:'none'},38.440);
+tl.to('#c-phone',{rotation:6,duration:.05,ease:'none'},38.490);
+tl.to('#c-phone',{rotation:0,duration:.05},38.540);
+tl.fromTo('#c-wl,#c-wr',{autoAlpha:1,scale:.7},{autoAlpha:0,scale:1.25,duration:.5,ease:'power2.out',immediateRender:false},37.690);
+tl.fromTo('#c-wl,#c-wr',{autoAlpha:1,scale:.7},{autoAlpha:0,scale:1.25,duration:.5,ease:'power2.out',immediateRender:false},38.240);
+tl.fromTo('#c-wl,#c-wr',{autoAlpha:1,scale:.7},{autoAlpha:0,scale:1.25,duration:.5,ease:'power2.out',immediateRender:false},38.790);
+tl.fromTo('#c-pill',{autoAlpha:0,scale:.3},{autoAlpha:1,scale:1,duration:.5,ease:'back.out(2.2)',immediateRender:true},38.130);
+tl.to('#cap13',{autoAlpha:0,y:-16,duration:.18,ease:'power2.in'},39.270);
+tl.to('#sc-call',{autoAlpha:0,scale:.94,y:-24,duration:.3,ease:'power2.in'},39.470);
+tl.set('#sc-az',{autoAlpha:1},39.700);
+tl.set('#cap14',{autoAlpha:1},39.770);
+tl.fromTo('#cap14 .w',{autoAlpha:0,y:18},{autoAlpha:1,y:0,duration:.22,ease:'power2.out',stagger:0.14,immediateRender:true},39.820);
+tl.fromTo('#az-a',{autoAlpha:0,scale:.3},{autoAlpha:1,scale:1,duration:.5,ease:'back.out(2.2)',immediateRender:true},39.720);
+tl.fromTo('#az-line',{strokeDashoffset:1},{strokeDashoffset:0,duration:1.1,ease:'power1.inOut',immediateRender:true},40.240);
+tl.to('#az-line',{stroke:'#1E8C7E',duration:.3},41.240);
+tl.fromTo('#az-c0',{autoAlpha:0,scale:.3},{autoAlpha:1,scale:1,duration:.5,ease:'back.out(2.2)',immediateRender:true},40.540);
+tl.fromTo('#az-c1',{autoAlpha:0,scale:.3},{autoAlpha:1,scale:1,duration:.5,ease:'back.out(2.2)',immediateRender:true},40.840);
+tl.fromTo('#az-c2',{autoAlpha:0,scale:.3},{autoAlpha:1,scale:1,duration:.5,ease:'back.out(2.2)',immediateRender:true},41.140);
+tl.fromTo('#az-z',{autoAlpha:0,scale:.3},{autoAlpha:1,scale:1,duration:.5,ease:'back.out(2.2)',immediateRender:true},40.520);
+tl.fromTo('#az-pill',{autoAlpha:0,scale:.3},{autoAlpha:1,scale:1,duration:.5,ease:'back.out(2.2)',immediateRender:true},40.860);
+tl.to('#cap14',{autoAlpha:0,y:-16,duration:.18,ease:'power2.in'},42.930);
+tl.to('#sc-az',{autoAlpha:0,scale:.94,y:-24,duration:.3,ease:'power2.in'},43.130);
+tl.set('#sc-docs',{autoAlpha:1},43.360);
+tl.set('#cap15',{autoAlpha:1},43.430);
+tl.fromTo('#cap15 .w',{autoAlpha:0,y:18},{autoAlpha:1,y:0,duration:.22,ease:'power2.out',stagger:0.14,immediateRender:true},43.480);
+tl.fromTo('#d-1',{autoAlpha:0,scale:.5,y:60},{autoAlpha:1,scale:1,y:0,duration:.55,ease:'back.out(2)',immediateRender:true},43.380);
+tl.fromTo('#d-s1',{autoAlpha:0,scale:3,rotation:-30},{autoAlpha:1,scale:1,rotation:-8,duration:.22,ease:'power4.in',immediateRender:true},44.100);
+tl.to('#cap15',{autoAlpha:0,y:-16,duration:.18,ease:'power2.in'},45.990);
+tl.set('#cap16',{autoAlpha:1},46.240);
+tl.fromTo('#cap16 .w',{autoAlpha:0,y:18},{autoAlpha:1,y:0,duration:.22,ease:'power2.out',stagger:0.14,immediateRender:true},46.290);
+tl.fromTo('#d-2',{autoAlpha:0,scale:.5,y:60},{autoAlpha:1,scale:1,y:0,duration:.55,ease:'back.out(2)',immediateRender:true},46.190);
+tl.fromTo('#d-s2',{autoAlpha:0,scale:3,rotation:-30},{autoAlpha:1,scale:1,rotation:-8,duration:.22,ease:'power4.in',immediateRender:true},46.630);
+tl.to('#cap16',{autoAlpha:0,y:-16,duration:.18,ease:'power2.in'},47.870);
+tl.to('#sc-docs',{autoAlpha:0,scale:.94,y:-24,duration:.3,ease:'power2.in'},48.070);
+tl.set('#sc-taklagi',{autoAlpha:1},48.300);
+tl.to('#sec5',{autoAlpha:0,y:-12,duration:.2},48.270);
+tl.fromTo('#sec6',{autoAlpha:0,y:12},{autoAlpha:1,y:0,duration:.3,ease:'power2.out',immediateRender:true},48.320);
+tl.set('#cap17',{autoAlpha:1},48.370);
+tl.fromTo('#cap17 .w',{autoAlpha:0,y:18},{autoAlpha:1,y:0,duration:.22,ease:'power2.out',stagger:0.14,immediateRender:true},48.420);
+tl.fromTo('#t-card',{autoAlpha:0,scale:.3},{autoAlpha:1,scale:1,duration:.5,ease:'back.out(2.2)',immediateRender:true},48.320);
+tl.fromTo('#t-r0',{autoAlpha:0,x:-40},{autoAlpha:1,x:0,duration:.35,ease:'back.out(1.8)',immediateRender:true},48.980);
+tl.fromTo('#t-r1',{autoAlpha:0,x:-40},{autoAlpha:1,x:0,duration:.35,ease:'back.out(1.8)',immediateRender:true},49.280);
+tl.fromTo('#t-r2',{autoAlpha:0,x:-40},{autoAlpha:1,x:0,duration:.35,ease:'back.out(1.8)',immediateRender:true},49.580);
+tl.to('#cap17',{autoAlpha:0,y:-16,duration:.18,ease:'power2.in'},51.210);
+tl.set('#cap18',{autoAlpha:1},51.460);
+tl.fromTo('#cap18 .w',{autoAlpha:0,y:18},{autoAlpha:1,y:0,duration:.22,ease:'power2.out',stagger:0.14,immediateRender:true},51.510);
+tl.fromTo('#t-k0',{scaleX:0},{scaleX:1,duration:.22,ease:'power2.out',immediateRender:true},52.080);
+tl.fromTo('#t-x0',{autoAlpha:0,scale:2.4},{autoAlpha:1,scale:1,duration:.2,ease:'power4.in',immediateRender:true},52.180);
+tl.to('#t-r0 .tt',{color:'#9AA6BA',duration:.2},52.230);
+tl.fromTo('#t-k1',{scaleX:0},{scaleX:1,duration:.22,ease:'power2.out',immediateRender:true},52.360);
+tl.fromTo('#t-x1',{autoAlpha:0,scale:2.4},{autoAlpha:1,scale:1,duration:.2,ease:'power4.in',immediateRender:true},52.460);
+tl.to('#t-r1 .tt',{color:'#9AA6BA',duration:.2},52.510);
+tl.fromTo('#t-k2',{scaleX:0},{scaleX:1,duration:.22,ease:'power2.out',immediateRender:true},52.780);
+tl.fromTo('#t-x2',{autoAlpha:0,scale:2.4},{autoAlpha:1,scale:1,duration:.2,ease:'power4.in',immediateRender:true},52.880);
+tl.to('#t-r2 .tt',{color:'#9AA6BA',duration:.2},52.930);
+tl.to('#cap18',{autoAlpha:0,y:-16,duration:.18,ease:'power2.in'},54.950);
+tl.to('#sc-taklagi',{autoAlpha:0,scale:.94,y:-24,duration:.3,ease:'power2.in'},55.150);
+tl.set('#sc-harga',{autoAlpha:1},55.380);
+tl.to('#sec6',{autoAlpha:0,y:-12,duration:.2},55.350);
+tl.fromTo('#sec7',{autoAlpha:0,y:12},{autoAlpha:1,y:0,duration:.3,ease:'power2.out',immediateRender:true},55.400);
+tl.set('#cap19',{autoAlpha:1},55.450);
+tl.fromTo('#cap19 .w',{autoAlpha:0,y:18},{autoAlpha:1,y:0,duration:.22,ease:'power2.out',stagger:0.14,immediateRender:true},55.500);
+tl.fromTo('#g-lbl',{autoAlpha:0,scale:.3},{autoAlpha:1,scale:1,duration:.5,ease:'back.out(2.2)',immediateRender:true},55.400);
+tl.fromTo('#g-odo',{autoAlpha:0,scale:.3},{autoAlpha:1,scale:1,duration:.5,ease:'back.out(2.2)',immediateRender:true},55.500);
+tl.fromTo('#g-odo-d2',{yPercent:0},{yPercent:-65,duration:1.24,ease:'power3.out',immediateRender:true},55.780);
+tl.fromTo('#g-odo-d3',{yPercent:0},{yPercent:-50,duration:1.36,ease:'power3.out',immediateRender:true},55.780);
+tl.to('#cap19',{autoAlpha:0,y:-16,duration:.18,ease:'power2.in'},57.390);
+tl.set('#cap20',{autoAlpha:1},57.640);
+tl.fromTo('#cap20 .w',{autoAlpha:0,y:18},{autoAlpha:1,y:0,duration:.22,ease:'power2.out',stagger:0.14,immediateRender:true},57.690);
+tl.fromTo('#g-tab',{autoAlpha:0,scale:.3},{autoAlpha:1,scale:1,duration:.5,ease:'back.out(2.2)',immediateRender:true},57.590);
+tl.fromTo('#g-r0',{autoAlpha:0,x:-40},{autoAlpha:1,x:0,duration:.35,ease:'back.out(1.8)',immediateRender:true},57.840);
+tl.fromTo('#g-r1',{autoAlpha:0,x:-40},{autoAlpha:1,x:0,duration:.35,ease:'back.out(1.8)',immediateRender:true},58.140);
+tl.fromTo('#g-r2',{autoAlpha:0,x:-40},{autoAlpha:1,x:0,duration:.35,ease:'back.out(1.8)',immediateRender:true},58.440);
+tl.to('#cap20',{autoAlpha:0,y:-16,duration:.18,ease:'power2.in'},61.000);
+tl.to('#sc-harga',{autoAlpha:0,scale:.94,y:-24,duration:.3,ease:'power2.in'},61.200);
+tl.set('#sc-bayar',{autoAlpha:1},61.430);
+tl.set('#cap21',{autoAlpha:1},61.500);
+tl.fromTo('#cap21 .w',{autoAlpha:0,y:18},{autoAlpha:1,y:0,duration:.22,ease:'power2.out',stagger:0.14,immediateRender:true},61.550);
+tl.fromTo('#y-lbl',{autoAlpha:0,scale:.3},{autoAlpha:1,scale:1,duration:.5,ease:'back.out(2.2)',immediateRender:true},61.450);
+tl.fromTo('#y-bar',{autoAlpha:0,scale:.3},{autoAlpha:1,scale:1,duration:.5,ease:'back.out(2.2)',immediateRender:true},61.450);
+tl.fromTo('#y-bar .sg',{backgroundColor:'#DCE3EE',scaleY:.6},{backgroundColor:'#1E8C7E',scaleY:1,duration:.25,ease:'back.out(2)',stagger:.08,immediateRender:true},61.830);
+(function(){const el=document.getElementById('y-n');const o={v:0};tl.fromTo(o,{v:0},{v:15,duration:1.37,ease:'none',immediateRender:false,onUpdate:()=>{el.textContent=Math.round(o.v)}},61.830);})();
+tl.set('#y-n',{textContent:'0'},0);
+tl.to('#cap21',{autoAlpha:0,y:-16,duration:.18,ease:'power2.in'},64.350);
+tl.set('#cap22',{autoAlpha:1},64.600);
+tl.fromTo('#cap22 .w',{autoAlpha:0,y:18},{autoAlpha:1,y:0,duration:.22,ease:'power2.out',stagger:0.14,immediateRender:true},64.650);
+tl.fromTo('#y-pin',{autoAlpha:0,y:-80},{autoAlpha:1,y:0,duration:.4,ease:'bounce.out',immediateRender:true},64.790);
+tl.to([...document.querySelectorAll('#y-bar .sg')].slice(6),{backgroundColor:'#BFEBDD',opacity:.55,duration:.3,stagger:.04},65.210);
+tl.to('#y-bar',{y:-70,duration:.4,ease:'power2.inOut'},65.210);
+tl.to('#y-pin',{y:-70,duration:.4,ease:'power2.inOut'},65.210);
+tl.to('#y-lbl',{autoAlpha:0,duration:.25},65.210);
+tl.fromTo('#y-sh',{autoAlpha:0,scale:.3},{autoAlpha:1,scale:1,duration:.5,ease:'back.out(2.2)',immediateRender:true},65.210);
+tl.fromTo('#y-pill',{autoAlpha:0,scale:.3},{autoAlpha:1,scale:1,duration:.5,ease:'back.out(2.2)',immediateRender:true},65.510);
+tl.to('#cap22',{autoAlpha:0,y:-16,duration:.18,ease:'power2.in'},67.450);
+tl.to('#sc-bayar',{autoAlpha:0,scale:.94,y:-24,duration:.3,ease:'power2.in'},67.650);
+tl.set('#sc-cta',{autoAlpha:1},67.880);
+tl.to('#sec7',{autoAlpha:0,y:-12,duration:.2},67.850);
+tl.fromTo('#sec8',{autoAlpha:0,y:12},{autoAlpha:1,y:0,duration:.3,ease:'power2.out',immediateRender:true},67.900);
+tl.set('#cap23',{autoAlpha:1},67.950);
+tl.fromTo('#cap23 .w',{autoAlpha:0,y:18},{autoAlpha:1,y:0,duration:.22,ease:'power2.out',stagger:0.14,immediateRender:true},68.000);
+tl.fromTo('#k-q',{autoAlpha:0,scale:.3},{autoAlpha:1,scale:1,duration:.5,ease:'back.out(2.2)',immediateRender:true},67.900);
+tl.fromTo('#k-d0',{y:0},{y:-14,duration:.22,yoyo:true,repeat:5,ease:'sine.inOut',immediateRender:false},68.200);
+tl.fromTo('#k-d1',{y:0},{y:-14,duration:.22,yoyo:true,repeat:5,ease:'sine.inOut',immediateRender:false},68.320);
+tl.fromTo('#k-d2',{y:0},{y:-14,duration:.22,yoyo:true,repeat:5,ease:'sine.inOut',immediateRender:false},68.440);
+tl.to('#cap23',{autoAlpha:0,y:-16,duration:.18,ease:'power2.in'},70.200);
+tl.set('#cap24',{autoAlpha:1},70.450);
+tl.fromTo('#cap24 .w',{autoAlpha:0,y:18},{autoAlpha:1,y:0,duration:.22,ease:'power2.out',stagger:0.14,immediateRender:true},70.500);
+tl.to('#k-q',{autoAlpha:0,scale:.6,y:-40,duration:.25,ease:'power2.in'},70.400);
+tl.fromTo('#k-card',{autoAlpha:0,scale:.3},{autoAlpha:1,scale:1,duration:.5,ease:'back.out(2.2)',immediateRender:true},70.450);
+tl.fromTo('#k-hand',{autoAlpha:0,x:140,y:160},{autoAlpha:1,x:0,y:0,duration:.45,ease:'power3.out',immediateRender:true},71.120);
+tl.to('#k-hand',{scale:.85,duration:.1,yoyo:true,repeat:1},71.620);
+tl.to('#k-btn',{scale:.95,duration:.1,yoyo:true,repeat:1},71.620);
+tl.fromTo('#k-rip',{opacity:.6,scale:0},{opacity:0,scale:1,duration:.6,ease:'power2.out',immediateRender:false},71.670);
+tl.fromTo('#k-btn',{scale:1},{scale:1.04,duration:.5,yoyo:true,repeat:3,ease:'sine.inOut',immediateRender:false},71.920);
+tl.to('#cap24',{autoAlpha:0,y:-16,duration:.18,ease:'power2.in'},72.980);
+tl.set('#cap25',{autoAlpha:1},73.230);
+tl.fromTo('#cap25 .w',{autoAlpha:0,y:18},{autoAlpha:1,y:0,duration:.22,ease:'power2.out',stagger:0.14,immediateRender:true},73.280);
+tl.fromTo('#k-save',{autoAlpha:0,scale:.3},{autoAlpha:1,scale:1,duration:.5,ease:'back.out(2.2)',immediateRender:true},73.280);
+tl.to('#cap25',{autoAlpha:0,y:-16,duration:.18,ease:'power2.in'},77.680);
+tl.fromTo('#sc-harta .fl',{y:0},{y:-14,duration:1.6,ease:'sine.inOut',yoyo:true,repeat:4,immediateRender:false},0.000);
+tl.fromTo('#sc-beku .fl',{y:0},{y:-14,duration:1.6,ease:'sine.inOut',yoyo:true,repeat:4,immediateRender:false},7.750);
+tl.fromTo('#sc-proses .fl',{y:0},{y:-14,duration:1.6,ease:'sine.inOut',yoyo:true,repeat:4,immediateRender:false},15.790);
+tl.fromTo('#sc-brand .fl',{y:0},{y:-14,duration:1.6,ease:'sine.inOut',yoyo:true,repeat:3,immediateRender:false},28.310);
+tl.fromTo('#sc-call .fl',{y:0},{y:-14,duration:1.6,ease:'sine.inOut',yoyo:true,repeat:2,immediateRender:false},34.780);
+tl.fromTo('#sc-taklagi .fl',{y:0},{y:-14,duration:1.6,ease:'sine.inOut',yoyo:true,repeat:4,immediateRender:false},48.320);
+tl.fromTo('#sc-cta .fl',{y:0},{y:-14,duration:1.6,ease:'sine.inOut',yoyo:true,repeat:6,immediateRender:false},67.900);
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = tl;
+})();
+</script>
+</body>
+</html>
