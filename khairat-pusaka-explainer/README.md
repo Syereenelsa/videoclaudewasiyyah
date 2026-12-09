@@ -4,7 +4,7 @@ A vertical (1080×1920, 30 fps, 78 s) explainer for **Khairat Pusaka** by Wasiyy
 "explainer post" look: light background, monospace captions that type in word by word with
 coloured keywords, `// 01 · HOOK` style section labels, and flat illustrations that pop in and float.
 
-Sections: 01 Hook → 02 Fakta (RM66.6 bilion beku) → 03 Proses biasa (1 TAHUN+) → 04 Masalah →
+Sections: 01 Hook → 02 Fakta (RM90 bilion beku) → 03 Proses biasa (1 TAHUN+) → 04 Masalah →
 05 Penyelesaian (Khairat Pusaka) → 06 Cara ia berfungsi (1 panggilan, A–Z, Surat Kuasa Tadbir +
 Perintah Pembahagian) → 07 Tak perlu lagi → 08 Caj (RM30/65/85, 15 tahun, di-waive) → 09 Hubungi.
 

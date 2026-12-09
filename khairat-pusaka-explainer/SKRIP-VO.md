@@ -16,8 +16,8 @@ Hantar fail asal (m4a / wav / mp3).
 3. Kena tuntut ikut proses dulu.
 
 ### // 02 · FAKTA
-4. Hari ini, lebih RM66.6 bilion
-   *(sebut: "enam puluh enam perpuluhan enam bilion ringgit")*
+4. Hari ini, lebih RM90 bilion
+   *(sebut: "sembilan puluh bilion ringgit")*
 5. harta pusaka masih beku.
 6. Tak dapat diuruskan oleh waris.
 

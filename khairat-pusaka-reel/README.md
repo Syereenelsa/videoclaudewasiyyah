@@ -8,7 +8,7 @@ A vertical (1080×1920, 30 fps) reel for **Khairat Pusaka** by Wasiyyah Berhad. 
 | Time | Scene | Key motion |
 |---|---|---|
 | 0–4 s | Hook: harta arwah **TAK BOLEH** terus diguna waris | slam + shake + speed lines |
-| 4–10 s | Lock + **RM66.6 BILION** counter, harta **BEKU** | count-up, impact, frost |
+| 4–10 s | Lock + **RM90 BILION** counter, harta **BEKU** | count-up, impact, frost |
 | 10–18 s | Proses biasa: 5 steps | cards fly in, month counter, **1 TAHUN+** stamp |
 | 18–22 s | Kenapa ramai tersangkut? | three X cards slam in |
 | 22–28 s | Ada cara yang lebih mudah → **KHAIRAT PUSAKA** | music drop, flash, rays, confetti |

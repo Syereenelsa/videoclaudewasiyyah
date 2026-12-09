@@ -118,7 +118,7 @@ SCENES["harta"] = (
     + ctr(1190, f'<span class="pill" id="h-pill" style="background:#fff;color:{TEAL};border:4px solid {TEAL}">proses tuntutan wajib</span>')
 )
 SCENES["beku"] = (
-    ctr(740, f'<div class="fl" style="position:relative">{odo("b-odo", "RM66.6")}<div id="b-frost"></div></div>')
+    ctr(740, f'<div class="fl" style="position:relative">{odo("b-odo", "RM90")}<div id="b-frost"></div></div>')
     + ctr(940, f'<span class="pill" id="b-bil" style="background:{NAVY};color:#fff;font-size:50px;letter-spacing:.12em">BILION</span>')
     + "".join(f'<div class="ab" id="b-s{i}" style="left:{x}px;top:{y}px;width:{s}px;height:{s}px">{SNOW}</div>'
               for i, (x, y, s) in enumerate([(70, 620, 110), (890, 640, 90), (110, 950, 80), (880, 930, 110)]))
@@ -215,8 +215,8 @@ BEATS = [
     dict(sec="01 · HOOK", scene="harta", cap="Kena *tuntut* ikut / proses dulu.",
          acts=[("pop", "#h-pill", "w1", "pop")]),
 
-    dict(sec="02 · FAKTA", scene="beku", cap="Hari ini, lebih / !RM66.6! !bilion!",
-         acts=[("pop", "#b-odo", 0.0, "pop"), ("odo", "b-odo:RM66.6", "w3", "tick"), ("pop", "#b-bil", "w4+0.5", "pop")], hold=0.6),
+    dict(sec="02 · FAKTA", scene="beku", cap="Hari ini, lebih / !RM90! !bilion!",
+         acts=[("pop", "#b-odo", 0.0, "pop"), ("odo", "b-odo:RM90", "w3", "tick"), ("pop", "#b-bil", "w4+0.5", "pop")], hold=0.6),
     dict(sec="02 · FAKTA", scene="beku", cap="harta pusaka / masih ~beku~.",
          acts=[("spin", "#b-s0,#b-s1,#b-s2,#b-s3", "w3"), ("frost", "#b-frost", "w3", "ding")]),
     dict(sec="02 · FAKTA", scene="beku", cap="Tak dapat diuruskan / oleh waris.",
