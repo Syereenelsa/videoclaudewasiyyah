@@ -14,7 +14,7 @@ Siri video infografik harian 9:16. Sumber: chat perancangan pengguna (bank idea 
 | 7 | 3 kesilapan orang ramai dalam merancang harta | ✅ `faham-harta-hari7/` |
 | 8 | Faraid: Kenapa bahagian waris tidak semestinya sama? | ✅ `faham-harta-hari8/` |
 | 9 | Adakah isteri hanya dapat 1/8 daripada harta suami? | 🟡 draf, tunggu VO · `faham-harta-hari9/` |
-| 10 | Anak perempuan sahaja: Bagaimana pembahagian pusaka? | |
+| 10 | Anak perempuan sahaja: Bagaimana pembahagian pusaka? | 🟡 draf, tunggu VO · `faham-harta-hari10/` |
 | 11 | Bolehkah ibu bapa tidak memberikan harta kepada salah seorang anak melalui wasiat? | |
 | 12 | Wasiat bolehkah diberikan kepada anak sendiri? | |
 | 13 | Kenapa wasiat biasanya terhad kepada 1/3? | |
