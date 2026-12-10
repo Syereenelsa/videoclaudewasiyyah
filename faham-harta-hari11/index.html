@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>Faham Harta Hari 11</title>
+<meta name="viewport" content="width=1080">
+<style>
+  :root{ --navy:#1E2A47; --mute:#8A90A2; --gold:#C08A12; --teal:#1F8A6B; --red:#D9412E; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#111}
+  body{font-family:'JetBrains Mono',ui-monospace,monospace;color:var(--navy)}
+  #canvas{position:relative;width:1080px;height:1920px;overflow:hidden;
+    background:radial-gradient(60% 38% at 50% 52%, #E4E6F8 0%, rgba(228,230,248,0) 70%), linear-gradient(180deg,#F7F8FB 0%,#F1F2F7 100%);}
+  .abs{position:absolute} .h{opacity:0;visibility:hidden}
+  svg{display:block;overflow:visible}
+  #glow{left:290px;top:620px;width:500px;height:700px;border-radius:50%;background:#DADDF5;filter:blur(110px);opacity:.55}
+  .kick{left:0;right:0;top:175px;text-align:center;font-size:30px;font-weight:500;letter-spacing:4px;color:#4A5370}
+  .say{left:70px;right:70px;top:240px;text-align:center;font-size:58px;font-weight:800;line-height:1.32;letter-spacing:-1px}
+  .say .w{display:inline-block}
+  .g{color:var(--gold)} .t{color:var(--teal)} .r{color:var(--red)} .m{color:var(--mute)}
+  #ground{left:120px;top:1352px;width:840px;height:56px;border-radius:50%;background:#E2E4EC}
+  #wm{left:0;right:0;top:1466px;text-align:center;font-size:30px;font-weight:700;color:#8A90A2;letter-spacing:1px}
+  .lab{font-size:24px;font-weight:800;text-align:center;letter-spacing:1px;color:var(--navy);line-height:1.2}
+  .note{left:0;right:0;text-align:center;font-size:24px;font-weight:500;color:var(--mute)}
+  .bubble{border-radius:50%;background:#fff;box-shadow:0 14px 30px rgba(30,42,71,.12);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--red)}
+  .row{display:flex;align-items:center;gap:22px;height:92px;padding:0 30px;background:#fff;border-radius:18px;box-shadow:0 10px 26px rgba(30,42,71,.08);font-size:34px;font-weight:800;border-left:10px solid var(--teal)}
+  .row .ck{margin-left:auto;width:52px;height:52px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-size:30px;flex:none}
+  .tag{border:5px solid var(--red);color:var(--red);border-radius:16px;padding:14px 34px;font-size:46px;font-weight:800;letter-spacing:4px;background:#FFF6F4;box-shadow:inset 0 0 0 4px #fff, inset 0 0 0 7px rgba(217,65,46,.35)}
+  .tag.tl{border-color:var(--teal);color:var(--teal);background:#F1FAF6;box-shadow:inset 0 0 0 4px #fff, inset 0 0 0 7px rgba(31,138,107,.35)}
+  .pilln{display:inline-block;background:var(--navy);color:#fff;font-size:28px;font-weight:800;letter-spacing:2px;padding:12px 26px;border-radius:999px}
+  /* big digit */
+  .digit{width:180px;height:240px;border:6px solid var(--gold);border-radius:24px;background:#FFFDF6;overflow:hidden;position:relative}
+  .digit .strip{position:absolute;left:0;top:0;width:100%}
+  .digit .strip span{display:block;height:228px;line-height:228px;text-align:center;font-size:170px;font-weight:800;color:var(--gold)}
+  /* section dots */
+  #dots{left:0;right:0;top:590px;display:flex;justify-content:center;gap:26px}
+  .dot{width:74px;height:74px;border-radius:50%;background:#E3E6EE;color:#8A90A2;font-size:32px;font-weight:800;display:flex;align-items:center;justify-content:center}
+  .hero{width:420px;height:340px;left:330px;top:720px}
+  .ic{width:190px}
+  .card{background:#fff;border-radius:24px;box-shadow:0 16px 36px rgba(30,42,71,.12);overflow:hidden}
+  .card .hd{height:80px;background:var(--teal);color:#fff;font-size:30px;font-weight:800;letter-spacing:2px;display:flex;align-items:center;justify-content:center}
+  .crow{display:flex;align-items:center;gap:20px;height:66px;padding:0 30px;font-size:30px;font-weight:800;border-bottom:2px solid #EEF0F5}
+  .crow .bx{width:42px;height:42px;border-radius:12px;border:4px solid #C7CBDA;position:relative;flex:none}
+  .crow .bx b{position:absolute;inset:-4px;border-radius:12px;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px}
+  .crow .n{color:var(--gold)}
+  .dash{border:4px dashed var(--teal);border-radius:22px;background:rgba(31,138,107,.06)}
+  .btn{height:110px;border-radius:999px;background:var(--teal);color:#fff;font-size:46px;font-weight:800;letter-spacing:3px;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 30px rgba(31,138,107,.3)}
+  .odo{display:flex;align-items:flex-end;gap:8px;justify-content:center}
+  .odo .rm{font-size:34px;font-weight:800;color:var(--gold);margin-right:8px;margin-bottom:14px}
+  .odo .d{width:72px;height:100px;border:4px solid var(--gold);border-radius:14px;background:#FFFDF6;overflow:hidden;position:relative}
+  .odo .strip{position:absolute;left:0;top:0;width:100%}
+  .odo .strip span{display:block;height:92px;line-height:92px;text-align:center;font-size:62px;font-weight:800;color:var(--gold)}
+  .odo .cm{font-size:56px;font-weight:800;color:var(--gold);margin:0 -4px 6px}
+  .chipx{border:6px solid var(--navy);border-radius:22px;padding:18px 34px;font-size:60px;font-weight:800;background:#fff}
+  .brc{width:220px;height:110px;border-radius:18px;background:#fff;box-shadow:0 10px 24px rgba(30,42,71,.08);border-top:8px solid var(--gold);display:flex;align-items:center;justify-content:center;text-align:center;font-size:24px;font-weight:800;line-height:1.25}
+  .pillr{display:inline-block;background:#FFF1EE;border:4px solid var(--red);color:var(--red);font-size:30px;font-weight:800;letter-spacing:1px;padding:10px 24px;border-radius:999px}
+  .pillt{display:inline-block;background:#F1FAF6;border:4px solid var(--teal);color:var(--teal);font-size:32px;font-weight:800;letter-spacing:1px;padding:12px 26px;border-radius:999px}
+  .pillg{display:inline-block;background:#FFF8E6;border:4px solid var(--gold);color:var(--gold);font-size:30px;font-weight:800;letter-spacing:1px;padding:10px 24px;border-radius:999px}
+  .pilln2{display:inline-block;background:var(--navy);color:#fff;font-size:24px;font-weight:800;letter-spacing:2px;padding:7px 20px;border-radius:999px}
+  .chipx{border:6px solid var(--navy);border-radius:22px;padding:14px 30px;font-size:56px;font-weight:800;background:#fff}
+  .tag.tl{border-color:var(--teal);color:var(--teal);background:#F1FAF6;box-shadow:inset 0 0 0 4px #fff, inset 0 0 0 7px rgba(31,138,107,.35)}
+  .mbody{display:flex;align-items:center;gap:24px;padding:22px 36px;font-size:36px;font-weight:800;line-height:1.3}
+  .mbody .x{width:64px;height:64px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:38px;flex:none}
+  .row.rr{border-left-color:var(--red)} .row.rg{border-left-color:var(--gold)}
+  .row .xx{margin-left:auto;width:52px;height:52px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:30px;flex:none}
+  .crow .bx b.xr{background:var(--red)}
+  .pie{width:300px;height:300px;border-radius:50%;box-shadow:0 16px 36px rgba(30,42,71,.14)}
+  .pie:after{content:'';position:absolute;inset:95px;border-radius:50%;background:#F5F6FA}
+</style>
+</head>
+<body>
+<div id="canvas">
+  <div id="glow" class="abs"></div>
+  <div id="ground" class="abs"></div>
+  <div id="wm" class="abs">@elsaadvisor · 019-660 5789</div>
+  <div id="kicks"></div>
+  <div id="says"></div>
+
+  <!-- cast -->
+  <div id="dad" class="abs h" style="left:120px;top:1078px"><div class="person" data-p="pak" data-face="happy" data-h="290"></div></div>
+  <div id="dadL" class="abs h" style="left:80px;width:290px;top:1398px;text-align:center"><span class="pilln2">PAK RAHMAN</span></div>
+  <div id="kids" class="abs h" style="left:420px;top:1143px;display:flex;align-items:flex-end;gap:30px">
+    <div class="person" data-p="girl" data-face="happy" data-h="215"></div>
+    <div class="person" data-p="boy" data-face="happy" data-h="220"></div>
+  </div>
+  <div id="crack" class="abs h" style="left:700px;top:1110px"><svg width="56" height="260" viewBox="0 0 56 260"><path d="M30 6 L12 52 L40 98 L14 146 L42 194 L22 254" fill="none" stroke="#D9412E" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="18 14"/></svg></div>
+  <div id="amir" class="abs h" style="left:790px;top:1140px"><div class="person" data-p="teen" data-face="happy" data-h="228"></div></div>
+  <div id="amirL" class="abs h" style="left:758px;width:160px;top:1398px;text-align:center"><span class="pilln2">AMIR</span></div>
+  <div id="bang" class="abs bubble h" style="left:330px;top:960px;width:110px;height:110px;font-size:76px">!</div>
+
+  <!-- S1 -->
+  <div id="will" class="abs card h" style="left:150px;top:600px;width:780px">
+    <div class="hd" style="background:var(--navy)">WASIAT PAK RAHMAN</div>
+    <div class="mbody"><svg width="80" height="94" data-icon="doc"></svg><div style="flex:1;white-space:nowrap;font-size:34px">Amir → <span style="color:var(--red)">tak dapat apa-apa</span></div><div class="x" id="willX">✗</div></div>
+  </div>
+  <div id="hurt" class="abs h" style="left:0;right:0;top:880px;text-align:center"><span class="pillr">bila hati sedang terluka...</span></div>
+  <div id="ask" class="abs bubble h" style="left:440px;top:610px;width:200px;height:200px;font-size:130px;color:var(--gold)">?</div>
+  <div id="askC" class="abs h" style="left:0;right:0;top:850px;text-align:center"><span class="chipx">BOLEH KE?</span></div>
+
+  <!-- S2 -->
+  <div id="shield" class="abs h" style="left:0;right:0;top:600px;display:flex;flex-direction:column;align-items:center"><svg width="230" height="186" data-icon="shield"></svg><div class="lab" style="font-size:30px;margin-top:6px">BAHAGIAN WARIS FARAID</div></div>
+  <div id="tetap" class="abs h" style="left:0;right:0;top:875px;text-align:center"><span class="tag tl">DITETAPKAN SYARAK</span></div>
+  <div id="r1" class="abs row h" style="left:150px;width:780px;top:620px">ANAK = WARIS FARAID<div class="ck">✓</div></div>
+  <div id="r2" class="abs row rr h" style="left:150px;width:780px;top:735px">hak bukan ditentukan ibu bapa<div class="xx">✗</div></div>
+  <div id="noTag" class="abs h" style="left:470px;top:815px"><span class="tag">TAK BOLEH</span></div>
+  <div id="n1" class="abs note h" style="top:1010px">*tertakluk keadaan waris &amp; keputusan Mahkamah Syariah</div>
+
+  <!-- S3 -->
+  <div id="pie" class="abs pie h" style="left:150px;top:615px;background:conic-gradient(#E8B53A 0 33.33%,#D9DCE6 33.33% 100%)"></div>
+  <div id="pl1" class="abs h" style="left:500px;top:665px"><span class="pillg">MAKS 1/3 → WASIAT</span></div>
+  <div id="pl2" class="abs h" style="left:500px;top:775px"><span class="pilln">BAKI → IKUT FARAID</span></div>
+  <div id="b1" class="abs row h" style="left:150px;width:780px;top:620px">wasiat → bukan waris<div class="ck">✓</div></div>
+  <div id="b2" class="abs row rg h" style="left:150px;width:780px;top:735px;font-size:30px">kepada waris → perlu setuju waris lain</div>
+  <div id="hal" class="abs card h" style="left:150px;top:600px;width:780px">
+    <div class="hd" style="background:var(--navy)">WARIS TERHALANG?</div>
+    <div class="crow"><div class="bx"><b>✓</b></div>sebab tertentu ditetapkan syarak*</div>
+    <div class="crow" style="border:none"><div class="bx"><b class="xr">✗</b></div>sebab marah / merajuk</div>
+  </div>
+  <div id="n2" class="abs note h" style="top:840px">*contoh: berlainan agama, membunuh pewaris</div>
+
+  <!-- S4 -->
+  <div id="amirOK" class="abs h" style="left:0;right:0;top:640px;text-align:center"><span class="pillt">✓ Amir tetap dapat bahagian faraid</span></div>
+  <div id="hakTag" class="abs h" style="left:0;right:0;top:790px;text-align:center"><span class="tag tl">WASIAT TAK HALANG HAK</span></div>
+  <div id="heart" class="abs h" style="left:440px;top:600px;width:200px;height:180px">
+    <svg id="hL" class="abs" style="left:0;top:0" width="200" height="180" viewBox="0 0 200 180"><path d="M96 166 L20 90 Q-4 60 22 30 Q52 4 92 36 L80 66 L98 94 L82 124 Z" fill="#D9412E"/></svg>
+    <svg id="hR" class="abs" style="left:0;top:0" width="200" height="180" viewBox="0 0 200 180"><path d="M110 166 L186 90 Q210 60 184 30 Q154 4 106 36 L94 66 L112 94 L96 124 Z" fill="#D9412E"/></svg>
+  </div>
+  <div id="luka" class="abs h" style="left:0;right:0;top:850px;text-align:center"><span class="pillr">LUKA DALAM KELUARGA</span></div>
+
+  <!-- S5 -->
+  <div id="list" class="abs card h" style="left:130px;top:600px;width:820px">
+    <div class="hd">SELAGI MASIH ADA MASA</div>
+    <div class="crow"><div class="bx"><b>✓</b></div>berbincang &amp; berdamai</div>
+    <div class="crow"><div class="bx"><b>✓</b></div>rancang harta dengan ilmu</div>
+    <div class="crow" style="border:none"><div class="bx"><b>✓</b></div>adil &amp; jelas</div>
+  </div>
+  <div id="next" class="abs dash h" style="left:150px;top:610px;width:780px;padding:30px 36px">
+    <div style="font-size:26px;font-weight:800;letter-spacing:4px;color:var(--teal)">// ESOK · HARI 12</div>
+    <div style="font-size:38px;font-weight:800;line-height:1.3;margin-top:12px">Wasiat: bolehkah diberikan kepada anak sendiri?</div>
+  </div>
+  <div id="btn" class="abs btn h" style="left:330px;width:420px;top:900px">+ FOLLOW</div>
+</div>
+<script src="vendor/gsap.min.js"></script>
+<script src="vo_sync.js"></script>
+<script>
+const LINES = [
+  [0.30, 3.98, 'Kenalkan {t:Pak} {t:Rahman.} Dia ada tiga orang anak.'],
+  [4.18, 8.22, 'Tapi dengan anak bongsu, {t:Amir,} hubungan dah lama {r:renggang.}'],
+  [8.42, 11.74, 'Satu hari, Pak Rahman marah dan berkata...'],
+  [11.94, 15.62, '"Aku nak tulis {r:wasiat.} Amir {r:tak} {r:dapat} {r:apa-apa!"}'],
+  [15.82, 20.58, 'Ramai ibu bapa terfikir benda yang sama bila hati sedang {r:terluka.}'],
+  [20.78, 23.74, 'Persoalannya... {t:boleh} {t:ke} buat macam tu?'],
+  [23.94, 27.98, 'Dalam Islam, {g:bahagian} {g:waris} {g:faraid} sudah {t:ditetapkan} oleh syarak.'],
+  [28.18, 32.58, 'Anak ialah {g:waris} {g:faraid.} Haknya {t:bukan} {t:ditentukan} oleh ibu bapa.'],
+  [32.78, 37.18, 'Jadi wasiat {r:tak} {r:boleh} digunakan untuk {r:membuang} anak daripada pusaka.'],
+  [37.38, 41.06, 'Wasiat sendiri ada {g:had:} maksimum {g:satu} {g:pertiga} harta,'],
+  [41.26, 46.02, 'dan untuk {t:bukan} {t:waris.} Kalau kepada waris, perlu {t:persetujuan} waris lain.'],
+  [46.22, 51.34, 'Waris hanya terhalang atas {r:sebab} {r:tertentu} yang ditetapkan syarak, bukan kerana marah.'],
+  [51.54, 54.14, 'Bila Pak Rahman meninggal dunia...'],
+  [54.34, 59.10, 'Amir {t:tetap} dapat bahagian faraidnya. Wasiat itu tak dapat menghalang haknya.'],
+  [59.30, 62.26, 'Yang tinggal cuma... {r:luka} dalam keluarga.'],
+  [62.46, 67.22, 'Kalau ada konflik, cuba {t:berbincang} dan {t:berdamai} selagi masih ada masa.'],
+  [67.42, 72.18, 'Rancang harta dengan {g:ilmu,} {g:adil} dan {g:jelas,} supaya keluarga tak bergaduh.'],
+  [72.38, 78.92, 'Follow {g:Elsa} {g:Advisor} untuk ilmu aset, hibah dan pusaka.'],
+];
+const DUR = 79.12; window.DUR = DUR;
+// ---------------------------------------------------------------- artwork
+const SKIN = '#F2C9A0', INK = '#2B2F45';
+const PEOPLE = {
+  man:   {body:'#5DA9E9', legs:'#3A3F55', hair:'#2B2F45'},
+  woman: {body:'#F6B8CF', legs:'#3A3F55', hijab:'#8B7FD6'},
+  boy:   {body:'#1F8FB0', legs:'#24324F', hair:'#2B2F45'},
+  girl:  {body:'#F7C948', legs:'#E8B53A', hijab:'#F08A7E'},
+};
+function faceSVG(kind, cy){
+  const eyes = `<circle cx="47" cy="${cy}" r="4.5" fill="${INK}"/><circle cx="73" cy="${cy}" r="4.5" fill="${INK}"/>`;
+  const blush = `<circle cx="38" cy="${cy+12}" r="6" fill="#F49A9A" opacity=".45"/><circle cx="82" cy="${cy+12}" r="6" fill="#F49A9A" opacity=".45"/>`;
+  const m = cy + 18;
+  return {
+    happy:   `${eyes}${blush}<path d="M49 ${m} Q60 ${m+11} 71 ${m}" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`,
+    neutral: `${eyes}<path d="M52 ${m+3} H68" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`,
+    worried: `${eyes}<path d="M39 ${cy-11} L52 ${cy-8} M81 ${cy-11} L68 ${cy-8}" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/><path d="M49 ${m+7} Q60 ${m-3} 71 ${m+7}" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round"/><path d="M90 ${cy-14} q6 9 0 13 q-6 -4 0 -13z" fill="#7CC4F0"/>`,
+  }[kind];
+}
+function personSVG(type, face, h){
+  const p = PEOPLE[type]; const w = h * 120/280; const fem = !!p.hijab; const cy = 72;
+  let s = `<svg width="${w}" height="${h}" viewBox="0 0 120 280">`;
+  s += `<rect x="41" y="205" width="15" height="72" rx="4" fill="${p.legs}"/><rect x="64" y="205" width="15" height="72" rx="4" fill="${p.legs}"/>`;
+  s += fem ? `<path d="M30 122 Q60 112 90 122 L104 214 Q60 222 16 214 Z" fill="${p.body}"/>` : `<rect x="24" y="118" width="72" height="92" rx="12" fill="${p.body}"/>`;
+  s += `<rect x="10" y="124" width="15" height="70" rx="7.5" fill="${p.body}" style="filter:brightness(.9)"/><rect x="95" y="124" width="15" height="70" rx="7.5" fill="${p.body}" style="filter:brightness(.9)"/>`;
+  s += `<circle cx="17.5" cy="196" r="7.5" fill="${SKIN}"/><circle cx="102.5" cy="196" r="7.5" fill="${SKIN}"/>`;
+  if (fem) s += `<circle cx="60" cy="${cy-2}" r="50" fill="${p.hijab}"/><path d="M16 96 Q60 146 104 96 L100 132 Q60 146 20 132 Z" fill="${p.hijab}"/><circle cx="60" cy="${cy+2}" r="36" fill="${SKIN}"/>`;
+  else s += `<rect x="52" y="104" width="16" height="18" fill="${SKIN}"/><circle cx="60" cy="${cy}" r="44" fill="${SKIN}"/><path d="M16 ${cy-4} Q18 ${cy-50} 60 ${cy-48} Q102 ${cy-50} 104 ${cy-4} Q96 ${cy-26} 74 ${cy-28} Q52 ${cy-20} 30 ${cy-26} Q20 ${cy-18} 16 ${cy-4} Z" fill="${p.hair}"/>`;
+  ['happy','neutral','worried'].forEach(k => { s += `<g style="opacity:${k===face?1:0}" class="fw-${k}">${faceSVG(k, cy+(fem?4:2))}</g>`; });
+  return s + `</svg>`;
+}
+const ICONS = {
+  house:`<svg viewBox="0 0 210 170"><rect x="140" y="20" width="22" height="44" fill="#B24A30"/><rect x="36" y="72" width="138" height="94" fill="#FBF3E2"/><path d="M14 80 L105 12 L196 80 Z" fill="#E0613F"/><circle cx="105" cy="52" r="10" fill="#fff"/><rect x="52" y="94" width="34" height="26" fill="#F7DC8A"/><rect x="124" y="94" width="34" height="26" fill="#F7DC8A"/><rect x="92" y="112" width="28" height="54" fill="#1F8A6B"/><circle cx="114" cy="140" r="2.5" fill="#fff"/></svg>`,
+  land:`<svg viewBox="0 0 210 170"><path d="M14 132 L64 82 L196 82 L146 132 Z" fill="#A8DCC8"/><path d="M14 132 H146 V148 H14 Z" fill="#4FB08E"/><path d="M146 132 L196 82 V98 L146 148 Z" fill="#1F8A6B"/><path d="M44 120 L74 92 M84 120 L114 92 M124 120 L154 92" stroke="#7CC6A8" stroke-width="5" stroke-linecap="round"/><rect x="112" y="24" width="7" height="84" fill="#2B2F45"/><path d="M119 24 L158 36 L119 48 Z" fill="#E0613F"/></svg>`,
+  tower:`<svg viewBox="0 0 210 170"><rect x="34" y="20" width="78" height="146" rx="4" fill="#6F63C9"/><rect x="118" y="58" width="60" height="108" rx="4" fill="#9C93E0"/>${[0,1,2,3,4,5].map(r=>[0,1,2].map(c=>`<rect x="${44+c*22}" y="${32+r*20}" width="14" height="12" fill="#DCD8F7"/>`).join('')).join('')}${[0,1,2,3].map(r=>[0,1].map(c=>`<rect x="${128+c*24}" y="${70+r*22}" width="14" height="12" fill="#F1EFFC"/>`).join('')).join('')}<rect x="60" y="146" width="26" height="20" fill="#2B2F45"/></svg>`,
+  shop:`<svg viewBox="0 0 210 170"><rect x="30" y="66" width="150" height="100" fill="#FBF3E2"/><rect x="24" y="20" width="162" height="30" rx="4" fill="#1F8A6B"/><text x="105" y="42" text-anchor="middle" font-family="JetBrains Mono" font-weight="800" font-size="18" fill="#fff">KEDAI</text>${[0,1,2,3,4,5].map(i=>`<path d="M${24+i*27} 50 h27 v14 a13.5 13.5 0 0 1 -27 0 z" fill="${i%2?'#fff':'#E0613F'}"/>`).join('')}<rect x="44" y="96" width="62" height="44" fill="#F7DC8A"/><rect x="122" y="96" width="40" height="70" fill="#1F8FB0"/></svg>`,
+  car:`<svg viewBox="0 0 210 170"><path d="M20 112 Q20 88 44 86 L66 58 Q72 50 84 50 L132 50 Q144 50 150 58 L172 84 Q192 88 192 112 L192 124 L20 124 Z" fill="#1F8FB0"/><path d="M78 84 L92 62 L112 62 L112 84 Z M122 62 L140 62 L158 84 L122 84 Z" fill="#CFE8F2"/><rect x="176" y="98" width="14" height="9" rx="3" fill="#F7DC8A"/><circle cx="62" cy="126" r="20" fill="#2B2F45"/><circle cx="62" cy="126" r="8" fill="#D9DBE3"/><circle cx="152" cy="126" r="20" fill="#2B2F45"/><circle cx="152" cy="126" r="8" fill="#D9DBE3"/></svg>`,
+  moto:`<svg viewBox="0 0 210 170"><circle cx="48" cy="124" r="28" fill="#2B2F45"/><circle cx="48" cy="124" r="11" fill="#D9DBE3"/><circle cx="164" cy="124" r="28" fill="#2B2F45"/><circle cx="164" cy="124" r="11" fill="#D9DBE3"/><path d="M48 124 L84 90 H130 L164 124" fill="none" stroke="#6C6F7F" stroke-width="8" stroke-linecap="round"/><path d="M70 96 Q76 70 104 70 H128 Q146 70 150 92 L132 104 H86 Z" fill="#E0613F"/><path d="M80 70 Q96 56 118 62" fill="none" stroke="#2B2F45" stroke-width="12" stroke-linecap="round"/><path d="M146 80 L156 48 M146 48 H170" stroke="#2B2F45" stroke-width="7" stroke-linecap="round"/><circle cx="170" cy="62" r="7" fill="#F7DC8A"/></svg>`,
+  bank:`<svg viewBox="0 0 210 170"><path d="M18 62 L105 16 L192 62 Z" fill="#6F63C9"/><circle cx="105" cy="45" r="11" fill="#F7C948"/><rect x="28" y="62" width="154" height="14" fill="#D9DBE3"/><rect x="42" y="80" width="22" height="64" fill="#EEF0F6"/><rect x="76" y="80" width="22" height="64" fill="#EEF0F6"/><rect x="112" y="80" width="22" height="64" fill="#EEF0F6"/><rect x="146" y="80" width="22" height="64" fill="#EEF0F6"/><rect x="18" y="146" width="174" height="18" rx="3" fill="#D9DBE3"/></svg>`,
+  safe:`<svg viewBox="0 0 210 170"><rect x="40" y="22" width="130" height="134" rx="14" fill="#6C6F7F"/><rect x="54" y="36" width="102" height="106" rx="8" fill="#8A8EA0"/><circle cx="105" cy="89" r="30" fill="#F7C948"/><circle cx="105" cy="89" r="10" fill="#6C6F7F"/><path d="M105 59 V67 M105 111 V119 M75 89 H83 M127 89 H135" stroke="#6C6F7F" stroke-width="5"/><rect x="54" y="156" width="20" height="10" fill="#2B2F45"/><rect x="136" y="156" width="20" height="10" fill="#2B2F45"/></svg>`,
+  coin:`<svg viewBox="0 0 210 170"><ellipse cx="80" cy="140" rx="46" ry="14" fill="#C08A12"/><rect x="34" y="104" width="92" height="36" fill="#E8B53A"/><ellipse cx="80" cy="104" rx="46" ry="14" fill="#F7C948"/><rect x="34" y="72" width="92" height="32" fill="#E8B53A"/><ellipse cx="80" cy="72" rx="46" ry="14" fill="#F7DC8A"/><circle cx="150" cy="96" r="42" fill="#F7C948" stroke="#C08A12" stroke-width="7"/><text x="150" y="108" text-anchor="middle" font-family="JetBrains Mono" font-weight="800" font-size="32" fill="#C08A12">RM</text></svg>`,
+  piggy:`<svg viewBox="0 0 210 170"><ellipse cx="104" cy="98" rx="70" ry="54" fill="#F6B8CF"/><circle cx="168" cy="96" r="20" fill="#F49AB8"/><circle cx="163" cy="92" r="4" fill="#2B2F45"/><circle cx="173" cy="92" r="4" fill="#2B2F45"/><path d="M70 50 L82 30 L94 50 Z" fill="#F49AB8"/><circle cx="140" cy="78" r="6" fill="#2B2F45"/><rect x="62" y="140" width="16" height="22" rx="5" fill="#F49AB8"/><rect x="122" y="140" width="16" height="22" rx="5" fill="#F49AB8"/><rect x="86" y="42" width="40" height="8" rx="4" fill="#B5576B"/><circle cx="106" cy="22" r="14" fill="#F7C948" stroke="#C08A12" stroke-width="4"/></svg>`,
+  wallet:`<svg viewBox="0 0 210 170"><rect x="40" y="36" width="110" height="64" rx="8" fill="#A8DCC8" transform="rotate(-8 95 68)"/><rect x="26" y="58" width="158" height="102" rx="16" fill="#A9805C"/><rect x="128" y="88" width="64" height="42" rx="10" fill="#8C6644"/><circle cx="150" cy="109" r="8" fill="#F7C948"/></svg>`,
+  chart:`<svg viewBox="0 0 210 170"><rect x="30" y="104" width="36" height="60" rx="5" fill="#A8DCC8"/><rect x="82" y="78" width="36" height="86" rx="5" fill="#4FB08E"/><rect x="134" y="46" width="36" height="118" rx="5" fill="#1F8A6B"/><path d="M26 86 L78 52 L110 64 L170 16" fill="none" stroke="#E0613F" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M144 14 L172 14 L172 42" fill="none" stroke="#E0613F" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  pie:`<svg viewBox="0 0 210 170"><circle cx="105" cy="88" r="70" fill="#6F63C9"/><path d="M105 88 L105 18 A70 70 0 0 1 172 108 Z" fill="#F7C948"/><path d="M105 88 L172 108 A70 70 0 0 1 70 149 Z" fill="#1F8FB0"/><path d="M118 74 L118 6 A70 70 0 0 1 184 92 Z" fill="#F7C948" transform="translate(6 -4)" opacity="0"/></svg>`,
+  cert:`<svg viewBox="0 0 210 170"><rect x="22" y="22" width="166" height="122" rx="8" fill="#FBF3E2" stroke="#E8B53A" stroke-width="6"/><rect x="42" y="42" width="90" height="12" rx="6" fill="#1F8A6B"/><path d="M42 72 H150 M42 92 H130" stroke="#D9DBE3" stroke-width="9" stroke-linecap="round"/><path d="M150 128 L142 162 L156 152 L168 164 L166 128" fill="#D9412E"/><circle cx="156" cy="122" r="20" fill="#D9412E"/><circle cx="156" cy="122" r="8" fill="#F7C948"/></svg>`,
+  office:`<svg viewBox="0 0 210 170"><rect x="40" y="18" width="130" height="148" rx="6" fill="#1F8A6B"/>${[0,1,2,3,4].map(r=>[0,1,2,3].map(c=>`<rect x="${52+c*28}" y="${30+r*24}" width="18" height="14" fill="#A8DCC8"/>`).join('')).join('')}<rect x="88" y="138" width="34" height="28" fill="#0F5A44"/><rect x="132" y="104" width="62" height="46" rx="8" fill="#A9805C"/><rect x="150" y="96" width="26" height="12" rx="4" fill="none" stroke="#8C6644" stroke-width="5"/></svg>`,
+  gold:`<svg viewBox="0 0 210 170"><path d="M30 156 L46 118 H102 L118 156 Z" fill="#E8B53A"/><path d="M104 156 L120 118 H176 L192 156 Z" fill="#E8B53A"/><path d="M66 116 L82 78 H138 L154 116 Z" fill="#F7C948"/><path d="M52 124 H96" stroke="#F7DC8A" stroke-width="5"/><path d="M126 124 H170" stroke="#F7DC8A" stroke-width="5"/><path d="M88 86 H132" stroke="#FFF1B8" stroke-width="5"/><path d="M160 40 l6 14 l14 6 l-14 6 l-6 14 l-6 -14 l-14 -6 l14 -6z" fill="#F7C948"/></svg>`,
+  ring:`<svg viewBox="0 0 210 170"><circle cx="105" cy="106" r="48" fill="none" stroke="#E8B53A" stroke-width="16"/><path d="M80 48 L92 30 H118 L130 48 L105 76 Z" fill="#A8DCE8"/><path d="M80 48 H130 M92 30 L105 76 L118 30" fill="none" stroke="#6FB5CC" stroke-width="3"/></svg>`,
+  watch:`<svg viewBox="0 0 210 170"><rect x="82" y="8" width="46" height="40" rx="8" fill="#6C6F7F"/><rect x="82" y="122" width="46" height="40" rx="8" fill="#6C6F7F"/><circle cx="105" cy="85" r="50" fill="#E8B53A"/><circle cx="105" cy="85" r="38" fill="#FBF3E2"/><path d="M105 85 V58 M105 85 L124 96" stroke="#2B2F45" stroke-width="6" stroke-linecap="round"/><rect x="155" y="78" width="10" height="14" rx="3" fill="#C08A12"/></svg>`,
+  iou:`<svg viewBox="0 0 210 170"><rect x="22" y="40" width="166" height="96" rx="12" fill="#A8DCC8"/><circle cx="105" cy="88" r="28" fill="#7CC6A8"/><text x="105" y="98" text-anchor="middle" font-family="JetBrains Mono" font-weight="800" font-size="26" fill="#0F5A44">RM</text><path d="M40 156 Q105 176 170 150" fill="none" stroke="#E0613F" stroke-width="7" stroke-linecap="round"/><path d="M50 142 L38 157 L56 164" fill="none" stroke="#E0613F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  key:`<svg viewBox="0 0 210 170"><circle cx="66" cy="86" r="36" fill="#F7C948"/><circle cx="66" cy="86" r="14" fill="#F3F4F8"/><rect x="96" y="78" width="88" height="16" rx="6" fill="#F7C948"/><rect x="152" y="92" width="12" height="22" rx="3" fill="#F7C948"/><rect x="172" y="92" width="12" height="16" rx="3" fill="#F7C948"/><path d="M60 46 L66 18 L120 18 L120 42" fill="none" stroke="#6C6F7F" stroke-width="4"/><rect x="100" y="22" width="64" height="40" rx="6" fill="#fff" stroke="#D9DBE3" stroke-width="3"/><text x="132" y="49" text-anchor="middle" font-family="JetBrains Mono" font-weight="800" font-size="18" fill="#E0613F">SEWA</text></svg>`,
+  shield:`<svg viewBox="0 0 210 170"><path d="M105 12 L170 36 V86 Q170 136 105 162 Q40 136 40 86 V36 Z" fill="#1F8A6B"/><path d="M105 30 L154 48 V86 Q154 124 105 144 Z" fill="#26A07D"/><path d="M78 88 L98 108 L136 66" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  folder:`<svg viewBox="0 0 240 200"><path d="M14 40 Q14 26 28 26 H88 L106 46 H212 Q226 46 226 60 V176 Q226 190 212 190 H28 Q14 190 14 176 Z" fill="#E8B53A"/><rect x="34" y="62" width="172" height="40" rx="6" fill="#fff"/><path d="M14 84 Q14 74 26 74 H214 Q226 74 226 86 V176 Q226 190 212 190 H28 Q14 190 14 176 Z" fill="#F7C948"/></svg>`,
+};
+function fillIcons(root=document){
+  root.querySelectorAll('svg[data-icon]').forEach(el => {
+    if (el.dataset.done) return; const src = ICONS[el.dataset.icon]; const vb = src.match(/viewBox="([^"]+)"/)[1];
+    el.setAttribute('viewBox', vb); el.innerHTML = src.replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,''); el.dataset.done = 1;
+  });
+}
+
+Object.assign(ICONS, {
+  lock:`<svg viewBox="0 0 110 130"><path d="M30 62 V40 Q30 14 55 14 Q80 14 80 40 V62" fill="none" stroke="#2B2F45" stroke-width="13" stroke-linecap="round"/><rect x="12" y="56" width="86" height="70" rx="14" fill="#F7C948"/><circle cx="55" cy="86" r="10" fill="#2B2F45"/><rect x="50" y="88" width="10" height="22" rx="4" fill="#2B2F45"/></svg>`,
+  doc:`<svg viewBox="0 0 170 200"><path d="M20 10 H118 L150 42 V190 H20 Z" fill="#fff" stroke="#D9DBE3" stroke-width="4"/><path d="M118 10 V42 H150" fill="#EEF0F6"/><rect x="40" y="40" width="64" height="12" rx="6" fill="#1F8A6B"/><path d="M40 76 H130 M40 98 H130 M40 120 H110" stroke="#D9DBE3" stroke-width="9" stroke-linecap="round"/><circle cx="118" cy="160" r="20" fill="#C08A12"/><path d="M108 160 L116 168 L130 152" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  idcard:`<svg viewBox="0 0 170 200"><rect x="10" y="46" width="150" height="104" rx="12" fill="#fff" stroke="#D9DBE3" stroke-width="4"/><rect x="10" y="46" width="150" height="26" rx="12" fill="#1F8FB0"/><circle cx="50" cy="108" r="20" fill="#F2C9A0"/><path d="M30 140 Q50 118 70 140" fill="#8B7FD6"/><path d="M84 96 H144 M84 114 H134 M84 132 H120" stroke="#D9DBE3" stroke-width="7" stroke-linecap="round"/></svg>`,
+  atm:`<svg viewBox="0 0 340 250"><rect x="20" y="30" width="300" height="190" rx="22" fill="#1F8FB0"/><rect x="20" y="70" width="300" height="34" fill="#24324F"/><rect x="48" y="128" width="54" height="40" rx="8" fill="#F7C948"/><path d="M48 192 H160 M180 192 H230" stroke="#CFE8F2" stroke-width="10" stroke-linecap="round"/><circle cx="262" cy="160" r="22" fill="#E0613F" opacity=".9"/><circle cx="288" cy="160" r="22" fill="#F7C948" opacity=".9"/></svg>`,
+  phone:`<svg viewBox="0 0 200 300"><rect x="20" y="10" width="160" height="280" rx="28" fill="#2B2F45"/><rect x="32" y="34" width="136" height="232" rx="14" fill="#fff"/><rect x="44" y="50" width="112" height="34" rx="8" fill="#1F8A6B"/><text x="100" y="74" text-anchor="middle" font-family="JetBrains Mono" font-weight="800" font-size="16" fill="#fff">MY BANK</text><rect x="44" y="100" width="112" height="56" rx="10" fill="#EEF0F6"/><text x="100" y="136" text-anchor="middle" font-family="JetBrains Mono" font-weight="800" font-size="20" fill="#C08A12">RM *****</text><rect x="44" y="172" width="52" height="40" rx="8" fill="#EEF0F6"/><rect x="104" y="172" width="52" height="40" rx="8" fill="#EEF0F6"/><rect x="80" y="274" width="40" height="6" rx="3" fill="#6C6F7F"/></svg>`,
+  call:`<svg viewBox="0 0 300 260"><circle cx="150" cy="130" r="110" fill="#1F8A6B"/><path d="M104 82 Q96 82 92 92 Q84 116 110 152 Q140 190 176 186 Q188 184 190 174 L194 160 Q195 152 186 148 L164 140 Q156 138 150 146 L144 154 Q122 144 108 118 L116 110 Q122 104 118 96 L112 86 Q110 82 104 82 Z" fill="#fff"/><path d="M168 78 Q200 84 208 116 M168 98 Q186 102 190 120" fill="none" stroke="#A8DCC8" stroke-width="9" stroke-linecap="round"/></svg>`,
+});
+Object.assign(ICONS, {
+  doc:`<svg viewBox="0 0 170 200"><path d="M20 10 H118 L150 42 V190 H20 Z" fill="#fff" stroke="#D9DBE3" stroke-width="4"/><path d="M118 10 V42 H150" fill="#EEF0F6"/><rect x="40" y="40" width="64" height="12" rx="6" fill="#1E2A47"/><path d="M40 76 H130 M40 98 H130 M40 120 H110" stroke="#D9DBE3" stroke-width="9" stroke-linecap="round"/><path d="M40 160 Q60 140 74 160 T110 156" fill="none" stroke="#1E2A47" stroke-width="5" stroke-linecap="round"/></svg>`,
+});
+PEOPLE.pak = {body:'#5DA9E9', legs:'#3A3F55', hair:'#A5A9B8'};
+PEOPLE.teen = {body:'#E0613F', legs:'#24324F', hair:'#2B2F45'};
+// ---------------------------------------------------------------- build
+const KICKS = [['// 01 · KISAH PAK RAHMAN',0,5],['// 02 · HUKUMNYA',6,8],['// 03 · HAD WASIAT',9,11],['// 04 · AKHIRNYA',12,14],['// 05 · PENGAJARAN',15,17]];
+const H = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstChild; };
+KICKS.forEach((k,i) => document.getElementById('kicks').appendChild(H(`<div id="k${i}" class="abs kick h">${k[0]}</div>`)));
+fillIcons();
+document.querySelectorAll('.person').forEach(el => { el.innerHTML = personSVG(el.dataset.p, el.dataset.face, +el.dataset.h); });
+const says = document.getElementById('says');
+LINES.forEach((L, i) => {
+  const d = document.createElement('div'); d.className = 'abs say h'; d.id = 'say' + i;
+  d.innerHTML = L[2].split(/\s+/).map(tok => '<span class="w">' + tok.replace(/\{(\w):([^}]+)\}/g, '<span class="$1">$2</span>') + '</span>').join(' ');
+  if (L[2].replace(/\{\w:|\}/g,'').length > 85) d.style.fontSize = '50px';
+  says.appendChild(d);
+});
+// ---------------------------------------------------------------- timeline
+const tl = gsap.timeline({paused:true, defaults:{ease:'power3.out'}});
+const IN = (sel, at, o={}) => tl.fromTo(sel,
+  {autoAlpha:0, y:o.y ?? 30, x:o.x ?? 0, scale:o.s ?? 0.85, rotation:o.r ?? 0},
+  {autoAlpha:1, y:0, x:0, scale:1, rotation:0, duration:o.d ?? 0.5, ease:o.e ?? 'back.out(1.8)', stagger:o.st ?? 0}, at);
+const OUT = (sel, at, o={}) => tl.to(sel, {autoAlpha:0, y:o.y ?? 0, scale:o.s ?? 0.92, duration:o.d ?? 0.3, ease:'power2.in', stagger:o.st ?? 0}, at);
+const STAMP = (sel, at, r=-4) => tl.fromTo(sel, {autoAlpha:0, scale:2.2, rotation:r*3}, {autoAlpha:1, scale:1, rotation:r, duration:0.3, ease:'power4.in'}, at);
+const pulse = (sel, at, s=1.08) => tl.to(sel, {scale:s, duration:0.12, yoyo:true, repeat:1, ease:'power1.inOut'}, at);
+const face = (scope, k, at) => ['happy','neutral','worried'].forEach(f => tl.to(scope.split(',').map(x => `${x} .fw-${f}`).join(','), {opacity: f===k?1:0, duration:0.2}, at));
+const CK = (sel, at) => tl.fromTo(sel, {scale:0}, {scale:1, duration:0.35, ease:'back.out(3)'}, at);
+const SEG = (sel, at) => tl.to(sel, {scaleX:1, duration:0.6, ease:'power2.out'}, at);
+const Ls = i => LINES[i][0], Le = i => LINES[i][1];
+const W_ = [];
+LINES.forEach((L, i) => {
+  const words = document.querySelectorAll(`#say${i} .w`);
+  const n = words.length, span = Math.min(n * 0.26, (L[1]-L[0]) * 0.62), gap = n > 1 ? span / (n-1) : 0;
+  tl.set(`#say${i}`, {autoAlpha:1}, L[0]);
+  tl.fromTo(words, {opacity:0, y:16}, {opacity:1, y:0, duration:0.18, ease:'power2.out', stagger:gap}, L[0]);
+  tl.to(`#say${i}`, {autoAlpha:0, duration:0.22, ease:'power2.in'}, L[1] - 0.22);
+  W_[i] = k => L[0] + k * gap;
+});
+const wt = (i,k) => W_[i](k);
+KICKS.forEach(([_, a, b], i) => { IN('#k'+i, Ls(a) - 0.15, {y:-10, s:1, d:0.4}); if (b < LINES.length-1) OUT('#k'+i, Le(b) - 0.1); });
+tl.set({}, {}, DUR);
+tl.fromTo('#glow', {scale:0.9}, {scale:1.15, duration:DUR/2, yoyo:true, repeat:1, ease:'sine.inOut'}, 0);
+
+
+// ===== S1 KISAH =====
+IN('#dad', 0.2, {y:60, s:1, d:0.6, e:'power3.out'});
+IN('#dadL', wt(0,1), {y:10, s:0.7});
+IN('#kids', wt(0,5), {y:60, s:1, d:0.6, e:'power3.out'});
+tl.fromTo('#amir', {autoAlpha:0, y:60, x:0}, {autoAlpha:1, y:0, x:0, duration:0.6, ease:'power3.out'}, wt(0,6));
+IN('#amirL', Ls(1) + 0.2, {y:10, s:0.7});
+tl.to('#amir,#amirL', {x:70, duration:0.7, ease:'power3.inOut'}, wt(1,6));
+tl.fromTo('#crack', {autoAlpha:0, scaleY:0, transformOrigin:'50% 0%'}, {autoAlpha:1, scaleY:1, duration:0.5, ease:'power2.out'}, wt(1,7));
+face('#dad,#amir', 'neutral', wt(1,7));
+face('#dad', 'worried', wt(2,3));
+IN('#bang', wt(2,3), {s:0.2, y:0, r:-20, e:'back.out(2.5)'});
+pulse('#bang', wt(2,4) + 0.4, 1.15);
+IN('#will', wt(3,3), {y:40, s:0.95});
+CK('#willX', wt(3,5));
+face('#amir', 'worried', wt(3,6));
+face('#kids', 'neutral', wt(3,6));
+OUT('#bang', Le(3) - 0.2);
+IN('#hurt', wt(4,8), {y:20, s:0.6});
+OUT('#will,#hurt', Le(4) - 0.25, {st:0.03});
+IN('#ask', Ls(5), {s:0.2, y:0, r:-20, e:'back.out(2.5)'});
+STAMP('#askC', wt(5,3), -3);
+OUT('#ask,#askC', Le(5) - 0.25, {st:0.03});
+// ===== S2 HUKUM =====
+face('#dad', 'neutral', Ls(6));
+IN('#shield', Ls(6), {y:40, s:0.6});
+STAMP('#tetap', wt(6,6), -3);
+IN('#n1', wt(6,7), {y:10, s:1});
+OUT('#shield,#tetap', Le(6) - 0.25, {st:0.03});
+IN('#r1', Ls(7) + 0.1, {x:-60, y:0, s:1, e:'power3.out'});
+IN('#r2', wt(7,5), {x:-60, y:0, s:1, e:'power3.out'});
+OUT('#r1,#r2', Le(7) - 0.25, {st:0.03});
+IN('#will', Ls(8), {y:40, s:0.95});
+STAMP('#noTag', wt(8,2), -6);
+OUT('#will,#noTag', Le(8) - 0.25, {st:0.03});
+// ===== S3 HAD WASIAT =====
+tl.fromTo('#pie', {autoAlpha:0, scale:0.4, rotation:-90}, {autoAlpha:1, scale:1, rotation:0, duration:0.7, ease:'back.out(1.6)'}, Ls(9));
+IN('#pl1', wt(9,5), {x:40, y:0, s:1, e:'power3.out'});
+IN('#pl2', wt(9,7), {x:40, y:0, s:1, e:'power3.out'});
+OUT('#pie,#pl1,#pl2', Le(9) - 0.2, {st:0.03});
+IN('#b1', Ls(10) + 0.1, {x:-60, y:0, s:1, e:'power3.out'});
+IN('#b2', wt(10,4), {x:-60, y:0, s:1, e:'power3.out'});
+OUT('#b1,#b2', Le(10) - 0.25, {st:0.03});
+IN('#hal', Ls(11), {y:40, s:0.95});
+const hb = document.querySelectorAll('#hal .crow b');
+CK(hb[0], wt(11,4)); CK(hb[1], wt(11,10));
+IN('#n2', wt(11,6), {y:10, s:1});
+OUT('#hal,#n2,#n1', Le(11) - 0.25, {st:0.03});
+// ===== S4 AKHIRNYA =====
+tl.to('#dad', {opacity:0.3, y:-30, filter:'grayscale(1)', duration:0.8}, wt(12,3));
+tl.to('#dadL', {opacity:0.3, duration:0.8}, wt(12,3));
+face('#kids', 'worried', wt(12,3) + 0.3);
+tl.to('#amir,#amirL', {x:0, duration:0.7, ease:'power3.inOut'}, Ls(13));
+face('#amir', 'neutral', Ls(13));
+IN('#amirOK', wt(13,1), {y:20, s:0.6});
+STAMP('#hakTag', wt(13,7), -3);
+OUT('#amirOK,#hakTag', Le(13) - 0.25, {st:0.03});
+face('#amir,#kids', 'worried', Ls(14));
+IN('#heart', Ls(14), {s:0.3, y:0});
+tl.to('#hL', {x:-16, rotation:-10, duration:0.4, ease:'power2.out'}, wt(14,3));
+tl.to('#hR', {x:16, rotation:10, duration:0.4, ease:'power2.out'}, wt(14,3));
+pulse('#crack', wt(14,3), 1.15);
+IN('#luka', wt(14,3) + 0.2, {y:20, s:0.6});
+OUT('#heart,#luka', Le(14) - 0.25, {st:0.03});
+// ===== S5 PENGAJARAN =====
+tl.to('#dad', {opacity:1, y:0, filter:'grayscale(0)', duration:0.6}, Ls(15));
+tl.to('#dadL', {opacity:1, duration:0.6}, Ls(15));
+OUT('#crack', wt(15,5));
+tl.to('#amir,#amirL', {x:-50, duration:0.7, ease:'power3.inOut'}, wt(15,5));
+face('#dad,#kids,#amir', 'happy', wt(15,5));
+IN('#list', Ls(15), {y:40, s:0.95});
+const lt = document.querySelectorAll('#list .crow b');
+CK(lt[0], wt(15,4)); CK(lt[1], wt(16,3)); CK(lt[2], wt(16,6));
+OUT('#list', Ls(17) - 0.1);
+IN('#next', Ls(17) + 0.4, {y:30, s:1});
+IN('#btn', Ls(17) + 1.0, {s:0.4, y:0, e:'back.out(2.5)'});
+tl.to('#btn', {scale:1.07, duration:0.4, yoyo:true, repeat:3, ease:'sine.inOut'}, Ls(17) + 1.7);
+// ---------------------------------------------------------------- playback
+const VO = window.VO;
+function warp(t){
+  if (!VO) return t;
+  const w = VO.warp; if (t <= w[0][0]) return w[0][1];
+  for (let i = 1; i < w.length; i++) if (t <= w[i][0]) { const [n0,o0] = w[i-1], [n1,o1] = w[i]; return o0 + (o1-o0) * (t-n0) / (n1-n0); }
+  return DUR;
+}
+window.DUR = VO ? VO.dur : DUR;
+window.seek = t => { tl.seek(Math.min(warp(t), DUR), false); };
+window.ready = document.fonts.ready.then(() => true);
+if (!location.search.includes('render')) {
+  document.fonts.ready.then(() => {
+    const fit = () => { const s = Math.min(innerWidth/1080, innerHeight/1920); const c = document.getElementById('canvas');
+      c.style.transformOrigin='0 0'; c.style.transform = `translate(${(innerWidth-1080*s)/2}px,0) scale(${s})`; };
+    fit(); addEventListener('resize', fit); document.body.style.overflow='hidden';
+    const t0 = performance.now();
+    const loop = () => { window.seek(((performance.now()-t0)/1000) % window.DUR); requestAnimationFrame(loop); }; loop();
+  });
+}
+</script>
+</body>
+</html>
