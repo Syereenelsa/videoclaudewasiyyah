@@ -467,7 +467,7 @@ const CLIPS = [            // [start, end, pause] in info_wasitah_5.wav — one 
   [133.80, 139.42, 0.5],  // 11 meninggal awal
   [0.00, 9.90, 0.6, 'vo/new_8.wav'],   // 12 bandingkan: trustee RM40,000++ vs Wasitah Intan RM5,400
   [139.42, 160.20, 1.0],  // 13 pilihan A / B
-  [160.20, 170.10, 3.2],  // 14 CTA: balas NAK WASITAH
+  [0.00, 13.30, 3.0, 'vo/new_9.wav'],  // 14 CTA: rancang lebih awal… hubungi Elsa
 ];
 // Animation cues below were written against the first voiceover take (info_wasitah_1).
 // REMAP pairs [time in take 1, time in take 5] for every word both takes share, found by
@@ -681,15 +681,15 @@ scene('sP', 13, (w,t0)=>{
 });
 // 15 — "Hubungi kami hari ini." → ending hook card (BALAS YA)
 scene('s13', 14, (w,t0)=>{
-  const n = WN(14);   // "Lebih baik rancang awal daripada menyesal. Nak urusan pusaka keluarga lebih mudah? Ambil tindakan sekarang. Balas nak Wasitah, dan saya akan bantu anda."
+  const n = WN(14);   // new_9: "Rancang lebih awal untuk mudahkan waris. Nak urusan pusaka keluarga lebih mudah? Ambil tindakan sekarang. Hubungi Elsa di 019-660 5789."
   tl.fromTo('#glow',{autoAlpha:0},{autoAlpha:1,duration:1},t0);
   pop('#ctaIcon', t0+.1, {s:.4});                  fx('pop', t0+.1);
-  up('#ctaPre', n(160.56));                        fx('rise', n(160.56));
-  up('#ctaQ', n(163.3));                           fx('rise', n(163.3));
-  tl.fromTo('#ctaYa',{autoAlpha:0,scale:.6},{autoAlpha:1,scale:1,duration:.6,ease:'back.out(1.8)'},n(166.6));
-  fx('reveal', n(166.6), {g:.8});
-  tl.to('#ctaYa',{scale:1.05,duration:.35,repeat:5,yoyo:true,ease:'sine.inOut'},n(166.6)+.8);
-  fx('chime', n(168.9));
+  up('#ctaPre', n(0.0));                           fx('rise', n(0.0));
+  up('#ctaQ', n(2.9));                             fx('rise', n(2.9));
+  tl.fromTo('#ctaYa',{autoAlpha:0,scale:.6},{autoAlpha:1,scale:1,duration:.6,ease:'back.out(1.8)'},n(7.34));
+  fx('reveal', n(7.34), {g:.8});
+  tl.to('#ctaYa',{scale:1.05,duration:.35,repeat:7,yoyo:true,ease:'sine.inOut'},n(8.7));
+  fx('chime', n(8.7));
 });
 const DURATION = +T.toFixed(3);
 window.SFX = SFX; window.VO = VO.filter(v=>!v.silent).map(v=>({a:v.a/SPD, b:v.b/SPD, at:v.at, src:v.src||VO_SRC})); window.VO_SRC = VO_SRC; window.VO_TEMPO = SPD;
