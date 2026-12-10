@@ -2,13 +2,8 @@
 
 > Versi akhir, ikut suara dalam `assets/voice.wav` (10 Dis 2026, versi dengan 3 pakej).
 
-Panjang dalam ±75–80 saat. Setiap baris sama dengan teks yang keluar di skrin, jadi suara dan
-teks akan selari. Baca dengan nada santai, macam bercerita dengan kawan: tenang di bahagian
-masalah, lebih ceria bila sampai Khairat Pusaka.
-
-**Cara rakam:** bilik senyap, telefon ±20 cm dari mulut, satu take penuh. **Berhenti ±1 saat
-antara setiap baris bernombor**; jeda ini yang saya guna untuk selaraskan teks dan ilustrasi.
-Hantar fail asal (m4a / wav / mp3).
+Panjang ±93 saat. Setiap baris sama dengan teks yang keluar di skrin; video dah diselaraskan
+dengan suara ini perkataan demi perkataan.
 
 ---
 
@@ -65,8 +60,5 @@ Hantar fail asal (m4a / wav / mp3).
 
 ---
 
-**Nota:**
-- Baris 8 ialah baris baru. Ia membacakan 5 langkah dalam kad "Proses Biasa". Kalau tak mahu,
-  langkau saja, dan video kekal macam sekarang.
-- Kalau ada perkataan yang awak tukar masa rakam, tak apa: beritahu saya, dan teks di skrin
-  akan saya ubah supaya sama dengan suara.
+**Nota:** kalau skrip atau suara ditukar lagi, hantar audio baharu: teks dan ilustrasi akan
+diselaraskan semula dengan suara tu.
