@@ -47,6 +47,7 @@ Latar putih kelabu + cahaya ungu lembut; fon JetBrains Mono tebal; ayat keluar p
 dengan kata kunci `{g:emas}` `{t:teal}` `{r:merah}`; label `// BAHAGIAN` di atas; karakter flat dengan ekspresi
 (happy/neutral/worried) atas bayang lantai; baris senarai ✓, kotak garis putus, cop merah, odometer/digit emas.
 Templat: `faham-harta-hari2/` (struktur `LINES` + `SECTIONS`).
+**Watermark wajib (semua video):** `#wm` = `@elsaadvisor · 019-660 5789` (30px, tebal, #8A90A2, top 1466px) — jangan buang, untuk elak video ditiru.
 
 ## Aliran kerja harian
 1. Skrip VO (blok satu perenggan, sedia copy-paste, 75–95 s, BM santai) — teks skrin = teks VO.
