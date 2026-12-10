@@ -451,23 +451,21 @@ function fx(name, t, o={}){ SFX.push({name, t:+t.toFixed(3), ...o}); }
 // ---- Voiceover clips: [start, end, extra pause after] in the source VO file (seconds).
 // Cut points sit in the silences between babak; each babak's scene lasts clip + pause.
 const VO_SRC = 'vo/info_wasitah_5.wav';
-const SPD = 1.15;  // voiceover tempo (pitch preserved) — everything below follows it
-const CLIPS = [            // [start, end, pause] in info_wasitah_5.wav — one paragraph per scene
-  [0.00, 4.75, 1.0],      // 0 hook
+const SPD = 1.2;   // voiceover tempo (pitch preserved) — everything below follows it
+const CLIPS = [            // [start, end, pause, file?] — default file info_wasitah_5.wav; one paragraph per scene
+  [0.00, 4.75, 0.6],      // 0 hook
   [4.75, 12.31, 0.3],     // 1 aset beku
   [12.31, 26.57, 0.3],    // 2 bukan sekadar sijil kematian → surat kuasa & perintah pembahagian
   [26.57, 38.41, 0.4],    // 3 garis masa
-  [38.41, 48.56, 1.0],    // 4 bicara kuasa + dokumen hibah (merged)
-  [48.56, 60.81, 0.2],    // 5 kata sepakat … terus terbeku
-  [60.81, 67.81, 2.4],    // 6 RM90 bilion (+ time to read the article clipping)
+  [38.41, 48.56, 0.6],    // 4 bicara kuasa + dokumen hibah (merged)
+  [54.20, 60.81, 0.2],    // 5 masalahnya … terus terbeku (starts after "kata sepakat… dikeluarkan")
+  [60.81, 67.81, 1.8],    // 6 RM90 bilion (+ time to read the article clipping)
   [67.81, 77.20, 0.5],    // 7 caj trustee
   [77.20, 87.51, 0.25],   // 8 pelan Wasitah, khairiat pusaka
-  [87.51, 112.91, 0.4],   // 9 bezanya: dirancang awal vs tanpa pelan
-  [112.91, 133.80, 1.0],  // 10 tiada caj + tiga pelan
-  [133.80, 139.42, 0.5],  // 11 meninggal awal
-  [0.00, 9.90, 0.6, 'vo/new_8.wav'],   // 12 bandingkan: trustee RM40,000++ vs Wasitah Intan RM5,400
-  [139.42, 160.20, 1.0],  // 13 pilihan A / B
-  [0.00, 13.30, 3.0, 'vo/new_9.wav'],  // 14 CTA: rancang lebih awal… hubungi Elsa
+  [112.91, 133.80, 0.6],  // 9 tiada caj + tiga pelan
+  [133.80, 139.42, 0.4],  // 10 meninggal awal
+  [0.00, 9.90, 0.5, 'vo/new_8.wav'],   // 11 bandingkan: trustee RM40,000++ vs Wasitah Intan RM5,400
+  [0.00, 13.30, 2.5, 'vo/new_9.wav'],  // 12 CTA: rancang lebih awal… hubungi Elsa
 ];
 // Animation cues below were written against the first voiceover take (info_wasitah_1).
 // REMAP pairs [time in take 1, time in take 5] for every word both takes share, found by
@@ -594,8 +592,8 @@ scene('s8', 8, (w,t0)=>{
   up('#s8 .h3', w(67.35));                         fx('rise', w(67.35));
 });
 // 9 — "Tiada caj selepas kematian. Hanya RM32.40 sebulan, selama 15 tahun. Kami uruskan aset sehingga 2 juta ringgit."
-scene('s8b', 10, (w,t0)=>{
-  const n = WN(10);   // "Tiada caj dari kami selepas kematian. Ada 3 pelan. Wasitah Intan… RM30 sebulan. Wasitah Mutiara… RM65. Dan Wasitah Warga Emas… RM85. Tempoh bayaran 180 bulan."
+scene('s8b', 9, (w,t0)=>{
+  const n = WN(9);   // "Tiada caj dari kami selepas kematian. Ada 3 pelan. Wasitah Intan… RM30 sebulan. Wasitah Mutiara… RM65. Dan Wasitah Warga Emas… RM85. Tempoh bayaran 180 bulan."
   pop('#s8bpill', n(113.18));                       fx('pop', n(113.18));
   up('#s8bp', n(115.68));
   up('#pl1', n(117.14), {y:40});                    fx('rise', n(117.14));
@@ -604,24 +602,11 @@ scene('s8b', 10, (w,t0)=>{
   up('#pl2', n(122.5), {y:40});                     fx('cash', n(125.28), {g:.8});
   up('#pl3', n(126.56), {y:40});                    fx('cash', n(130.06), {g:.8});
   up('#s8bn', n(131.62), {y:20});                   fx('check', n(132.52));
-  tl.to('#glow',{autoAlpha:0,duration:1},END[10]-1);
-});
-// 10 — bezanya (from the infographic)
-scene('sB', 9, (w,t0)=>{
-  const n = WN(9);   // "Bezanya dengan pelan ini… Keputusan, dokumen dan dana… Jadi keluarga tak buntu. Tapi kalau tanpa pelan… apa keputusan arwah? Mana dokumennya? Dari mana dana…? Akhirnya, siapa yang nak urus? Jadi ambil tindakan sekarang untuk mudahkan waris."
-  pop('#sBpill', n(87.58));                         fx('pop', n(87.58));
-  up('#sBh', n(89.9));                              fx('rise', n(89.9));
-  up('#sBok', n(92.3), {y:80});
-  [92.5, 93.48, 94.24].forEach((x,k)=>{ up(q('#sBok .lst span',k), n(x), {y:20}); fx('check', n(x), {p:1+k*.12,g:.8}); });
-  pop('#sBr1', n(96.34), {s:.5});                   fx('success', n(96.4), {g:.8});
-  up('#sBno', n(98.78), {y:80});                    fx('rise', n(98.78));
-  [101.86, 103.44, 104.8].forEach((x,k)=>{ up(q('#sBno .lst span',k), n(x), {y:20}); fx('tick', n(x), {p:.8-k*.05,g:.8}); });
-  pop('#sBr2', n(107.06), {s:.5});                  fx('buzz', n(108.0), {g:.6});
-  up('#sBf', n(109.64));                            fx('rise', n(109.64));
+  tl.to('#glow',{autoAlpha:0,duration:1},END[9]-1);
 });
 // 14 — meninggal awal (from the infographic)
-scene('sE', 11, (w,t0)=>{
-  const n = WN(11);   // "Kalau meninggal lebih awal, baki bayaran tak perlu dihabiskan. Perlindungan tetap berjalan."
+scene('sE', 10, (w,t0)=>{
+  const n = WN(10);   // "Kalau meninggal lebih awal, baki bayaran tak perlu dihabiskan. Perlindungan tetap berjalan."
   pop('#sEpill', n(134.22));                        fx('pop', n(134.22));
   up('#sEh', n(134.5));                             fx('rise', n(134.5));
   up('#sEbarw', n(135.0), {y:30});
@@ -652,8 +637,8 @@ scene('s11', 4, (w,t0)=>{
   tl.to('#boxF',{boxShadow:'0 0 50px rgba(255,217,120,.35)',duration:.4,repeat:1,yoyo:true},n(46.16));
 });
 // 12 — bandingkan
-scene('s9', 12, (w,t0)=>{
-  const n = WN(12);   // new_8: "Bandingkan, aset 2 juta, caj third party trustee 40,000 ke atas. Wasitah Intan, jumlahnya 5,400 ringgit sahaja."
+scene('s9', 11, (w,t0)=>{
+  const n = WN(11);   // new_8: "Bandingkan, aset 2 juta, caj third party trustee 40,000 ke atas. Wasitah Intan, jumlahnya 5,400 ringgit sahaja."
   up('#s9h', n(0.0));                               fx('rise', n(0.0));
   up('#s9p', n(0.98));
   tl.fromTo('#f1',{scaleX:0},{scaleX:1,duration:1.4,ease:'power2.out'},n(2.66));
@@ -665,23 +650,9 @@ scene('s9', 12, (w,t0)=>{
   pop('#mo9', n(9.2));                              fx('check', n(9.2), {p:1.26});
   up('#s9n', n(9.5), {y:10});
 });
-// 16 — pilihan anda
-scene('sP', 13, (w,t0)=>{
-  const n = WN(13);   // "Jadi anda pilih. Keluarkan RM30 sebulan, jumlahnya RM5,400 sahaja. Dan kami bantu waris anda. Atau biarkan waris uruskan sendiri… bertahun-tahun… 2 peratus dari jumlah nilai aset anda."
-  pop('#sPpill', n(139.58));                        fx('pop', n(139.58));
-  up('#sPa', n(141.46), {y:60});                    pop('#sPa .ol', n(141.66), {s:0}); fx('cash', n(141.78), {g:.8});
-  fx('check', n(143.36), {g:.8});
-  tl.to('#sPa',{boxShadow:'0 0 70px rgba(107,240,176,.55)',duration:.4,repeat:1,yoyo:true},n(146.28)); fx('success', n(146.28), {g:.8});
-  pop('#sPor', n(147.9), {s:.4});                   fx('rise', n(147.9));
-  up('#sPb', n(148.56), {y:60});                    pop('#sPb .ol', n(148.76), {s:0}); fx('buzz', n(148.9), {g:.5});
-  fx('tick', n(152.48), {g:.8});
-  fx('impact', n(157.52), {g:.6});
-  tl.to('#sPb',{opacity:.55,duration:.5},n(159.56));
-  tl.to('#sPa',{scale:1.04,duration:.35,repeat:3,yoyo:true,ease:'sine.inOut'},n(159.56)); fx('check', n(159.66), {p:1.26});
-});
 // 15 — "Hubungi kami hari ini." → ending hook card (BALAS YA)
-scene('s13', 14, (w,t0)=>{
-  const n = WN(14);   // new_9: "Rancang lebih awal untuk mudahkan waris. Nak urusan pusaka keluarga lebih mudah? Ambil tindakan sekarang. Hubungi Elsa di 019-660 5789."
+scene('s13', 12, (w,t0)=>{
+  const n = WN(12);   // new_9: "Rancang lebih awal untuk mudahkan waris. Nak urusan pusaka keluarga lebih mudah? Ambil tindakan sekarang. Hubungi Elsa di 019-660 5789."
   tl.fromTo('#glow',{autoAlpha:0},{autoAlpha:1,duration:1},t0);
   pop('#ctaIcon', t0+.1, {s:.4});                  fx('pop', t0+.1);
   up('#ctaPre', n(0.0));                           fx('rise', n(0.0));
