@@ -183,10 +183,15 @@ TIERS = [("RM30", "aset &lt; RM2 juta", "umur &lt; 60"), ("RM65", "aset &lt; RM5
 SCENES["harga"] = (
     ctr(600, f'<span class="pill" id="g-lbl" style="background:#FFE7A3;color:{NAVY}">serendah</span>')
     + ctr(700, odo("g-odo", "RM30", w=130, h=180, fs=124))
-    + ctr(950, '<div class="card" id="g-tab" style="width:820px;padding:10px 0">'
-          + "".join(f'<div class="grow" id="g-r{i}"><b>{a}</b><span>{b}</span><span>{c}</span></div>' for i, (a, b, c) in enumerate(TIERS))
-          + '</div>')
+    + ctr(960, f'<span class="pill" id="g-p0" style="background:#fff;color:{NAVY};border:4px solid #DCE3EE">ikut nilai aset</span>'
+               f'<span style="width:24px"></span><span class="pill" id="g-p1" style="background:#fff;color:{NAVY};border:4px solid #DCE3EE">ikut umur</span>')
 )
+PAKEJ = [("RM30", 30, "aset &lt; RM2 juta", "umur &lt; 60 tahun"), ("RM65", 65, "aset &lt; RM5 juta", "umur &lt; 60 tahun"),
+         ("RM85", 85, "aset &lt; RM5 juta", "umur 60 tahun ke atas")]
+SCENES["pakej"] = "".join(
+    f'<div class="ab pk card" id="pk{i}" style="left:110px;top:{690 + i * 214}px"><span class="ptag">PAKEJ {i + 1}</span>'
+    f'<div class="pa" id="pk-n{i}">{a}</div><div><div class="pd">{c}</div><div class="pu">{d}</div></div></div>'
+    for i, (a, v, c, d) in enumerate(PAKEJ))
 SCENES["bayar"] = (
     ctr(660, f'<span class="pill" id="y-lbl" style="background:#fff;color:{NAVY};border:4px solid #DCE3EE">tahun <b id="y-n" style="color:{TEAL}">0</b> / 15</span>')
     + ctr(800, '<div id="y-bar">' + "".join(f'<i class="sg" id="y-g{i}"></i>' for i in range(15)) + "</div>")
@@ -264,7 +269,15 @@ BEATS = [
     dict(sec="08 · CAJ", scene="harga", cap="Caj serendah / *RM30* sahaja,",
          acts=[("pop", "#g-lbl", 0.0), ("pop", "#g-odo", 0.1, "pop"), ("odo", "g-odo:RM30", "w2-0.3", "cash")]),
     dict(sec="08 · CAJ", scene="harga", cap="ikut nilai aset / dan umur anda.",
-         acts=[("pop", "#g-tab", 0.0, "pop"), ("row", "#g-r0", "w2"), ("row", "#g-r1", "w2+0.3"), ("row", "#g-r2", "w4")]),
+         acts=[("pop", "#g-p0", "w2", "pop"), ("pop", "#g-p1", "w5", "pop")]),
+    dict(sec="08 · CAJ", scene="pakej", cap="Ada *3* *pakej*.",
+         acts=[("popy", "#pk0", 0.0, "pop"), ("popy", "#pk1", 0.12), ("popy", "#pk2", 0.24, "pop"), ("dimall", ".pk", "w2+0.3")]),
+    dict(sec="08 · CAJ", scene="pakej", cap="*RM30* untuk aset / bawah RM2 juta, / umur bawah 60 tahun.",
+         acts=[("pkon", "0:30", "w0", "cash")]),
+    dict(sec="08 · CAJ", scene="pakej", cap="*RM65* untuk aset / bawah RM5 juta, / umur bawah 60 tahun.",
+         acts=[("pkon", "1:65", "w0", "cash")]),
+    dict(sec="08 · CAJ", scene="pakej", cap="*RM85* untuk aset / bawah RM5 juta, / umur 60 tahun ke atas.",
+         acts=[("pkon", "2:85", "w0", "cash"), ("allon", ".pk", "end+0.1")]),
     dict(sec="08 · CAJ", scene="bayar", cap="Bayar maksimum / *15* *tahun* sahaja,",
          acts=[("pop", "#y-lbl", 0.0), ("pop", "#y-bar", 0.0, "pop"), ("fill", "15", "w1", "tick")]),
     dict(sec="08 · CAJ", scene="bayar", cap="meninggal awal? / Baki bayaran *tak* *perlu* / waris habiskan.",
@@ -415,6 +428,18 @@ def action(kind, sel, T):
         J.append(f"tl.fromTo('{sel}',{{autoAlpha:0,scale:.3}},{{autoAlpha:1,scale:1,duration:.5,ease:'back.out(2.2)',immediateRender:true}},{T:.3f});")
     elif kind == "popy":
         J.append(f"tl.fromTo('{sel}',{{autoAlpha:0,scale:.5,y:60}},{{autoAlpha:1,scale:1,y:0,duration:.55,ease:'back.out(2)',immediateRender:true}},{T:.3f});")
+    elif kind == "dimall":
+        J.append(f"tl.to('{sel}',{{opacity:.4,duration:.3}},{T:.3f});")
+    elif kind == "pkon":
+        i, v = sel.split(":")
+        i = int(i)
+        if i > 0:
+            J.append(f"tl.to('#pk{i - 1}',{{opacity:.4,scale:1,borderColor:'rgba(30,140,126,0)',duration:.3}},{T:.3f});")
+        J.append(f"tl.to('#pk{i}',{{opacity:1,scale:1.05,borderColor:'rgba(30,140,126,1)',duration:.35,ease:'back.out(2)'}},{T:.3f});")
+        J.append(f"(function(){{const el=document.getElementById('pk-n{i}');const o={{v:0}};tl.fromTo(o,{{v:0}},{{v:{v},duration:.6,ease:'power3.out',immediateRender:false,onUpdate:()=>{{el.textContent='RM'+Math.round(o.v)}}}},{T:.3f});}})();")
+        J.append(f"tl.set('#pk-n{i}',{{textContent:'RM{v}'}},0);")
+    elif kind == "allon":
+        J.append(f"tl.to('{sel}',{{opacity:1,scale:1,duration:.3}},{T:.3f});")
     elif kind == "bump":
         J.append(f"tl.fromTo('{sel}',{{scale:1,y:0}},{{scale:1.15,y:-18,duration:.16,yoyo:true,repeat:1,ease:'power2.out',immediateRender:false}},{T:.3f});")
     elif kind == "row":
@@ -554,6 +579,11 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#EEF2F8}
 .grow:last-child{border-bottom:none}
 .grow b{width:150px;font-size:44px;color:#1E8C7E}
 .grow span:nth-of-type(1){width:330px;color:#1F2B45}
+.pk{width:860px;height:190px;display:flex;align-items:center;gap:34px;padding:0 44px;border:6px solid rgba(30,140,126,0)}
+.ptag{position:absolute;right:26px;top:18px;font-weight:700;font-size:22px;letter-spacing:.08em;color:#9AA6BA}
+.pa{width:270px;font-weight:800;font-size:92px;color:#1E8C7E;letter-spacing:-.02em}
+.pd{font-weight:800;font-size:36px;color:#1F2B45}
+.pu{font-weight:600;font-size:30px;color:#6B778D;margin-top:8px}
 #y-bar{display:flex;gap:8px;padding:18px;background:#fff;border-radius:24px;box-shadow:0 18px 36px rgba(31,43,69,.10)}
 .sg{display:block;width:48px;height:80px;border-radius:10px;background:#DCE3EE}
 .pin{width:64px;height:64px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#E0561B;color:#fff;font-weight:800;font-size:36px;display:grid;place-items:center}

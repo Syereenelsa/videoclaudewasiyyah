@@ -1,6 +1,6 @@
 # Skrip VO: Khairat Pusaka (explainer)
 
-> Versi akhir, ikut suara dalam `assets/voice.wav` (10 Dis 2026).
+> Versi akhir, ikut suara dalam `assets/voice.wav` (10 Dis 2026, versi dengan 3 pakej).
 
 Panjang dalam ±75–80 saat. Setiap baris sama dengan teks yang keluar di skrin, jadi suara dan
 teks akan selari. Baca dengan nada santai, macam bercerita dengan kawan: tenang di bahagian
@@ -49,16 +49,19 @@ Hantar fail asal (m4a / wav / mp3).
 20. pergi ke Amanah Raya, cari peguam, ke sana sini.
 
 ### // 08 · CAJ
-21. Caj serendah RM30 sahaja.  *(sebut: "tiga puluh ringgit")*
-22. Ikut nilai aset dan umur anda.
-23. Bayar maksimum 15 tahun sahaja.
-24. Meninggal awal? Baki bayaran tak perlu waris habiskan.
+21. Caj serendah RM30 sahaja, ikut nilai aset dan umur anda.
+22. Ada 3 pakej.
+23. RM30 untuk aset bawah RM2 juta, umur bawah 60 tahun.
+24. RM65 untuk aset bawah RM5 juta, umur bawah 60 tahun.
+25. RM85 untuk aset bawah RM5 juta, umur 60 tahun ke atas.
+26. Bayar maksimum 15 tahun sahaja.
+27. Meninggal awal? Baki bayaran tak perlu waris habiskan.
 
 ### // 09 · HUBUNGI  *(nada: mesra, senyum)*
-25. Berminat nak mudahkan urusan waris?
-26. Contact Advisor Elsa.
+28. Berminat nak mudahkan urusan waris?
+29. Contact Advisor Elsa.
     *(kalau Elsa sendiri yang rakam: "Hubungi saya, Advisor Elsa.")*
-27. Save dan kongsi dengan keluarga.
+30. Save dan kongsi dengan keluarga.
 
 ---
 
