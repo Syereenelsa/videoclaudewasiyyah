@@ -1,5 +1,7 @@
 # Skrip VO: Khairat Pusaka (explainer)
 
+> Versi akhir, ikut suara dalam `assets/voice.wav` (10 Dis 2026).
+
 Panjang dalam ±75–80 saat. Setiap baris sama dengan teks yang keluar di skrin, jadi suara dan
 teks akan selari. Baca dengan nada santai, macam bercerita dengan kawan: tenang di bahagian
 masalah, lebih ceria bila sampai Khairat Pusaka.
@@ -25,7 +27,7 @@ Hantar fail asal (m4a / wav / mp3).
 7. Kalau waris urus sendiri, prosesnya panjang:
 8. sijil kematian, kumpul semua waris, pilih saluran ikut nilai harta, bicara, bon, letter admin…
    baru dapat surat kuasa.  *(baca agak laju, macam senarai panjang yang memenatkan)*
-9. Biasanya makan masa satu tahun, atau lebih.
+9. Biasanya makan masa enam bulan ke satu tahun, atau lebih.
 
 ### // 04 · MASALAH
 10. Kenapa ramai tersangkut?
@@ -38,7 +40,7 @@ Hantar fail asal (m4a / wav / mp3).
 ### // 06 · CARA IA BERFUNGSI
 14. Bila berlaku kematian, waris cuma buat
 15. satu panggilan sahaja.
-16. Wasiyyah uruskan dari A sampai Z,
+16. Wasiyyah uruskan
 17. sampai waris terima Surat Kuasa Tadbir
 18. dan Perintah Pembahagian.
 
@@ -50,7 +52,7 @@ Hantar fail asal (m4a / wav / mp3).
 21. Caj serendah RM30 sahaja.  *(sebut: "tiga puluh ringgit")*
 22. Ikut nilai aset dan umur anda.
 23. Bayar maksimum 15 tahun sahaja.
-24. Meninggal awal? Baki bayaran di-waive.
+24. Meninggal awal? Baki bayaran tak perlu waris habiskan.
 
 ### // 09 · HUBUNGI  *(nada: mesra, senyum)*
 25. Berminat nak mudahkan urusan waris?

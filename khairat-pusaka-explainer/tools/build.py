@@ -132,7 +132,7 @@ SCENES["proses"] = (
         + "".join(f'<div class="row" id="p-r{i}"><span class="nb">{i + 1}</span><span>{t}</span></div>' for i, t in enumerate(ROWS_P))
         + '</div></div>')
     + f'<div class="ab" id="p-cal" style="left:800px;top:570px">{CAL}</div>'
-    + ctr(840, f'<div id="p-stamp" data-layout-allow-overlap>1 TAHUN+</div>')
+    + ctr(840, f'<div id="p-stamp" data-layout-allow-overlap><small>6 BULAN –</small>1 TAHUN+</div>')
 )
 TILES = [("s-t0", PEOPLE, "tiada<br>muafakat"), ("s-t1", TANGLE, "prosedur<br>rumit"), ("s-t2", WALLET, "kos &amp;<br>ulang-alik")]
 SCENES["sangkut"] = (
@@ -192,7 +192,7 @@ SCENES["bayar"] = (
     + ctr(800, '<div id="y-bar">' + "".join(f'<i class="sg" id="y-g{i}"></i>' for i in range(15)) + "</div>")
     + f'<div class="ab" id="y-pin" style="left:{124 + 5 * 56 + 24 - 32}px;top:722px"><div class="pin"><span style="transform:rotate(45deg)">!</span></div></div>'
     + ctr(930, f'<div id="y-sh">{SHIELD}</div>')
-    + ctr(1190, f'<span class="pill" id="y-pill" style="background:{TEAL};color:#fff">baki di-waive</span>')
+    + ctr(1190, f'<span class="pill" id="y-pill" style="background:{TEAL};color:#fff">baki tak perlu dibayar</span>')
 )
 SCENES["cta"] = (
     ctr(800, '<div id="k-q" class="card"><i class="dot" id="k-d0"></i><i class="dot" id="k-d1"></i><i class="dot" id="k-d2"></i></div>')
@@ -209,68 +209,75 @@ SCENES["cta"] = (
 BEATS = [
     dict(sec="01 · HOOK", scene="harta", cap="Bila berlaku !kematian!,",
          acts=[("bump", "#h-house", "w2"), ("bump", "#h-car", "w2+0.12"), ("bump", "#h-money", "w2+0.24", "pop"),
-               ("twinkle", "#h-sp1,#h-sp2", 0.5)]),
-    dict(sec="01 · HOOK", scene="harta", cap="harta arwah !tak! !boleh! / terus diguna waris.",
+               ("twinkle", "#h-sp1,#h-sp2", "w2")]),
+    dict(sec="01 · HOOK", scene="harta", cap="harta arwah !tak! !boleh! / terus diguna waris,",
          acts=[("slam", "#h-lock", "w2", "stamp"), ("grey", "#h-house,#h-car,#h-money", "w2+0.1"), ("shake", None, "w2+0.18")]),
-    dict(sec="01 · HOOK", scene="harta", cap="Kena *tuntut* ikut / proses dulu.",
+    dict(sec="01 · HOOK", scene="harta", cap="kena *tuntut* ikut / proses dulu.",
          acts=[("pop", "#h-pill", "w1", "pop")]),
 
     dict(sec="02 · FAKTA", scene="beku", cap="Hari ini, lebih / !RM90! !bilion!",
-         acts=[("pop", "#b-odo", 0.0, "pop"), ("odo", "b-odo:RM90", "w3", "tick"), ("pop", "#b-bil", "w4+0.5", "pop")], hold=0.6),
-    dict(sec="02 · FAKTA", scene="beku", cap="harta pusaka / masih ~beku~.",
+         acts=[("pop", "#b-odo", 0.0, "pop"), ("odo", "b-odo:RM90", "w3-0.3", "tick"), ("pop", "#b-bil", "w4", "pop")]),
+    dict(sec="02 · FAKTA", scene="beku", cap="harta pusaka / masih ~beku~,",
          acts=[("spin", "#b-s0,#b-s1,#b-s2,#b-s3", "w3"), ("frost", "#b-frost", "w3", "ding")]),
-    dict(sec="02 · FAKTA", scene="beku", cap="Tak dapat diuruskan / oleh waris.",
+    dict(sec="02 · FAKTA", scene="beku", cap="tak dapat diuruskan / oleh waris.",
          acts=[("pop", "#b-pill", "w2", "pop")]),
 
     dict(sec="03 · PROSES BIASA", scene="proses", cap="Kalau waris urus !sendiri!, / prosesnya panjang:",
-         acts=[("pop", "#p-card", 0.0, "pop")] + [("row", f"#p-r{i}", f"end+{0.1 + i * 0.38:.2f}", "tick") for i in range(5)], hold=1.4),
-    dict(sec="03 · PROSES BIASA", scene="proses", cap="Biasanya makan masa / !1! !tahun! atau lebih.",
-         acts=[("pop", "#p-cal", 0.1, "pop"), ("dim", "#p-card", "w3"), ("seal", "#p-stamp", "w3", "stamp"), ("shake", None, "w3+0.18")]),
+         acts=[("pop", "#p-card", 0.0, "pop")]),
+    dict(sec="03 · PROSES BIASA", scene="proses", cap="sijil kematian, / kumpul semua waris,",
+         acts=[("row", "#p-r0", "w0", "tick"), ("row", "#p-r1", "w2", "tick")]),
+    dict(sec="03 · PROSES BIASA", scene="proses", cap="pilih saluran ikut nilai harta, / bicara, bon, letter admin,",
+         acts=[("row", "#p-r2", "w0", "tick"), ("row", "#p-r3", "w5", "tick")]),
+    dict(sec="03 · PROSES BIASA", scene="proses", cap="baru dapat / surat kuasa.",
+         acts=[("row", "#p-r4", "w0", "tick")]),
+    dict(sec="03 · PROSES BIASA", scene="proses", cap="Biasanya makan masa / !6! !bulan! ke !1! !tahun!, / atau lebih.",
+         acts=[("pop", "#p-cal", 0.0, "pop"), ("dim", "#p-card", "w3"), ("seal", "#p-stamp", "w3", "stamp"), ("shake", None, "w3+0.18")]),
 
     dict(sec="04 · MASALAH", scene="sangkut", cap="Kenapa ramai / !tersangkut?!",
-         acts=[("pop", "#s-q", 0.1, "pop"), ("wig", "#s-q", "w2")]),
+         acts=[("pop", "#s-q", 0.0, "pop"), ("wig", "#s-q", "w2")]),
     dict(sec="04 · MASALAH", scene="sangkut", cap="Tiada !muafakat!, / prosedur !rumit!, / kos !ulang-alik!.",
          acts=[("out", "#s-q", 0.0), ("popy", "#s-t0", "w1", "pop"), ("x", "#s-t0x", "w1+0.25"),
-               ("popy", "#s-t1", "w3", "pop"), ("x", "#s-t1x", "w3+0.25"), ("popy", "#s-t2", "w5", "pop"), ("x", "#s-t2x", "w5+0.25")]),
+               ("popy", "#s-t1", "w3", "pop"), ("x", "#s-t1x", "w3+0.25"), ("popy", "#s-t2", "w4", "pop"), ("x", "#s-t2x", "w4+0.25")]),
 
     dict(sec="05 · PENYELESAIAN", scene="brand", cap="Sebab itu ada cara / yang lebih *mudah*:",
-         acts=[("pop", "#br-bulb", 0.1, "pop"), ("glow", "#br-bulb", "w5")]),
-    dict(sec="05 · PENYELESAIAN", scene="brand", cap="*Khairat* *Pusaka* / oleh Wasiyyah Berhad.",
-         acts=[("out", "#br-bulb", 0.0), ("pop", "#br-card", "w0", "ding"), ("twinkle", "#br-sp0,#br-sp1,#br-sp2,#br-sp3", "w1")], hold=0.6),
+         acts=[("pop", "#br-bulb", 0.0, "pop"), ("glow", "#br-bulb", "w6")]),
+    dict(sec="05 · PENYELESAIAN", scene="brand", cap="*Khairat* *Pusaka*, / oleh Wasiyyah Berhad.",
+         acts=[("out", "#br-bulb", 0.0), ("pop", "#br-card", "w0", "ding"), ("twinkle", "#br-sp0,#br-sp1,#br-sp2,#br-sp3", "w1")]),
 
     dict(sec="06 · CARA IA BERFUNGSI", scene="call", cap="Bila berlaku kematian, / waris cuma buat",
          acts=[("popy", "#c-phone", 0.0, "pop")]),
     dict(sec="06 · CARA IA BERFUNGSI", scene="call", cap="*satu* *panggilan* / sahaja.",
-         acts=[("ring", "#c-phone", "w0", "ring"), ("waves", "#c-wl,#c-wr", "w0"), ("pop", "#c-pill", "w1+0.3", "pop")]),
-    dict(sec="06 · CARA IA BERFUNGSI", scene="az", cap="Wasiyyah uruskan / dari *A* sampai *Z*,",
-         acts=[("pop", "#az-a", 0.0, "pop"), ("draw", "#az-line", "w3"), ("pop", "#az-c0", "w3+0.3", "ding"), ("pop", "#az-c1", "w3+0.6"),
-               ("pop", "#az-c2", "w3+0.9"), ("pop", "#az-z", "w5", "pop"), ("pop", "#az-pill", "end+0.2")], hold=0.6),
-    dict(sec="06 · CARA IA BERFUNGSI", scene="docs", cap="sampai waris terima / *Surat* *Kuasa* *Tadbir*",
-         acts=[("popy", "#d-1", 0.0, "pop"), ("seal", "#d-s1", "w3+0.2", "stamp")]),
+         acts=[("ring", "#c-phone", "w0", "ring"), ("waves", "#c-wl,#c-wr", "w0"), ("pop", "#c-pill", "w0+0.2", "pop")]),
+    dict(sec="06 · CARA IA BERFUNGSI", scene="az", cap="*Wasiyyah* *uruskan* / sampai waris terima",
+         acts=[("pop", "#az-a", 0.0, "pop"), ("draw", "#az-line", 0.05), ("pop", "#az-c0", "w0+0.25", "ding"), ("pop", "#az-c1", "w0+0.5"),
+               ("pop", "#az-c2", "w0+0.75"), ("pop", "#az-z", "w1+0.4", "pop"), ("pop", "#az-pill", "w0+0.4")]),
+    dict(sec="06 · CARA IA BERFUNGSI", scene="docs", cap="*Surat* *Kuasa* *Tadbir*",
+         acts=[("popy", "#d-1", 0.0, "pop"), ("seal", "#d-s1", "w2+0.15", "stamp")]),
     dict(sec="06 · CARA IA BERFUNGSI", scene="docs", cap="dan *Perintah* / *Pembahagian*.",
-         acts=[("popy", "#d-2", 0.0, "pop"), ("seal", "#d-s2", "w1+0.2", "stamp")]),
+         acts=[("popy", "#d-2", 0.0, "pop"), ("seal", "#d-s2", "w2+0.3", "stamp")]),
 
     dict(sec="07 · TAK PERLU LAGI", scene="taklagi", cap="Waris !tak! !perlu! lagi:",
-         acts=[("pop", "#t-card", 0.0, "pop")] + [("row", f"#t-r{i}", f"end+{i * 0.3:.1f}", "tick") for i in range(3)], hold=0.9),
+         acts=[("pop", "#t-card", 0.0, "pop")] + [("row", f"#t-r{i}", f"w1+{i * 0.25:.2f}", "tick") for i in range(3)]),
     dict(sec="07 · TAK PERLU LAGI", scene="taklagi", cap="pergi ke Amanah Raya, / cari peguam, / ke sana sini.",
-         acts=[("strike", "0", "w3+0.15", "swish"), ("strike", "1", "w5+0.15", "swish"), ("strike", "2", "w8+0.15", "swish")]),
+         acts=[("strike", "0", "w3+0.15", "swish"), ("strike", "1", "w5+0.1", "swish"), ("strike", "2", "w8+0.1", "swish")]),
 
-    dict(sec="08 · CAJ", scene="harga", cap="Caj serendah / *RM30* sahaja.",
-         acts=[("pop", "#g-lbl", 0.0), ("pop", "#g-odo", 0.1, "pop"), ("odo", "g-odo:RM30", "w2", "cash")]),
-    dict(sec="08 · CAJ", scene="harga", cap="Ikut nilai aset / dan umur anda.",
-         acts=[("pop", "#g-tab", 0.0, "pop")] + [("row", f"#g-r{i}", round(0.25 + i * 0.3, 2)) for i in range(3)], hold=0.8),
-    dict(sec="08 · CAJ", scene="bayar", cap="Bayar maksimum / *15* *tahun* sahaja.",
-         acts=[("pop", "#y-lbl", 0.0), ("pop", "#y-bar", 0.0, "pop"), ("fill", "15", "w2", "tick")], hold=0.6),
-    dict(sec="08 · CAJ", scene="bayar", cap="Meninggal awal? / Baki bayaran *di-waive*.",
-         acts=[("pin", "#y-pin", "w1", "pop"), ("waive", "6", "w4"), ("pop", "#y-sh", "w4", "ding"), ("pop", "#y-pill", "w4+0.3")], hold=0.6),
+    dict(sec="08 · CAJ", scene="harga", cap="Caj serendah / *RM30* sahaja,",
+         acts=[("pop", "#g-lbl", 0.0), ("pop", "#g-odo", 0.1, "pop"), ("odo", "g-odo:RM30", "w2-0.3", "cash")]),
+    dict(sec="08 · CAJ", scene="harga", cap="ikut nilai aset / dan umur anda.",
+         acts=[("pop", "#g-tab", 0.0, "pop"), ("row", "#g-r0", "w2"), ("row", "#g-r1", "w2+0.3"), ("row", "#g-r2", "w4")]),
+    dict(sec="08 · CAJ", scene="bayar", cap="Bayar maksimum / *15* *tahun* sahaja,",
+         acts=[("pop", "#y-lbl", 0.0), ("pop", "#y-bar", 0.0, "pop"), ("fill", "15", "w1", "tick")]),
+    dict(sec="08 · CAJ", scene="bayar", cap="meninggal awal? / Baki bayaran *tak* *perlu* / waris habiskan.",
+         acts=[("pin", "#y-pin", "w1", "pop"), ("waive", "6", "w4"), ("pop", "#y-sh", "w4", "ding"), ("pop", "#y-pill", "w6")]),
 
     dict(sec="09 · HUBUNGI", scene="cta", cap="Berminat nak mudahkan / urusan waris?",
          acts=[("pop", "#k-q", 0.0, "pop"), ("typing", "#k-d", 0.3)]),
     dict(sec="09 · HUBUNGI", scene="cta", cap="Contact *Advisor* *Elsa*.",
-         acts=[("out", "#k-q", 0.0), ("pop", "#k-card", 0.05, "ding"), ("tap", "#k-hand", "end+0.2", "pop")], hold=0.9),
+         acts=[("out", "#k-q", 0.0), ("pop", "#k-card", 0.0, "ding"), ("tap", "#k-hand", "end", "pop")]),
     dict(sec="09 · HUBUNGI", scene="cta", cap="*Save* &amp; kongsi / dengan keluarga.",
-         acts=[("pop", "#k-save", "w0", "pop")], hold=2.2),
+         acts=[("pop", "#k-save", "w0", "pop")]),
 ]
+
 
 COL = {"*": TEAL, "!": ORANGE, "~": BLUE}
 
@@ -291,32 +298,81 @@ def caption_html(cap):
     return "<br>".join(lines), len(words)
 
 
-def when(spec, t0, n):
-    if isinstance(spec, (int, float)):
-        return t0 + spec
-    m = re.match(r"^(w(\d+)|end)([+-][\d.]+)?$", spec)
-    base = t0 + 0.1 + (int(m.group(2)) * WPS if m.group(2) else n * WPS)
-    return base + (float(m.group(3)) if m.group(3) else 0)
-
-
 SFX_LEN = {"pop": 0.12, "ding": 1.2, "swish": 0.32, "stamp": 0.35, "cash": 0.6, "whoosh": 0.55, "tick": 0.05, "ring": 1.0}
 SFX_VOL = {"pop": 0.28, "ding": 0.26, "swish": 0.22, "stamp": 0.4, "cash": 0.32, "whoosh": 0.22, "tick": 0.3, "ring": 0.32}
 
 
+def cap_words(cap):
+    toks = []
+    for line in cap.split(" / "):
+        for tok in line.split():
+            m = re.match(r"^([*!~])(.+)\1(.*)$", tok)
+            toks.append(m.group(2) + m.group(3) if m else tok)
+    return toks
+
+
+NORM = {"rm90": "90", "rm30": "30", "satu": "1", "enam": "6", "amp": "dan"}
+
+
+def norm(w):
+    w = re.sub(r"[^a-z0-9]", "", w.lower().replace("&amp;", "dan"))
+    return NORM.get(w, w)
+
+
+def align(vo):
+    """Give every caption word the time it is spoken (unmatched words are interpolated)."""
+    import difflib
+    flat = [(bi, wi, norm(w)) for bi, b in enumerate(BEATS) for wi, w in enumerate(cap_words(b["cap"]))]
+    vn = [norm(x["w"]) for x in vo]
+    times = [None] * len(flat)
+    sm = difflib.SequenceMatcher(None, [f[2] for f in flat], vn, autojunk=False)
+    for blk in sm.get_matching_blocks():
+        for k in range(blk.size):
+            times[blk.a + k] = vo[blk.b + k]["s"]
+    known = [i for i, t in enumerate(times) if t is not None]
+    for i in range(len(times)):
+        if times[i] is None:
+            lo = max([k for k in known if k < i], default=None)
+            hi = min([k for k in known if k > i], default=None)
+            if lo is None:
+                times[i] = times[hi] - 0.3 * (hi - i)
+            elif hi is None:
+                times[i] = times[lo] + 0.3 * (i - lo)
+            else:
+                times[i] = times[lo] + (times[hi] - times[lo]) * (i - lo) / (hi - lo)
+    per = [[] for _ in BEATS]
+    for (bi, wi, _), t in zip(flat, times):
+        per[bi].append(round(t, 3))
+    print(f"aligned {len(known)}/{len(flat)} caption words to the voice")
+    return per
+
+
+def when(spec, t0, wt):
+    if isinstance(spec, (int, float)):
+        return t0 + spec
+    m = re.match(r"^(w(\d+)|end)([+-][\d.]+)?$", spec)
+    base = wt[int(m.group(2))] if m.group(2) else wt[-1] + 0.35
+    return max(t0, base + (float(m.group(3)) if m.group(3) else 0))
+
+
 def build():
+    vo = json.load(open(os.path.join(HERE, "vo_words.json")))
+    per = align(vo)
+    starts = [max(0.0, w[0] - 0.15) for w in per]
+    starts[0] = 0.0
+    total = round(vo[-1]["e"] + 1.8, 2)
     js, audio, caps, secs = [], [], [], []
-    t = 0.0
     cur_scene, cur_sec = None, None
-    scene_spans = {}
-    sec_ids = {}
-    timing = []
+    scene_spans, sec_ids, timing = {}, {}, []
     for bi, b in enumerate(BEATS):
+        t = starts[bi]
+        t_next = starts[bi + 1] if bi + 1 < len(BEATS) else total
+        wt = per[bi]
         if b["scene"] != cur_scene:
             if cur_scene:
-                js.append(f"tl.to('#sc-{cur_scene}',{{autoAlpha:0,scale:.94,y:-24,duration:.3,ease:'power2.in'}},{t:.3f});")
-                audio.append(("whoosh", t, 0.16))
-                t += LEAD
-            js.append(f"tl.set('#sc-{b['scene']}',{{autoAlpha:1}},{max(0, t - 0.02):.3f});")
+                js.append(f"tl.to('#sc-{cur_scene}',{{autoAlpha:0,scale:.94,y:-24,duration:.25,ease:'power2.in'}},{t - 0.28:.3f});")
+                audio.append(("whoosh", t - 0.3, 0.12))
+            js.append(f"tl.set('#sc-{b['scene']}',{{autoAlpha:1}},{max(0, t - 0.03):.3f});")
             cur_scene = b["scene"]
             scene_spans.setdefault(cur_scene, [t, t])
         if b["sec"] != cur_sec:
@@ -324,8 +380,7 @@ def build():
             sec_ids[b["sec"]] = sid
             secs.append(f'<div class="sec" id="{sid}">// {b["sec"]}</div>')
             if cur_sec:
-                js.append(f"tl.to('#{sec_ids[cur_sec]}',{{autoAlpha:0,y:-12,duration:.2}},{t - 0.05:.3f});")
-            if cur_sec:
+                js.append(f"tl.to('#{sec_ids[cur_sec]}',{{autoAlpha:0,y:-12,duration:.2}},{t - 0.25:.3f});")
                 js.append(f"tl.fromTo('#{sid}',{{autoAlpha:0,y:12}},{{autoAlpha:1,y:0,duration:.3,ease:'power2.out',immediateRender:true}},{t:.3f});")
             else:
                 js.append(f"tl.set('#{sid}',{{autoAlpha:1}},0);")
@@ -333,22 +388,19 @@ def build():
         html, n = caption_html(b["cap"])
         cid = f"cap{bi}"
         caps.append(f'<div class="cap" id="{cid}">{html}</div>')
-        js.append(f"tl.set('#{cid}',{{autoAlpha:1}},{t + 0.05:.3f});")
-        js.append(f"tl.fromTo('#{cid} .w',{{autoAlpha:0,y:18}},{{autoAlpha:1,y:0,duration:.22,ease:'power2.out',stagger:{WPS},immediateRender:true}},{t + 0.1:.3f});")
-        dur = 0.1 + n * WPS + 0.85 + 0.17 * n + b.get("hold", 0)
+        js.append(f"tl.set('#{cid}',{{autoAlpha:1}},{t:.3f});")
+        js.append(f"(function(){{const ws=document.querySelectorAll('#{cid} .w');const T={json.dumps([round(max(t, x - 0.06), 3) for x in wt])};"
+                  f"ws.forEach((w,i)=>tl.fromTo(w,{{autoAlpha:0,y:18}},{{autoAlpha:1,y:0,duration:.2,ease:'power2.out',immediateRender:true}},T[i]));}})();")
         for a in b.get("acts", []):
             kind, sel, spec = a[0], a[1], a[2]
-            T = when(spec, t, n)
+            T = when(spec, t, wt)
             if len(a) > 3 and a[3]:
-                audio.append((a[3], T, SFX_VOL[a[3]]))
+                audio.append((a[3], T, round(SFX_VOL[a[3]] * 0.75, 3)))
             js.extend(action(kind, sel, T))
-        # caption leaves at the end of the beat
-        js.append(f"tl.to('#{cid}',{{autoAlpha:0,y:-16,duration:.18,ease:'power2.in'}},{t + dur - 0.2:.3f});")
-        timing.append({"beat": bi, "start": round(t, 2), "dur": round(dur, 2), "cap": b["cap"]})
-        t += dur
-        scene_spans[cur_scene][1] = t
-    total = round(t + 0.6, 2)
-    # gentle idle float on every .fl inside a scene for the time it is on screen
+        if bi + 1 < len(BEATS):
+            js.append(f"tl.to('#{cid}',{{autoAlpha:0,y:-16,duration:.15,ease:'power2.in'}},{t_next - 0.17:.3f});")
+        timing.append({"beat": bi, "start": round(t, 2), "dur": round(t_next - t, 2), "cap": b["cap"]})
+        scene_spans[cur_scene][1] = t_next
     for sc, (a, z) in scene_spans.items():
         if 'class="fl"' not in SCENES[sc]:
             continue
@@ -478,7 +530,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#EEF2F8}
 .row:last-child{border-bottom:none;padding-bottom:28px}
 .row i{font-style:normal}
 .nb{flex:none;width:52px;height:52px;border-radius:50%;background:#1F2B45;color:#fff;display:grid;place-items:center;font-size:26px}
-#p-stamp{font-weight:800;font-size:110px;color:#E0561B;border:10px solid #E0561B;border-radius:24px;padding:6px 34px;background:rgba(255,255,255,.92);letter-spacing:-.02em}
+#p-stamp small{display:block;font-size:56px;line-height:1.1;letter-spacing:.02em}
+#p-stamp{text-align:center;line-height:1;font-weight:800;font-size:110px;color:#E0561B;border:10px solid #E0561B;border-radius:24px;padding:6px 34px;background:rgba(255,255,255,.92);letter-spacing:-.02em}
 #s-q{width:240px;height:240px;border-radius:50%;background:#E0561B;color:#fff;font-weight:800;font-size:170px;line-height:240px;text-align:center;box-shadow:0 20px 40px rgba(224,86,27,.35)}
 .tile{width:280px;height:340px;display:flex;flex-direction:column;align-items:center;padding-top:40px}
 .ti{height:170px;display:flex;align-items:center}
@@ -535,7 +588,8 @@ def main():
 </div>
 {chr(10).join(secs)}
 {chr(10).join(caps)}
-<audio id="music" class="clip" src="assets/music.wav" data-start="0" data-duration="{total}" data-volume="0.7" data-track-index="1"></audio>
+<audio id="voice" class="clip" src="assets/voice.wav" data-start="0" data-duration="{total}" data-volume="1" data-track-index="2"></audio>
+<audio id="music" class="clip" src="assets/music.wav" data-start="0" data-duration="{total}" data-volume="0.32" data-track-index="1"></audio>
 <hf-audio-group id="sfx"></hf-audio-group>
 {chr(10).join(tags)}
 </div>
@@ -551,7 +605,7 @@ window.__timelines["main"] = tl;
 </html>
 """
     open(os.path.join(ROOT, "index.html"), "w").write(html)
-    brand = next(x["start"] for x in timing if x["beat"] == 11)
+    brand = next(x["start"] for x in timing if x["cap"].startswith("*Khairat*"))
     json.dump({"total": total, "brand": brand, "beats": timing}, open(os.path.join(HERE, "timing.json"), "w"), indent=1)
     print(f"total {total}s, brand reveal at {brand}s, {len(audio)} sfx")
 

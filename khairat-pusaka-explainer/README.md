@@ -24,6 +24,7 @@ ffmpeg -y -i renders/raw.mp4 -c:v copy -af loudnorm=I=-15:TP=-1.5:LRA=11 -c:a aa
 Caption markup: `*teal*`, `!orange!`, `~blue~`, and ` / ` for a line break.
 
 - Illustrations are inline SVG drawn for this project; music is synthesised (no licensed audio).
-- There is no voiceover yet: a recorded voice can be dropped in as `assets/voice.wav` and the beat
-  timings re-paced to it.
+- Voiceover: `assets/voice.wav`. Its word timings (Whisper, pause-corrected) are in `tools/vo_words.json`;
+  `build.py` aligns every caption word to the moment it is spoken, so a new recording only needs a new
+  `vo_words.json` and matching captions.
 - Font: JetBrains Mono (SIL OFL, licence in `assets/fonts/`).
