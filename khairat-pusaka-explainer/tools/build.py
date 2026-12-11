@@ -173,6 +173,14 @@ SCENES["docs"] = (
     + f'<div class="ab doc card" id="d-2" style="left:580px;top:690px;transform:rotate(4deg)">{DOC.format(title="PERINTAH<br>PEMBAHAGIAN")}'
     f'<div class="seal" id="d-s2">{SEAL}</div></div>'
 )
+SCENES["zero"] = (
+    ctr(610, f'<span class="pill" id="z-lbl" style="background:#fff;color:{NAVY};border:4px solid #DCE3EE">kos dari syarikat kami</span>')
+    + ctr(750, f'<div class="fl">{odo("z-odo", "RM0", w=150, h=210, fs=150)}</div>')
+    + ctr(935, '<div id="z-stamp" data-layout-allow-overlap>ZERO COST</div>')
+    + "".join(f'<div class="ab sp" id="z-sp{i}" style="left:{x}px;top:{y}px;width:{s}px;height:{s}px">{SPARK}</div>'
+              for i, (x, y, s) in enumerate([(150, 700, 60), (860, 690, 46), (870, 1080, 56), (140, 1060, 40)]))
+    + ctr(1200, f'<span class="pill" id="z-pill" style="background:{TEAL};color:#fff">tiada kos langsung</span>')
+)
 ROWS_T = [(BUILDING, "pergi ke Amanah Raya"), (SCALE, "cari peguam sendiri"), (ROUTE, "ke sana sini")]
 SCENES["taklagi"] = ctr(660, '<div class="fl"><div class="card" id="t-card" style="width:780px">'
                         f'<div class="chd" style="background:{ORANGE}">WARIS TAK PERLU LAGI</div>'
@@ -249,10 +257,10 @@ BEATS = [
     dict(sec="05 · PENYELESAIAN", scene="brand", cap="*Khairat* *Pusaka*, / oleh Wasiyyah Berhad.",
          acts=[("out", "#br-bulb", 0.0), ("pop", "#br-card", "w0", "ding"), ("twinkle", "#br-sp0,#br-sp1,#br-sp2,#br-sp3", "w1")]),
 
-    dict(sec="06 · CARA IA BERFUNGSI", scene="call", cap="Bila berlaku kematian, / waris cuma buat",
-         acts=[("popy", "#c-phone", 0.0, "pop")]),
-    dict(sec="06 · CARA IA BERFUNGSI", scene="call", cap="*satu* *panggilan* / sahaja.",
-         acts=[("ring", "#c-phone", "w0", "ring"), ("waves", "#c-wl,#c-wr", "w0"), ("pop", "#c-pill", "w0+0.2", "pop")]),
+    dict(sec="06 · CARA IA BERFUNGSI", scene="call", cap="Bila berlaku kematian, / waris cuma perlu *call* / syarikat *Wasiyyah*.",
+         acts=[("popy", "#c-phone", 0.0, "pop"), ("ring", "#c-phone", "w6", "ring"), ("waves", "#c-wl,#c-wr", "w6")]),
+    dict(sec="06 · CARA IA BERFUNGSI", scene="call", cap="*Satu* *panggilan* / sahaja.",
+         acts=[("bump", "#c-phone", "w0"), ("pop", "#c-pill", "w1", "pop")]),
     dict(sec="06 · CARA IA BERFUNGSI", scene="az", cap="*Wasiyyah* *uruskan* / sampai waris terima",
          acts=[("pop", "#az-a", 0.0, "pop"), ("draw", "#az-line", 0.05), ("pop", "#az-c0", "w0+0.25", "ding"), ("pop", "#az-c1", "w0+0.5"),
                ("pop", "#az-c2", "w0+0.75"), ("pop", "#az-z", "w1+0.4", "pop"), ("pop", "#az-pill", "w0+0.4")]),
@@ -260,6 +268,11 @@ BEATS = [
          acts=[("popy", "#d-1", 0.0, "pop"), ("seal", "#d-s1", "w2+0.15", "stamp")]),
     dict(sec="06 · CARA IA BERFUNGSI", scene="docs", cap="dan *Perintah* / *Pembahagian*.",
          acts=[("popy", "#d-2", 0.0, "pop"), ("seal", "#d-s2", "w2+0.3", "stamp")]),
+    dict(sec="06 · CARA IA BERFUNGSI", scene="zero", cap="Dan semua ni, / *zero* *cost* / dari syarikat kami.",
+         acts=[("pop", "#z-lbl", 0.0, "pop"), ("pop", "#z-odo", 0.08), ("odo", "z-odo:RM0", 0.1, "tick"),
+               ("seal", "#z-stamp", "w3", "stamp"), ("shake", None, "w3+0.18")]),
+    dict(sec="06 · CARA IA BERFUNGSI", scene="zero", cap="*Tiada* *kos* *langsung* / dari syarikat kami.",
+         acts=[("pop", "#z-pill", "w2", "pop"), ("twinkle", "#z-sp0,#z-sp1,#z-sp2,#z-sp3", "w2")]),
 
     dict(sec="07 · TAK PERLU LAGI", scene="taklagi", cap="Waris !tak! !perlu! lagi:",
          acts=[("pop", "#t-card", 0.0, "pop")] + [("row", f"#t-r{i}", f"w1+{i * 0.25:.2f}", "tick") for i in range(3)]),
@@ -555,6 +568,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#EEF2F8}
 .row:last-child{border-bottom:none;padding-bottom:28px}
 .row i{font-style:normal}
 .nb{flex:none;width:52px;height:52px;border-radius:50%;background:#1F2B45;color:#fff;display:grid;place-items:center;font-size:26px}
+#z-stamp{text-align:center;line-height:1;font-weight:800;font-size:104px;color:#1E8C7E;border:10px solid #1E8C7E;border-radius:24px;padding:14px 38px;background:rgba(255,255,255,.94);letter-spacing:.01em;white-space:nowrap}
 #p-stamp small{display:block;font-size:56px;line-height:1.1;letter-spacing:.02em}
 #p-stamp{text-align:center;line-height:1;font-weight:800;font-size:110px;color:#E0561B;border:10px solid #E0561B;border-radius:24px;padding:6px 34px;background:rgba(255,255,255,.92);letter-spacing:-.02em}
 #s-q{width:240px;height:240px;border-radius:50%;background:#E0561B;color:#fff;font-weight:800;font-size:170px;line-height:240px;text-align:center;box-shadow:0 20px 40px rgba(224,86,27,.35)}

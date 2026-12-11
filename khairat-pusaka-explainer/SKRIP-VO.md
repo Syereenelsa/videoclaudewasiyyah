@@ -1,8 +1,8 @@
 # Skrip VO: Khairat Pusaka (explainer)
 
-> Versi akhir, ikut suara dalam `assets/voice.wav` (10 Dis 2026, versi dengan 3 pakej).
+> Versi akhir, ikut suara dalam `assets/voice.wav` (11 Dis 2026, versi dengan 3 pakej + zero cost).
 
-Panjang ±93 saat. Setiap baris sama dengan teks yang keluar di skrin; video dah diselaraskan
+Panjang ±99 saat. Setiap baris sama dengan teks yang keluar di skrin; video dah diselaraskan
 dengan suara ini perkataan demi perkataan.
 
 ---
@@ -33,30 +33,32 @@ dengan suara ini perkataan demi perkataan.
 13. Khairat Pusaka, oleh Wasiyyah Berhad.
 
 ### // 06 · CARA IA BERFUNGSI
-14. Bila berlaku kematian, waris cuma buat
-15. satu panggilan sahaja.
+14. Bila berlaku kematian, waris cuma perlu call syarikat Wasiyyah.
+15. Satu panggilan sahaja.
 16. Wasiyyah uruskan
 17. sampai waris terima Surat Kuasa Tadbir
 18. dan Perintah Pembahagian.
+19. Dan semua ni, zero cost dari syarikat kami.
+20. Tiada kos langsung dari syarikat kami.
 
 ### // 07 · TAK PERLU LAGI
-19. Waris tak perlu lagi:
-20. pergi ke Amanah Raya, cari peguam, ke sana sini.
+21. Waris tak perlu lagi:
+22. pergi ke Amanah Raya, cari peguam, ke sana sini.
 
 ### // 08 · CAJ
-21. Caj serendah RM30 sahaja, ikut nilai aset dan umur anda.
-22. Ada 3 pakej.
-23. RM30 untuk aset bawah RM2 juta, umur bawah 60 tahun.
-24. RM65 untuk aset bawah RM5 juta, umur bawah 60 tahun.
-25. RM85 untuk aset bawah RM5 juta, umur 60 tahun ke atas.
-26. Bayar maksimum 15 tahun sahaja.
-27. Meninggal awal? Baki bayaran tak perlu waris habiskan.
+23. Caj serendah RM30 sahaja, ikut nilai aset dan umur anda.
+24. Ada 3 pakej.
+25. RM30 untuk aset bawah RM2 juta, umur bawah 60 tahun.
+26. RM65 untuk aset bawah RM5 juta, umur bawah 60 tahun.
+27. RM85 untuk aset bawah RM5 juta, umur 60 tahun ke atas.
+28. Bayar maksimum 15 tahun sahaja.
+29. Meninggal awal? Baki bayaran tak perlu waris habiskan.
 
 ### // 09 · HUBUNGI  *(nada: mesra, senyum)*
-28. Berminat nak mudahkan urusan waris?
-29. Contact Advisor Elsa.
+30. Berminat nak mudahkan urusan waris?
+31. Contact Advisor Elsa.
     *(kalau Elsa sendiri yang rakam: "Hubungi saya, Advisor Elsa.")*
-30. Save dan kongsi dengan keluarga.
+32. Save dan kongsi dengan keluarga.
 
 ---
 

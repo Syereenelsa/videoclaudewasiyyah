@@ -1,203 +1,215 @@
 {
- "total": 92.9,
- "brand": 38.67,
+ "total": 99.34,
+ "brand": 38.41,
  "beats": [
   {
    "beat": 0,
    "start": 0.0,
-   "dur": 1.57,
+   "dur": 1.65,
    "cap": "Bila berlaku !kematian!,"
   },
   {
    "beat": 1,
-   "start": 1.57,
-   "dur": 2.64,
+   "start": 1.65,
+   "dur": 2.56,
    "cap": "harta arwah !tak! !boleh! / terus diguna waris,"
   },
   {
    "beat": 2,
    "start": 4.21,
-   "dur": 2.76,
+   "dur": 2.54,
    "cap": "kena *tuntut* ikut / proses dulu."
   },
   {
    "beat": 3,
-   "start": 6.97,
-   "dur": 2.78,
+   "start": 6.75,
+   "dur": 2.86,
    "cap": "Hari ini, lebih / !RM90! !bilion!"
   },
   {
    "beat": 4,
-   "start": 9.75,
-   "dur": 1.72,
+   "start": 9.61,
+   "dur": 1.76,
    "cap": "harta pusaka / masih ~beku~,"
   },
   {
    "beat": 5,
-   "start": 11.47,
-   "dur": 2.04,
+   "start": 11.37,
+   "dur": 2.14,
    "cap": "tak dapat diuruskan / oleh waris."
   },
   {
    "beat": 6,
    "start": 13.51,
-   "dur": 3.38,
+   "dur": 3.16,
    "cap": "Kalau waris urus !sendiri!, / prosesnya panjang:"
   },
   {
    "beat": 7,
-   "start": 16.89,
-   "dur": 2.7,
+   "start": 16.67,
+   "dur": 3.06,
    "cap": "sijil kematian, / kumpul semua waris,"
   },
   {
    "beat": 8,
-   "start": 19.59,
-   "dur": 5.0,
+   "start": 19.73,
+   "dur": 5.1,
    "cap": "pilih saluran ikut nilai harta, / bicara, bon, letter admin,"
   },
   {
    "beat": 9,
-   "start": 24.59,
-   "dur": 1.49,
+   "start": 24.83,
+   "dur": 1.42,
    "cap": "baru dapat / surat kuasa."
   },
   {
    "beat": 10,
-   "start": 26.08,
-   "dur": 4.29,
+   "start": 26.25,
+   "dur": 4.02,
    "cap": "Biasanya makan masa / !6! !bulan! ke !1! !tahun!, / atau lebih."
   },
   {
    "beat": 11,
-   "start": 30.37,
-   "dur": 1.7,
+   "start": 30.27,
+   "dur": 1.64,
    "cap": "Kenapa ramai / !tersangkut?!"
   },
   {
    "beat": 12,
-   "start": 32.07,
-   "dur": 4.18,
+   "start": 31.91,
+   "dur": 3.78,
    "cap": "Tiada !muafakat!, / prosedur !rumit!, / kos !ulang-alik!."
   },
   {
    "beat": 13,
-   "start": 36.25,
-   "dur": 2.42,
+   "start": 35.69,
+   "dur": 2.72,
    "cap": "Sebab itu ada cara / yang lebih *mudah*:"
   },
   {
    "beat": 14,
-   "start": 38.67,
-   "dur": 2.86,
+   "start": 38.41,
+   "dur": 3.06,
    "cap": "*Khairat* *Pusaka*, / oleh Wasiyyah Berhad."
   },
   {
    "beat": 15,
-   "start": 41.53,
-   "dur": 2.28,
-   "cap": "Bila berlaku kematian, / waris cuma buat"
+   "start": 41.47,
+   "dur": 3.82,
+   "cap": "Bila berlaku kematian, / waris cuma perlu *call* / syarikat *Wasiyyah*."
   },
   {
    "beat": 16,
-   "start": 43.81,
-   "dur": 1.78,
-   "cap": "*satu* *panggilan* / sahaja."
+   "start": 45.29,
+   "dur": 1.56,
+   "cap": "*Satu* *panggilan* / sahaja."
   },
   {
    "beat": 17,
-   "start": 45.59,
-   "dur": 2.24,
+   "start": 46.85,
+   "dur": 2.4,
    "cap": "*Wasiyyah* *uruskan* / sampai waris terima"
   },
   {
    "beat": 18,
-   "start": 47.83,
-   "dur": 1.28,
+   "start": 49.25,
+   "dur": 1.26,
    "cap": "*Surat* *Kuasa* *Tadbir*"
   },
   {
    "beat": 19,
-   "start": 49.11,
-   "dur": 1.64,
+   "start": 50.51,
+   "dur": 1.86,
    "cap": "dan *Perintah* / *Pembahagian*."
   },
   {
    "beat": 20,
-   "start": 50.75,
-   "dur": 1.66,
-   "cap": "Waris !tak! !perlu! lagi:"
+   "start": 52.37,
+   "dur": 3.54,
+   "cap": "Dan semua ni, / *zero* *cost* / dari syarikat kami."
   },
   {
    "beat": 21,
-   "start": 52.41,
-   "dur": 3.7,
-   "cap": "pergi ke Amanah Raya, / cari peguam, / ke sana sini."
+   "start": 55.91,
+   "dur": 2.7,
+   "cap": "*Tiada* *kos* *langsung* / dari syarikat kami."
   },
   {
    "beat": 22,
-   "start": 56.11,
-   "dur": 2.58,
-   "cap": "Caj serendah / *RM30* sahaja,"
+   "start": 58.61,
+   "dur": 1.2,
+   "cap": "Waris !tak! !perlu! lagi:"
   },
   {
    "beat": 23,
-   "start": 58.69,
-   "dur": 2.3,
-   "cap": "ikut nilai aset / dan umur anda."
+   "start": 59.81,
+   "dur": 4.44,
+   "cap": "pergi ke Amanah Raya, / cari peguam, / ke sana sini."
   },
   {
    "beat": 24,
-   "start": 60.99,
-   "dur": 1.31,
-   "cap": "Ada *3* *pakej*."
+   "start": 64.25,
+   "dur": 2.42,
+   "cap": "Caj serendah / *RM30* sahaja,"
   },
   {
    "beat": 25,
-   "start": 62.3,
-   "dur": 5.39,
-   "cap": "*RM30* untuk aset / bawah RM2 juta, / umur bawah 60 tahun."
+   "start": 66.67,
+   "dur": 2.0,
+   "cap": "ikut nilai aset / dan umur anda."
   },
   {
    "beat": 26,
-   "start": 67.69,
-   "dur": 5.72,
-   "cap": "*RM65* untuk aset / bawah RM5 juta, / umur bawah 60 tahun."
+   "start": 68.67,
+   "dur": 1.24,
+   "cap": "Ada *3* *pakej*."
   },
   {
    "beat": 27,
-   "start": 73.41,
-   "dur": 5.73,
-   "cap": "*RM85* untuk aset / bawah RM5 juta, / umur 60 tahun ke atas."
+   "start": 69.91,
+   "dur": 4.94,
+   "cap": "*RM30* untuk aset / bawah RM2 juta, / umur bawah 60 tahun."
   },
   {
    "beat": 28,
-   "start": 79.14,
-   "dur": 2.67,
-   "cap": "Bayar maksimum / *15* *tahun* sahaja,"
+   "start": 74.85,
+   "dur": 5.22,
+   "cap": "*RM65* untuk aset / bawah RM5 juta, / umur bawah 60 tahun."
   },
   {
    "beat": 29,
-   "start": 81.81,
-   "dur": 3.9,
-   "cap": "meninggal awal? / Baki bayaran *tak* *perlu* / waris habiskan."
+   "start": 80.07,
+   "dur": 5.58,
+   "cap": "*RM85* untuk aset / bawah RM5 juta, / umur 60 tahun ke atas."
   },
   {
    "beat": 30,
-   "start": 85.71,
-   "dur": 2.22,
-   "cap": "Berminat nak mudahkan / urusan waris?"
+   "start": 85.65,
+   "dur": 2.66,
+   "cap": "Bayar maksimum / *15* *tahun* sahaja,"
   },
   {
    "beat": 31,
-   "start": 87.93,
-   "dur": 1.76,
-   "cap": "Contact *Advisor* *Elsa*."
+   "start": 88.31,
+   "dur": 3.88,
+   "cap": "meninggal awal? / Baki bayaran *tak* *perlu* / waris habiskan."
   },
   {
    "beat": 32,
-   "start": 89.69,
-   "dur": 3.21,
+   "start": 92.19,
+   "dur": 1.96,
+   "cap": "Berminat nak mudahkan / urusan waris?"
+  },
+  {
+   "beat": 33,
+   "start": 94.15,
+   "dur": 1.7,
+   "cap": "Contact *Advisor* *Elsa*."
+  },
+  {
+   "beat": 34,
+   "start": 95.85,
+   "dur": 3.49,
    "cap": "*Save* &amp; kongsi / dengan keluarga."
   }
  ]
