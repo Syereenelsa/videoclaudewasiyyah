@@ -16,7 +16,7 @@ Siri video infografik harian 9:16. Sumber: chat perancangan pengguna (bank idea 
 | 9 | Adakah isteri hanya dapat 1/8 daripada harta suami? | ✅ `faham-harta-hari9/` |
 | 10 | Anak perempuan sahaja: Bagaimana pembahagian pusaka? | ✅ `faham-harta-hari10/` |
 | 11 | Bolehkah ibu bapa tidak memberikan harta kepada salah seorang anak melalui wasiat? | ✅ `faham-harta-hari11/` |
-| 12 | Wasiat bolehkah diberikan kepada anak sendiri? | |
+| 12 | Wasiat bolehkah diberikan kepada anak sendiri? | 🟡 draf `faham-harta-hari12/` |
 | 13 | Kenapa wasiat biasanya terhad kepada 1/3? | |
 | 14 | Siapa sebenarnya yang layak menjadi pentadbir pusaka? | |
 | 15 | Apa beza hibah dengan wasiat? | |
