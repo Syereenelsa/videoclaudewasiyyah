@@ -16,7 +16,7 @@ OLD_DUR = float(re.search(r"const DUR = (\d+\.?\d*)", html).group(1))
 words = json.load(open(os.path.join(here, 'assets/vo_words.json')))
 
 def norm(s):
-    s = re.sub(r"\{\w:([^}]+)\}", r"\1", s).lower().replace('&', 'dan').replace('100', 'seratus').replace('4', 'empat').replace('5', 'lima').replace('3', 'tiga')
+    s = re.sub(r"\{\w:([^}]+)\}", r"\1", s).lower().replace('&', 'dan').replace('100', 'seratus').replace('4', 'empat').replace('5', 'lima').replace('3', 'tiga').replace('1/3', 'satu pertiga').replace('1', 'satu')
     return re.sub(r"[^a-z]", "", s)
 
 # old (timeline) time of every on-screen word, same formula as index.html
