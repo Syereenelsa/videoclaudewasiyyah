@@ -21,7 +21,7 @@ Siri video infografik harian 9:16. Sumber: chat perancangan pengguna (bank idea 
 | 14 | Siapa sebenarnya yang layak menjadi pentadbir pusaka? | 🟡 draf `faham-harta-hari14/` |
 | 15 | Apa beza hibah dengan wasiat? | 🟡 draf `faham-harta-hari15/` |
 | 16 | Bolehkah rumah yang masih ada loan dibuat hibah? | 🟡 draf `faham-harta-hari16/` |
-| 17 | Kalau dah ada penama, masih perlu hibah? | |
+| 17 | Kalau dah ada penama, masih perlu hibah? | 🟡 draf `faham-harta-hari17/` |
 | 18 | Hibah rumah kepada isteri: Apa yang perlu difahami? | |
 | 19 | Bolehkah hibah dibatalkan? | |
 | 20 | Apa itu hibah bersyarat? | |
