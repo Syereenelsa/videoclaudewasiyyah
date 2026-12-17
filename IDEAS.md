@@ -22,7 +22,7 @@ Siri video infografik harian 9:16. Sumber: chat perancangan pengguna (bank idea 
 | 15 | Apa beza hibah dengan wasiat? | 🟡 draf `faham-harta-hari15/` |
 | 16 | Bolehkah rumah yang masih ada loan dibuat hibah? | 🟡 draf `faham-harta-hari16/` |
 | 17 | Kalau dah ada penama, masih perlu hibah? | 🟡 draf `faham-harta-hari17/` |
-| 18 | Hibah rumah kepada isteri: Apa yang perlu difahami? | |
+| 18 | Hibah rumah kepada isteri: Apa yang perlu difahami? | 🟡 draf `faham-harta-hari18/` |
 | 19 | Bolehkah hibah dibatalkan? | |
 | 20 | Apa itu hibah bersyarat? | |
 | 21 | Hibah takaful: Bagaimana ia membantu penerima manfaat? | |
