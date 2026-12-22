@@ -27,7 +27,7 @@ Siri video infografik harian 9:16. Sumber: chat perancangan pengguna (bank idea 
 | 20 | Apa itu hibah bersyarat? | 🟡 draf `faham-harta-hari20/` |
 | 21 | Hibah takaful: Bagaimana ia membantu penerima manfaat? | 🟡 draf `faham-harta-hari21/` |
 | 22 | Suami isteri sama-sama bayar rumah. Siapa sebenarnya pemilik? | 🟡 draf `faham-harta-hari22/` |
-| 23 | Kalau meninggal tanpa anak, siapa waris kita? | |
+| 23 | Kalau meninggal tanpa anak, siapa waris kita? | 🟡 draf `faham-harta-hari23/` |
 | 24 | Harta atas nama suami, bolehkah isteri terus memilikinya? | |
 | 25 | Kenapa keluarga boleh bergaduh kerana harta pusaka? | |
 | 26 | Ada 3 buah rumah, adakah semua akan dibahagikan secara sama rata? | |
