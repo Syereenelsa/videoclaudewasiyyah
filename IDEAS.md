@@ -32,7 +32,7 @@ Siri video infografik harian 9:16. Sumber: chat perancangan pengguna (bank idea 
 | 25 | Kenapa keluarga boleh bergaduh kerana harta pusaka? | 🟡 draf `faham-harta-hari25/` |
 | 26 | Ada 3 buah rumah, adakah semua akan dibahagikan secara sama rata? | 🟡 draf `faham-harta-hari26/` |
 | 27 | Bila masa terbaik untuk mula merancang harta? | 🟡 draf `faham-harta-hari27/` |
-| 28 | Adakah orang muda juga perlu buat hibah? | |
+| 28 | Adakah orang muda juga perlu buat hibah? | 🟡 draf `faham-harta-hari28/` |
 | 29 | 5 dokumen penting yang keluarga patut tahu lokasi penyimpanannya | |
 | 30 | Kalau esok kita tiada, adakah keluarga tahu apa yang perlu dilakukan? | |
 
