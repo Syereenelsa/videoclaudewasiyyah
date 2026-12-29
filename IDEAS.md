@@ -34,7 +34,7 @@ Siri video infografik harian 9:16. Sumber: chat perancangan pengguna (bank idea 
 | 27 | Bila masa terbaik untuk mula merancang harta? | 🟡 draf `faham-harta-hari27/` |
 | 28 | Adakah orang muda juga perlu buat hibah? | 🟡 draf `faham-harta-hari28/` |
 | 29 | 5 dokumen penting yang keluarga patut tahu lokasi penyimpanannya | 🟡 draf `faham-harta-hari29/` |
-| 30 | Kalau esok kita tiada, adakah keluarga tahu apa yang perlu dilakukan? | |
+| 30 | Kalau esok kita tiada, adakah keluarga tahu apa yang perlu dilakukan? | 🟡 draf `faham-harta-hari30/` |
 
 ## Format bergilir (supaya tak bosan)
 - **A – Faham Warisan**: tajuk besar, fakta ringkas, diagram, carta, rumusan (faraid, wasiat, hibah, pentadbiran).
